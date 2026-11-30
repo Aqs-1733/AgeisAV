@@ -21,3 +21,8 @@ output/
 *.sqlite3
 *.sqlite3-*
 *.sqlite3.lock
+
+# Local-only research material (restored from the private history bundle).
+# Per-file rules for mixed folders live in .git/info/exclude so their names stay off GitHub.
+/.agents/
+/docs/research/
