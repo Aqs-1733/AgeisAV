@@ -10,6 +10,7 @@ from pathlib import Path
 import yara_x
 
 
+YARA_VERSION = version("yara-x")
 REQUIRED = {"rule_id", "family", "feature_type", "description", "author", "source", "version", "confidence", "scope"}
 RULE_NAME = re.compile(r"^(?:[A-Za-z][A-Za-z0-9]*)_[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9_]*$")
 DECLARATION = re.compile(r"^\s*rule\s+([A-Za-z_][A-Za-z0-9_]*)\b", re.MULTILINE)
@@ -45,7 +46,7 @@ class YaraEngine:
         except yara_x.ScanError:
             status = "error"
         return {
-            "engine_id": "yara_x", "engine_version": version("yara-x"),
+            "engine_id": "yara_x", "engine_version": YARA_VERSION,
             "artifact_version": self.artifact_version, "status": status,
             "elapsed_ms": round((time.perf_counter() - started) * 1000, 3),
             "risk_signal": "suspicious" if evidence else None, "evidence": evidence,
@@ -95,7 +96,7 @@ def load_yara_engine(rule_dir: Path, metadata_file: Path, timeout_seconds: int =
         try:
             header, payload = raw.split(b'\n', 1)
             manifest = json.loads(header)
-            if manifest['schema'] != 1 or manifest['yara_version'] != version('yara-x'):
+            if manifest['schema'] != 1 or manifest['yara_version'] != YARA_VERSION:
                 raise ValueError('Compiled YARA bundle version mismatch')
             if manifest['source_sha256'] != digest:
                 raise ValueError('Compiled YARA bundle source mismatch')

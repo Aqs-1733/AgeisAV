@@ -16,7 +16,7 @@ def main():
         parser.error('Build frontend first: npm --prefix frontend run build')
     from aegisav.main import app, key_path
     print('Local access key file:', key_path, flush=True)
-    print('Workbench: http://127.0.0.1:'+str(args.port)+'/linen/', flush=True)
+    print('Workbench: http://127.0.0.1:'+str(args.port)+'/', flush=True)
     uvicorn.run(app, host='127.0.0.1', port=args.port, proxy_headers=False, access_log=False)
 
 

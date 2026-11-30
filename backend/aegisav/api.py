@@ -18,6 +18,11 @@ from .local_access import LocalAccess, COOKIE, SESSION_SECONDS
 from .behavior_api import BehaviorAPI
 
 
+MAX_FILES = 20
+MAX_TASK_BYTES = 32*1024**2
+MAX_REQUEST_BYTES = 45*1024**2  # Base64 of MAX_TASK_BYTES plus JSON framing.
+
+
 class BatchRequest(BaseModel):
     files: list[str]
 
@@ -29,7 +34,7 @@ class TaskFile(BaseModel):
 
 class TaskRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    files: list[TaskFile] = Field(min_length=1,max_length=20)
+    files: list[TaskFile] = Field(min_length=1,max_length=MAX_FILES)
 
 
 def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, release_id=None,
@@ -58,6 +63,36 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, r
         finally:
             await run_in_threadpool(tasks.close)
             await run_in_threadpool(behavior.store.close)
+    @asynccontextmanager
+    async def upload_slot(message):
+        # At most two request bodies are buffered in memory at once.
+        if not uploads.acquire(blocking=False):
+            raise HTTPException(429,message,headers={'Retry-After':'5'})
+        try:
+            yield
+        finally:
+            uploads.release()
+
+    async def read_body(request, limit, message):
+        raw=bytearray()
+        async for chunk in request.stream():
+            if len(raw)+len(chunk)>limit:
+                raise HTTPException(413,message)
+            raw.extend(chunk)
+        return raw
+
+    def decode_files(encoded):
+        files,total=[],0
+        for item in encoded:
+            if len(item)>4*((max_file_bytes+2)//3):
+                raise HTTPException(413,'File too large')
+            data=base64.b64decode(item,validate=True)
+            total+=len(data)
+            if len(data)>max_file_bytes or total>MAX_TASK_BYTES:
+                raise HTTPException(413,'File or task byte budget exceeded')
+            files.append(data)
+        return files
+
     app = FastAPI(title="AegisAV Static Scan API",lifespan=lifespan)
     app.state.tasks=tasks
     app.include_router(behavior.router)
@@ -110,33 +145,17 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, r
 
     @app.post('/v1/tasks',status_code=202)
     async def submit_task(request: Request):
-        if not uploads.acquire(blocking=False):
-            raise HTTPException(429,'Upload capacity reached; retry shortly',headers={'Retry-After':'5'})
-        try:
-            raw=bytearray()
-            async for chunk in request.stream():
-                if len(raw)+len(chunk)>45*1024**2:
-                    raise HTTPException(413,'Task request too large')
-                raw.extend(chunk)
+        async with upload_slot('Upload capacity reached; retry shortly'):
+            raw=await read_body(request,MAX_REQUEST_BYTES,'Task request too large')
             try:
                 body=TaskRequest.model_validate_json(raw)
-                files=[]
-                total=0
-                for item in body.files:
-                    if len(item.content_base64)>4*((max_file_bytes+2)//3):
-                        raise HTTPException(413,'File too large')
-                    data=base64.b64decode(item.content_base64,validate=True)
-                    total+=len(data)
-                    if len(data)>max_file_bytes or total>32*1024**2:
-                        raise HTTPException(413,'File or task byte budget exceeded')
-                    files.append((item.name,data))
+                data=decode_files([item.content_base64 for item in body.files])
+                files=[(item.name,content) for item,content in zip(body.files,data)]
                 return tasks.submit(files,idempotency_key=request.headers.get('Idempotency-Key'))
             except (ValueError,binascii.Error) as error:
                 raise HTTPException(422,'Invalid task files or base64') from error
             except OverflowError as error:
                 raise HTTPException(429,str(error),headers={'Retry-After':'5'}) from error
-        finally:
-            uploads.release()
 
     @app.get('/v1/engines')
     def engine_inventory():
@@ -159,7 +178,7 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, r
         return {'service_release': release_id, 'fusion_policy': 'evidence-or-v1','engines':engines,
                 'rules':{'count':len(metadata),'entries':[{key:row.get(key) for key in ('rule_id','version','source','scope','confidence')} for row in metadata.values()]},
                 'hash_reference_count':len(getattr(getattr(scanner,'database',None),'records',[])),
-                'task_limits':{'max_file_bytes':max_file_bytes,'max_files':20,'max_task_bytes':32*1024**2,
+                'task_limits':{'max_file_bytes':max_file_bytes,'max_files':MAX_FILES,'max_task_bytes':MAX_TASK_BYTES,
                                'max_pending':tasks.max_pending,'max_reserved_bytes':tasks.max_bytes,'workers':1,'persistent':tasks.persistent,
                                'file_timeout_seconds':file_timeout,'task_deadline_seconds':task_timeout,
                                'cancellation':'process_tree' if runner else 'cooperative',
@@ -194,16 +213,8 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, r
 
     @app.post("/v1/scan")
     async def scan(request: Request):
-        if not uploads.acquire(blocking=False):
-            raise HTTPException(429,'Upload capacity reached',headers={'Retry-After':'5'})
-        data = bytearray()
-        try:
-            async for chunk in request.stream():
-                if len(data)+len(chunk)>max_file_bytes:
-                    raise HTTPException(413,'File too large')
-                data.extend(chunk)
-        finally:
-            uploads.release()
+        async with upload_slot('Upload capacity reached'):
+            data=await read_body(request,max_file_bytes,'File too large')
         try:
             if runner:
                 return (await queued_reports([('upload.pe',bytes(data))]))[0]
@@ -213,28 +224,16 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, r
 
     @app.post("/v1/scan/batch")
     async def scan_batch(request: Request):
-        if not uploads.acquire(blocking=False):
-            raise HTTPException(429,'Upload capacity reached',headers={'Retry-After':'5'})
-        try:
-            raw=bytearray()
-            async for chunk in request.stream():
-                if len(raw)+len(chunk)>45*1024**2:
-                    raise HTTPException(413,'Task request too large')
-                raw.extend(chunk)
+        async with upload_slot('Upload capacity reached'):
+            raw=await read_body(request,MAX_REQUEST_BYTES,'Task request too large')
             try:
                 body=BatchRequest.model_validate_json(raw)
             except ValueError as error:
                 raise HTTPException(422,'Invalid batch request') from error
-        finally:
-            uploads.release()
-        if not 1 <= len(body.files) <= 20:
+        if not 1 <= len(body.files) <= MAX_FILES:
             raise HTTPException(422, "Batch must contain 1-20 files")
         try:
-            if any(len(item)>4*((max_file_bytes+2)//3) for item in body.files):
-                raise HTTPException(413, "File too large")
-            files = [base64.b64decode(item, validate=True) for item in body.files]
-            if any(len(item)>max_file_bytes for item in files) or sum(map(len,files))>32*1024**2:
-                raise HTTPException(413,'File or task byte budget exceeded')
+            files = decode_files(body.files)
             return {"results":await queued_reports([(str(i)+'.pe',data) for i,data in enumerate(files)]) if runner else
                     await run_in_threadpool(scanner.scan_many,files)}
         except binascii.Error as exc:
@@ -243,5 +242,5 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, r
             raise HTTPException(422, str(exc)) from exc
 
     if frontend_dir is not None:
-        app.mount('/', StaticFiles(directory=frontend_dir, html=True), name='linen')
+        app.mount('/', StaticFiles(directory=frontend_dir, html=True), name='frontend')
     return app

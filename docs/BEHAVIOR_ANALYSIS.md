@@ -11,7 +11,7 @@ npm --prefix frontend run build
 .\.venv\Scripts\python.exe -m experiments.serve_local
 ```
 
-访问 `http://127.0.0.1:3417/linen/behavior/`，使用现有仓库外本地访问密钥建立会话。示例文件为 `backend/tests/fixtures/sysmon_harmless.json`：**纯合成描述，命令从未执行**。导入后应显示 6 事件、2 进程、1 条 Certutil 规则信号。真实报告与示例文件明确区分，没有自动演示回退。
+访问 `http://127.0.0.1:3417/behavior/`，使用现有仓库外本地访问密钥建立会话。示例文件为 `backend/tests/fixtures/sysmon_harmless.json`：**纯合成描述，命令从未执行**。导入后应显示 6 事件、2 进程、1 条 Certutil 规则信号。真实报告与示例文件明确区分，没有自动演示回退。
 
 仅监听回环、同源 API，继承 HttpOnly / SameSite 会话及无缓存响应。不要公开无额外边界的服务。用户真实日志可能含命令行、用户/主机名和路径；按私有材料管理，不提交 Git。此功能不运行日志中的命令，不动态执行 PE。
 

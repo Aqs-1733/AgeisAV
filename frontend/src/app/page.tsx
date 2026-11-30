@@ -1,1 +1,2 @@
-export { default } from './linen/page';
+import { Home } from '@/components/home';
+export default function Page() { return <Home/>; }

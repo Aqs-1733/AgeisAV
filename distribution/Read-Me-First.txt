@@ -8,7 +8,7 @@ AegisAV 0.2.0 | Windows 11 x64 | Portable local analysis
 5. Quit with Stop-AegisAV.cmd. Closing a browser tab does not stop the service.
 
 No Python, Node.js, pip, registry change or administrator installation required.
-Offline after extraction. Default URL: http://127.0.0.1:3417/linen/
+Offline after extraction. Default URL: http://127.0.0.1:3417/
 Private keys, reports and optional model paths: %LOCALAPPDATA%\AegisAVDesktop
 Keep that private directory outside this portable directory.
 

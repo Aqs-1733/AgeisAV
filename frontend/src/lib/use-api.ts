@@ -1,6 +1,24 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { api, ApiError, terminal } from './api';
+import { api, ApiError, ScanTask, terminal } from './api';
+
+/** Full reports for the given task summaries; refetched whenever a task's progress changes. */
+export function useTaskDetails(summaries: ScanTask[]) {
+  const [details, setDetails] = useState<Record<string, ScanTask>>({});
+  const key = summaries.map(task => `${task.id}:${task.status}:${task.finished}`).join(',');
+  useEffect(() => {
+    const controller = new AbortController();
+    const ids = key ? key.split(',').map(part => part.split(':')[0]) : [];
+    Promise.allSettled(ids.map(id => api<ScanTask>(`/v1/tasks/${id}`, { signal: controller.signal }))).then(results => {
+      if (controller.signal.aborted) return;
+      const next: Record<string, ScanTask> = {};
+      for (const result of results) if (result.status === 'fulfilled') next[result.value.id] = result.value;
+      setDetails(next);
+    });
+    return () => controller.abort();
+  }, [key]);
+  return details;
+}
 
 export function useApi<T>(path: string | null, poll: number | false = false) {
   const [data, setData] = useState<T | null>(null);

@@ -1,47 +1,102 @@
 'use client';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { ArrowLeft, Copy, Download, FileCode2, ShieldAlert } from 'lucide-react';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { Skeleton } from './ui/skeleton';
-import { LocalAccess } from './local-access';
-import { CostFigure } from './cost-figure';
-import { BehaviorLinks } from './behavior-links';
-import { bytesText, engines, ScanTask, statusText } from '@/lib/api';
+import { ArrowLeft, ChevronRight, Copy, Download, ShieldAlert, ShieldCheck, ShieldQuestion } from 'lucide-react';
+import { bytesText, engines, evidenceSources, msText, ScanTask, statusText, tone } from '@/lib/api';
+import { BehaviorSummary, behaviorStatus } from '@/lib/behavior';
 import { useApi } from '@/lib/use-api';
+import { AccessGate, Chip, ErrorBar, Shell } from './shell';
+import { ScoreGauge } from './charts';
+import { SourceMap } from './source-map';
+
+const back = <a href="/" className="btn"><ArrowLeft/>返回工作台</a>;
 
 export function ReportDetail() {
   const parameters = useSearchParams();
   const id = parameters.get('task') ?? '';
   const index = Number(parameters.get('file') ?? '0');
-  const resource = useApi<ScanTask>(/^[a-f0-9]{32}$/.test(id) ? `/v1/tasks/${id}` : null, 1000);
+  const valid = /^[a-f0-9]{32}$/.test(id);
+  const resource = useApi<ScanTask>(valid ? `/v1/tasks/${id}` : null, 1000);
+  const file = resource.data && Number.isInteger(index) && index >= 0 ? resource.data.files[index] : undefined;
+  const report = file?.report ?? null;
+  const behavior = useApi<{ reports: BehaviorSummary[] }>(report ? `/v1/behavior?sha256=${report.sha256}` : null);
   const [notice, setNotice] = useState('');
-  const back = <a href="/linen/" className="back-link"><ArrowLeft aria-hidden="true"/>返回扫描工作台</a>;
-  if (!/^[a-f0-9]{32}$/.test(id)) return <>{back}<h1>选择一份检测报告</h1><p className="section-description">从工作台的真实任务中打开文件详情。此处不会自动展示演示报告。</p></>;
-  if (resource.status === 'unauthorized') return <>{back}<LocalAccess onConnected={resource.reload}/></>;
-  if (!resource.data) return <>{back}<h1>{resource.status === 'error' ? '报告暂不可用' : '正在读取报告…'}</h1>{resource.status === 'error' ? <div role="alert" className="service-error">{resource.error}<Button variant="outline" onClick={resource.reload}>重新读取</Button></div> : <Skeleton className="h-32 w-full"/>}</>;
-  const file = Number.isInteger(index) && index >= 0 ? resource.data.files[index] : undefined;
-  if (!file) return <>{back}<h1>没有这个文件的报告</h1><p>请返回任务列表重新选择文件。</p></>;
-  const report = file.report;
-  const costs = engines.map(engine => ({ id: engine.id, name: engine.name, time: report?.engines[engine.id]?.elapsed_ms ?? 0 }));
+
+  if (!valid) return <Shell view="report" title="检测报告" actions={back}><div className="card empty"><h3>选择一份检测报告</h3><p>从工作台或任务列表中打开文件详情。</p></div></Shell>;
+  if (resource.status === 'unauthorized') return <Shell view="report" title="检测报告"><AccessGate onConnected={resource.reload}/></Shell>;
+  if (!resource.data) return <Shell view="report" title={resource.status === 'error' ? '报告暂不可用' : '正在读取报告…'} actions={back}>{resource.status === 'error' ? <ErrorBar message={resource.error} onRetry={resource.reload}/> : <div className="skeleton" style={{ height: 320 }}/>}</Shell>;
+  if (!file) return <Shell view="report" title="没有这个文件的报告" actions={back}><div className="card empty"><p>请返回任务列表重新选择文件。</p></div></Shell>;
+
   function download() {
     const blob = new Blob([JSON.stringify({ data_origin: 'local_api', task_id: id, file, final_evaluation: false }, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob), anchor = document.createElement('a');
     anchor.href = url; anchor.download = 'aegisav-report.json'; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 0);
   }
-  return <>{back}<div className="page-heading report-heading"><div><p className="section-context">真实文件检测详情</p><h1><FileCode2 aria-hidden="true"/>{file.name}</h1><p>{bytesText(file.size_bytes)} · {statusText[file.status] ?? file.status}</p></div><Button variant="outline" onClick={download}><Download aria-hidden="true"/>导出 JSON</Button></div>
-    {resource.status === 'error' && <div role="alert" className="service-error">连接中断，显示上次返回的报告。{resource.error}<Button variant="outline" onClick={resource.reload}>刷新报告</Button></div>}
-    {!report ? <div className="live-empty" role="status"><h2>{statusText[file.status] ?? file.status}</h2><p>{file.status === 'interrupted' ? '服务重启后上传字节已丢失。请返回工作台重新选择文件，作为新任务提交。' : file.status === 'timed_out' ? '扫描进程超过截止时间并已终止。此文件没有检测结论。' : file.error ?? '等待服务完成当前文件。引擎尚未返回报告，不计为阴性。'}</p><p>未获得检测报告，不能据此判断文件安全。</p></div> : <>
-      <div className="verdict-band"><ShieldAlert aria-hidden="true"/><div><h2>{statusText[report.verdict] ?? report.verdict}</h2><p>来源为本机五引擎服务。未命中或不可用均不能证明安全；结论不等于独立真值。</p></div><Badge variant="outline">{report.cached ? '缓存复用' : '本次计算'}</Badge></div>
-      <div className="file-fingerprint"><span>SHA-256</span><code translate="no">{report.sha256}</code><Button variant="ghost" size="icon" aria-label="复制 SHA-256" onClick={async () => { try { await navigator.clipboard.writeText(report.sha256); setNotice('SHA-256 已复制'); } catch { setNotice('剪贴板不可用，请选择并复制 SHA-256。'); } }}><Copy aria-hidden="true"/></Button><span role="status">{notice}</span></div>
-      <div className="detail-layout"><section className="engine-region"><div className="region-heading"><h2>五引擎证据</h2><Badge variant="secondary">真实服务报告</Badge></div><p className="section-description">保留命中、未命中、超时、错误、不可用与不适用。分数不是校准后的恶意概率。</p>
-        <div className="engine-ledger">{engines.map(engine => {
-          const result = report.engines[engine.id];
-          return <details key={engine.id} className="engine-row" open={engine.id === 'lightgbm'}><summary><div className="engine-mark">{engine.id === 'lightgbm' ? 'ML' : engine.name[0]}</div><div className="engine-name"><strong>{engine.name}</strong><span>{engine.kind}</span></div><span className="result-label" data-status={result?.status === 'matched' ? '需要复核' : result?.status === 'timeout' ? '超时' : ''}>{result ? statusText[result.status] ?? result.status : '未返回（弃权）'}</span><span className="engine-duration numeric">{result ? result.elapsed_ms.toLocaleString('zh-CN', { maximumFractionDigits: 1 }) + ' ms' : '—'}</span><span className="expand-indicator" aria-hidden="true">+</span></summary>
-            <div className="engine-evidence"><dl><div><dt>引擎版本</dt><dd translate="no">{result?.engine_version ?? '未返回'}</dd></div><div><dt>资产版本</dt><dd translate="no">{result?.artifact_version ?? '未配置'}</dd></div></dl>{result?.evidence.length ? <pre tabIndex={0} aria-label={`${engine.name} 原始证据`}>{JSON.stringify(result.evidence, null, 2)}</pre> : <p>无返回证据；请结合引擎状态阅读，不能据此认定安全。</p>}
-              {result?.score != null && <div className="score-track" aria-label={`模型分数 ${result.score}，非恶意概率`}><span>模型分数</span><strong>{result.score.toFixed(6)}</strong><div><i style={{ width: `${Math.max(0, Math.min(100, result.score * 100))}%` }}/></div><small>冻结阈值：{result.threshold ?? '未返回'} · 非恶意概率</small></div>}</div></details>;
-        })}</div></section><aside className="detail-context"><CostFigure engines={costs}/><section className="file-metadata"><h2>文件与策略</h2><dl><div><dt>文件类型</dt><dd>PE · 服务已解析</dd></div><div><dt>数字签名</dt><dd>未独立验证</dd></div><div><dt>本次文件墙钟</dt><dd>{file.elapsed_ms?.toLocaleString('zh-CN', { maximumFractionDigits: 1 }) ?? '未记录'} ms</dd></div><div><dt>融合策略</dt><dd>{report.fusion?.policy_id ?? '未返回'}</dd></div><div><dt>模型配置</dt><dd>{report.engines.lightgbm?.profile ?? '未配置'}</dd></div><div><dt>独立标签</dt><dd>Unknown</dd></div>{file.duplicate_of != null && <div><dt>任务内去重</dt><dd>复用第 {file.duplicate_of + 1} 个文件</dd></div>}</dl></section><p className="report-limits">{report.cached ? '缓存复用时，各引擎耗时来自原始计算。本次文件墙钟单独记录。' : '引擎可并行执行，耗时不能相加为总时延。'}本报告没有独立真值分母，不提供正式 Recall 或 FPR。</p></aside></div>
-      <BehaviorLinks sha256={report.sha256} task={id} fileIndex={index}/>
-    </>}</>;
+  const actions = <div className="top-actions">{back}{report && <button className="btn" onClick={download}><Download/>导出 JSON</button>}</div>;
+  const subtitle = `${bytesText(file.size_bytes)} · ${statusText[file.status] ?? file.status}${file.elapsed_ms != null ? ' · 文件墙钟 ' + msText(file.elapsed_ms) : ''}`;
+
+  if (!report) return <Shell view="report" title={file.name} subtitle={subtitle} actions={actions}>
+    <div className="card empty" role="status"><h3>{statusText[file.status] ?? file.status}</h3><p>{file.status === 'interrupted' ? '服务重启后上传字节已丢失，请重新提交该文件。' : file.status === 'timed_out' ? '扫描进程超过截止时间并已终止，此文件没有检测结论。' : file.error ?? '等待服务完成当前文件；尚未返回报告，不计为阴性。'}</p><p>未获得检测报告，不能据此判断文件安全。</p></div>
+  </Shell>;
+
+  const verdictTone = tone(report.verdict);
+  const VerdictIcon = verdictTone === 'critical' || verdictTone === 'review' ? ShieldAlert : verdictTone === 'ok' ? ShieldCheck : ShieldQuestion;
+  const ml = report.engines.lightgbm;
+  const sources = evidenceSources(report);
+  const nodes = engines.map(engine => {
+    const result = report.engines[engine.id];
+    const abstained = !result || !['matched', 'no_match', 'not_applicable'].includes(result.status);
+    return { id: engine.id, state: result?.risk_signal ? 'hit' as const : abstained ? 'abstain' as const : 'clear' as const, caption: result ? statusText[result.status] ?? result.status : '未返回' };
+  });
+
+  return <Shell view="report" title={file.name} subtitle={subtitle} actions={actions}>
+    {resource.status === 'error' && <ErrorBar message={'连接中断，显示上次返回的报告。' + resource.error} onRetry={resource.reload}/>}
+    <div className="grid">
+      <div className="span-5 stack">
+        <section className="card" data-tint={verdictTone === 'critical' || verdictTone === 'review' ? 'amber' : 'violet'}>
+          <div className="verdict" data-tone={verdictTone}><div className="verdict-mark"><VerdictIcon aria-hidden="true"/></div><div><h2>{statusText[report.verdict] ?? report.verdict}</h2><p className="card-sub">{report.fusion?.positive_engines?.length ? `${report.fusion.positive_engines.length} 个引擎产生风险信号` : '没有引擎产生风险信号'} · {report.cached ? '缓存复用' : '本次计算'}</p></div></div>
+          <div className="hash"><span className="card-sub" style={{ margin: 0 }}>SHA-256</span><code translate="no">{report.sha256}</code><button className="btn btn-ghost btn-icon" aria-label="复制 SHA-256" onClick={async () => { try { await navigator.clipboard.writeText(report.sha256); setNotice('SHA-256 已复制'); } catch { setNotice('剪贴板不可用，请手动复制。'); } }}><Copy/></button></div>
+          <p className="notice" role="status">{notice || '只有经审定来源的精确哈希命中才直接支持「恶意 / 良性」；其他告警只产生「需复核」。'}</p>
+        </section>
+
+        <section className="card">
+          <div className="card-head"><div><h2>模型风险仪表</h2><p className="card-sub">LightGBM · EMBER2024 静态特征</p></div><Chip tone={tone(ml?.status)}>{ml ? statusText[ml.status] ?? ml.status : '未配置'}</Chip></div>
+          <div className="gauge"><ScoreGauge score={ml?.score ?? null} threshold={ml?.threshold ?? null}/>
+            <dl className="gauge-side"><dt>冻结阈值</dt><dd className="mono">{ml?.threshold ?? '—'}</dd><dt>模型配置</dt><dd style={{ fontSize: 15 }}>{ml?.model_id ?? ml?.profile ?? '—'}</dd></dl></div>
+          <p className="notice">分数不是校准后的恶意概率；模型弃权时以其他引擎证据为准。</p>
+        </section>
+
+        <section className="card">
+          <div className="card-head"><h2>文件与策略</h2></div>
+          <dl className="meta"><div><dt>文件大小</dt><dd>{bytesText(report.size_bytes)}</dd></div><div><dt>融合策略</dt><dd>{report.fusion?.policy_id ?? '—'}</dd></div><div><dt>弃权引擎</dt><dd>{report.fusion?.abstained_engines.map(e => engines.find(x => x.id === e)?.name ?? e).join('、') || '无'}</dd></div><div><dt>PE 架构范围</dt><dd>{ml?.pe_scope ?? '—'}</dd></div>{file.duplicate_of != null && <div><dt>任务内去重</dt><dd>复用第 {file.duplicate_of + 1} 个文件</dd></div>}<div><dt>独立标签</dt><dd>未知（无独立真值）</dd></div></dl>
+        </section>
+        <section className="card">
+          <div className="card-head"><div><h2>离线行为证据</h2><p className="card-sub">独立于静态裁决，仅按日志声明的精确 SHA-256 关联</p></div><a className="btn" href={`/behavior/?task=${id}&file=${index}`}>导入日志</a></div>
+          {behavior.status === 'loading' ? <p className="card-sub">正在查询…</p> : behavior.data?.reports.length ? behavior.data.reports.map(row => <a key={row.id} className="insight" href={'/behavior/?report=' + row.id}><strong>{behaviorStatus[row.status] ?? row.status}</strong><span className="card-sub">{new Date(row.created_at).toLocaleString('zh-CN')}</span></a>) : <p className="card-sub">{behavior.status === 'error' ? '行为报告不可用，不计作阴性。' : '没有关联的行为日志（not_observed），不能判定行为安全。'}</p>}
+        </section>
+      </div>
+
+      <div className="span-7 stack">
+        <section className="card">
+          <div className="card-head"><div><h2>五引擎证据</h2><p className="card-sub">命中、未命中、超时、错误、不可用与不适用都单独保留</p></div></div>
+          <div className="engine-list">{engines.map(engine => {
+            const result = report.engines[engine.id];
+            return <details key={engine.id} className="engine-row" data-hit={Boolean(result?.risk_signal)} open={Boolean(result?.risk_signal)}>
+              <summary><span className="engine-badge">{engine.short}</span><div><strong>{engine.name}</strong><small>{engine.kind}</small></div><Chip tone={tone(result?.status)}>{result ? statusText[result.status] ?? result.status : '未返回（弃权）'}</Chip><span className="ms">{msText(result?.elapsed_ms)}</span><ChevronRight className="chev" aria-hidden="true"/></summary>
+              <div className="engine-body"><dl className="meta"><div><dt>引擎版本</dt><dd className="mono">{result?.engine_version ?? '未返回'}</dd></div><div><dt>资产版本</dt><dd className="mono">{result?.artifact_version ?? '未配置'}</dd></div></dl>
+                {result?.evidence.length ? <pre tabIndex={0} aria-label={`${engine.name} 原始证据`}>{JSON.stringify(result.evidence, null, 2)}</pre> : <p className="card-sub">无返回证据；请结合状态阅读，不能据此认定安全。</p>}</div>
+            </details>;
+          })}</div>
+          <p className="notice">各引擎并行执行，耗时不能相加为总时延。</p>
+        </section>
+
+        <section className="card">
+          <div className="card-head"><div><h2>检测来源图</h2><p className="card-sub">{sources.length ? `${sources.length} 条具体证据来自 ${new Set(sources.map(s => s.engine)).size} 个引擎` : '没有引擎给出风险证据'}</p></div></div>
+          <SourceMap nodes={nodes} sources={sources} coreValue={statusText[report.verdict] ?? report.verdict} coreLabel="本文件"/>
+          {sources.length > 0 && <div className="table-wrap" style={{ marginTop: 10 }}><table><thead><tr><th>引擎</th><th>证据</th><th>来源</th></tr></thead><tbody>{sources.map((source, i) => <tr key={i}><td>{engines.find(e => e.id === source.engine)?.name}</td><td className="mono">{source.label}</td><td style={{ overflowWrap: 'anywhere', color: 'var(--muted)' }}>{source.detail || '—'}</td></tr>)}</tbody></table></div>}
+        </section>
+
+      </div>
+    </div>
+  </Shell>;
 }

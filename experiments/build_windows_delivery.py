@@ -146,7 +146,7 @@ def build(source,frontend,runtime_archive,runtime_lock,output,native_bundle=None
     for path in inputs:
         if hashlib.sha256(path.read_bytes()).hexdigest()!=known[path.relative_to(source).as_posix()]:
             raise ValueError('Reviewed source integrity mismatch')
-    if not (frontend/'linen/behavior/index.html').is_file(): raise ValueError('Build full Linen frontend first')
+    if not (frontend/'behavior/index.html').is_file(): raise ValueError('Build full frontend first')
     lock=json.loads(runtime_lock.read_bytes())
     if hashlib.sha256(runtime_archive.read_bytes()).hexdigest()!=lock['sha256'] or lock['version']!='3.12.15':
         raise ValueError('Pinned runtime digest/version mismatch')

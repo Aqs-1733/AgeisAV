@@ -260,8 +260,8 @@ def main():
                                 print('AegisAV stopped; reports and key retained.');return 0
                             time.sleep(.1)
                         raise ValueError('Graceful stop not confirmed; inspect private service.log; no PID was killed')
-                    print('AegisAV ready: http://127.0.0.1:'+str(state['port'])+'/linen/')
-                    if args.action=='start' and not args.no_browser: webbrowser.open(f'http://127.0.0.1:{state["port"]}/linen/')
+                    print('AegisAV ready: http://127.0.0.1:'+str(state['port'])+'/')
+                    if args.action=='start' and not args.no_browser: webbrowser.open(f'http://127.0.0.1:{state["port"]}/')
                     return 0
             if service_running(profile):
                 raise ValueError('Profile service is starting, draining or unreachable; no second service was started')
@@ -283,9 +283,9 @@ def main():
                 try:
                     active=control_request(args.port,key)
                     if active['instance']==instance and active['package_id']==manifest['package_id']:
-                        print(f'AegisAV ready: http://127.0.0.1:{args.port}/linen/')
+                        print(f'AegisAV ready: http://127.0.0.1:{args.port}/')
                         print('First login: Access-Key.cmd opens the private local key; no key is printed or placed in a URL.')
-                        if not args.no_browser: webbrowser.open(f'http://127.0.0.1:{args.port}/linen/')
+                        if not args.no_browser: webbrowser.open(f'http://127.0.0.1:{args.port}/')
                         return 0
                 except (OSError,ValueError,KeyError): pass
                 time.sleep(.25)

@@ -187,7 +187,7 @@ python -m aegisav.teaching_cli analyze /existing/vm/path/teacher.exe --existing-
 
 2026-10-23 实际输出 `{"cases":8,"passed":8}`，保留在仓库外 `D:\2026fall\badcode\aegisav-course-sigma-20261023`。新增 2 项测试覆盖真实 CLI、两规则、状态边界及不覆盖既有输出；连同 `test_behavior.py`、`test_behavior_cli.py` 实际运行合计 23 项通过。此处八个固定期待是功能验证，不能计为八个独立恶意/良性样本，也不能计算泛化准确率。
 
-课堂可将 `chain.json` 导入 `/linen/behavior/`，查看两个规则的作者、来源、资产摘要和事件 ID，再追踪三进程与时间线。CLI 报告中 `static_link.status=not_linked`，`static_policy_modified=false`，`coverage.completeness_proven=false`；不编造静态关联、执行真实性或完整采集证明。教师可先让学生预测各组状态，再解释 `no_match`、`not_observed` 和 `incomplete` 的区别。
+课堂可将 `chain.json` 导入 `/behavior/`，查看两个规则的作者、来源、资产摘要和事件 ID，再追踪三进程与时间线。CLI 报告中 `static_link.status=not_linked`，`static_policy_modified=false`，`coverage.completeness_proven=false`；不编造静态关联、执行真实性或完整采集证明。教师可先让学生预测各组状态，再解释 `no_match`、`not_observed` 和 `incomplete` 的区别。
 
 ### 现有公开日志回放的用途
 
@@ -214,7 +214,7 @@ python -m aegisav.teaching_cli analyze /existing/vm/path/teacher.exe --existing-
 
 ## 课堂演示顺序
 
-先在 Linen 展示真实引擎状态，再上传已安装良性 PE，检查任务、逐引擎证据与 JSON 导出。
+先在 Web 工作台展示真实引擎状态，再上传已安装良性 PE，检查任务、逐引擎证据与 JSON 导出。
 随后展示五份历史工作簿的来源、Defender 截图和缺项；离线重建教师 100 条 VT 报告时明确新增请求为 0。
-最后导入无害 `chain.json`，解释规则信号、进程链和不完整日志。`/linen/demo/` 只用于明确标示的合成界面演示。
+最后导入无害 `chain.json`，解释规则信号、进程链和不完整日志。
 雨课堂提交、账号状态和历史证据身份由本人最终核对；没有原始证据的字段保持缺失。

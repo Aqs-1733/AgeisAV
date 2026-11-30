@@ -2,13 +2,13 @@
 
 ## 部署边界
 
-Linen 为 Next.js 静态构建，FastAPI 在同一个127.0.0.1来源服务前端和业务API。Windows交付包携带隔离搜索路径的 CPython 3.12.15 和固定依赖，不运行 Node.js。桌面控制器负责文件完整性、资源门槛、私有目录ACL、实例识别与有认证的正常退出。
+前端为 Next.js 静态构建，FastAPI 在同一个127.0.0.1来源服务前端和业务API。Windows交付包携带隔离搜索路径的 CPython 3.12.15 和固定依赖，不运行 Node.js。桌面控制器负责文件完整性、资源门槛、私有目录ACL、实例识别与有认证的正常退出。
 
 后端保留三个责任边界：静态任务调度/报告、离线行为导入/报告、软件启动管理。私有模型位于包外。真实恶意PE仍仅由已有隔离Ubuntu分析机处理；当前产品不是自动动态沙箱。
 
 ```mermaid
 flowchart TB
-  UI[Linen 静态前端] --> AUTH[回环 / 同源 / HttpOnly 会话]
+  UI[Web 静态前端] --> AUTH[回环 / 同源 / HttpOnly 会话]
   AUTH --> API[FastAPI]
   API --> TASK[有界静态任务队列]
   TASK --> CHILD[受监护扫描子进程 / Windows Job]
@@ -142,9 +142,6 @@ VM 网络、共享、剪贴板及拖放隔离要求保持原样。若无法确�
 .venv/Scripts/python.exe -m pytest -q
 $env:NEXT_TELEMETRY_DISABLED='1'
 npm --prefix frontend run build
-$env:AEGISAV_PLAYWRIGHT_MODULE='ABSOLUTE_PLAYWRIGHT_MODULE'
-node frontend/scripts/check-task-reliability.cjs
-node frontend/scripts/check-live-api.cjs
 ```
 
 Linux 无害进程探针：`PYTHONPATH=backend python3 -m experiments.check_linux_process_guard`。

@@ -70,7 +70,7 @@ def hash_scan(data: bytes, database: HashDatabase, digest: str | None = None, ss
     found = database.by_sha.get(digest)
     exact_ms = (time.perf_counter() - exact_started) * 1000
     fuzzy_started = time.perf_counter()
-    fuzzy = compute_fuzzy(data) if ssdeep_hash is None else compute_fuzzy(data, ssdeep_hash)
+    fuzzy = compute_fuzzy(data, ssdeep_hash)
     candidates = []
     for record in database.fuzzy_records:
         if record["sha256"] == digest:
