@@ -10,6 +10,14 @@ __pycache__/
 node_modules/
 dist/
 data/
+dataset/*
+!dataset/README.md
+!dataset/benign/
+!dataset/malicious/
+dataset/benign/*
+!dataset/benign/.gitkeep
+dataset/malicious/*
+!dataset/malicious/.gitkeep
 models/
 artifacts/
 *.exe

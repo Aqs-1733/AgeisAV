@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "event_id": 1,
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-12-01T00:00:01Z",
+      "record_id": "1",
+      "fields": {
+        "ProcessGuid": "{synthetic-coverage-1}",
+        "ProcessId": "42",
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "ParentImage": "C:\\Windows\\explorer.exe",
+        "CommandLine": "powershell -enc U1lOVEhFVElD",
+        "FixtureNotice": "Synthetic descriptions only. No command or malware was executed."
+      }
+    },
+    {
+      "event_id": 13,
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-12-01T00:00:02Z",
+      "record_id": "2",
+      "fields": {
+        "ProcessGuid": "{synthetic-coverage-1}",
+        "ProcessId": "42",
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "TargetObject": "HKU\\synthetic\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Fixture",
+        "Details": "C:\\Users\\synthetic\\AppData\\Local\\inert.exe"
+      }
+    },
+    {
+      "event_id": 11,
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-12-01T00:00:03Z",
+      "record_id": "3",
+      "fields": {
+        "ProcessGuid": "{synthetic-coverage-1}",
+        "ProcessId": "42",
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "TargetFilename": "C:\\Users\\synthetic\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\inert.vbs"
+      }
+    }
+  ]
+}

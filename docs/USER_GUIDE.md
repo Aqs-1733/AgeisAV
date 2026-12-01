@@ -34,7 +34,7 @@
 
 支持创建/终止、网络、文件、注册表及DNS等已声明事件。未支持事件保留并使状态不完整；采集缺失不代表没有发生。原生 EVTX 不支持，请先使用可信工具导出 UTF-8 XML；其他 EDR/JSONL 需显式转换，不能直接假装兼容。
 
-规则目前只有两条固定 SigmaHQ 测试状态规则，使用明确受支持的字符串/布尔语义子集；regex、编码变换、聚合、跨事件 Sigma correlation 等会拒绝或标不支持。行为信号需复核，日志真实性、传感器完整性及实际执行均不保证。
+2026-12-01 源码包含 14 条 Sigma：12 条项目自编实验规则（MIT）和两条固定 SigmaHQ 测试规则（DRL-1.1），覆盖进程创建、注册表值设置和文件创建。既有便携 ZIP 仍为旧规则集。源码可导入 `backend/tests/fixtures/sysmon_coverage_synthetic.json`，应显示 3 个事件、1 个进程和 3 条信号；这是纯合成描述，不执行命令。当前规则、导出日志和验证步骤见 [行为分析说明](BEHAVIOR_ANALYSIS.md#coverage-v2)。regex、编码变换、聚合和跨事件 Sigma correlation 仍不支持。行为信号需复核，日志真实性、传感器完整性及实际执行均不保证。
 
 ## 将行为与静态报告关联
 
@@ -74,7 +74,7 @@
 
 ### 行为证据
 
-离线Sysmon XML/规范JSON回放，不是自动恶意软件动态沙箱；没有新增Windows执行VM。只有两条SigmaHQ测试状态规则，语义子集有限，EVTX原生解析/其他logsource/高级correlation不支持。未观察或日志不完整不代表安全。进程关联保守，精确SHA也只是日志声明，真实性及实际执行未证实。
+离线 Sysmon XML/规范 JSON 回放，没有新增 Windows 执行 VM。当前源码的 14 条规则使用有限语义子集，自编规则尚待课程真实日志验证；旧 ZIP 只有两条 SigmaHQ 规则。支持 process_creation、registry_set、file_event 三类 logsource，EVTX 原生解析及高级 correlation 不支持。未观察或日志不完整不代表安全。进程关联保守，精确 SHA 也只是日志声明，真实性及实际执行未证实。
 
 ### 产品与平台
 

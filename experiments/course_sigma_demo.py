@@ -72,7 +72,7 @@ def main():
         report=json.loads(report_path.read_bytes())
         actual={rule['rule_id']:rule['status'] for rule in report['rules']}
         expected=dict(zip((CERTUTIL,WHOAMI),rule_states))
-        passed=(report['status']==status and actual==expected and
+        passed=(report['status']==status and all(actual.get(key)==value for key,value in expected.items()) and
                 report['static_policy_modified'] is False and
                 report['static_link']['status']=='not_linked')
         results.append(dict(name=name,status=report['status'],rules=actual,

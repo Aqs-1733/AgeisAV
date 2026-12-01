@@ -18,6 +18,7 @@ REQUIRED = {1:['ProcessGuid','ProcessId','Image','CommandLine'], 3:['ProcessGuid
             12:['ProcessGuid','TargetObject'], 13:['ProcessGuid','TargetObject'],
             14:['ProcessGuid','TargetObject'], 22:['ProcessGuid','QueryName'],
             23:['ProcessGuid','TargetFilename'], 26:['ProcessGuid','TargetFilename']}
+SIGMA_EVENT_IDS = {'process_creation': (1,), 'registry_set': (13,), 'file_event': (11,)}
 
 
 def timestamp(value):
@@ -44,7 +45,9 @@ def load_rules(root=RULE_ROOT):
                 raise ValueError('Rule asset integrity failed')
             rule = yaml.safe_load(data)
             rule.update(source=row['source'], asset_version=manifest['version'],
-                        asset_sha256=row['sha256'], license=manifest['license'])
+                        asset_sha256=row['sha256'], license=row.get('license', manifest['license']),
+                        origin=row.get('origin', 'upstream'),
+                        validation=row.get('validation', 'not_validated_on_course_samples'))
             rules.append(rule)
         if not rules:
             raise ValueError('Rule assets empty')
@@ -148,15 +151,27 @@ def condition(expression, selections):
     return result
 
 
+def rule_event_ids(rule):
+    source = rule.get('logsource')
+    if not isinstance(source, dict) or set(source) != {'category', 'product'} or source['product'] != 'windows':
+        raise ValueError('Unsupported logsource')
+    category = source['category']
+    if not isinstance(category, str) or category not in SIGMA_EVENT_IDS:
+        raise ValueError('Unsupported logsource')
+    return SIGMA_EVENT_IDS[category]
+
+
 def evaluate_rule(rule, event):
     try:
-        if rule['logsource'] != {'category':'process_creation','product':'windows'}:
-            raise ValueError('Unsupported logsource')
+        applicable = rule_event_ids(rule)
         detection = rule['detection']
         selections = {name:selector(value, event.get('fields',{})) for name,value in detection.items() if name!='condition'}
         value = condition(detection['condition'], selections)
     except (KeyError, TypeError, ValueError) as error:
         return dict(status='unsupported', reason=str(error))
+    if ('event_id' in event and event['event_id'] not in applicable or
+            'provider' in event and event['provider'] != 'Microsoft-Windows-Sysmon'):
+        return dict(status='not_observed')
     return dict(status='field_incompatible' if value is None else 'matched' if value else 'no_match')
 
 
@@ -291,7 +306,11 @@ def analyze(data, rules=None):
     except ValueError as error:
         rules=[]; rules_error=str(error)
     for rule in rules:
-        compatible=[e for e in sysmon if e['event_id']==1]
+        try:
+            applicable = rule_event_ids(rule)
+        except ValueError:
+            applicable = ()
+        compatible=[e for e in sysmon if e['event_id'] in applicable]
         statuses=Counter(); ids=[]
         # Validate even when there are no compatible events.
         validation=evaluate_rule(rule,{'fields':{}})
@@ -306,14 +325,19 @@ def analyze(data, rules=None):
         result=dict(rule_id=rule['id'], title=rule['title'], level=rule.get('level'), author=rule.get('author'),
             source=rule.get('source'), license=rule.get('license'), asset_version=rule.get('asset_version'),
             asset_sha256=rule.get('asset_sha256'), status=state, event_statuses=dict(statuses),
-            reason=validation.get('reason'), event_ids=ids)
+            reason=validation.get('reason'), event_ids=ids,
+            origin=rule.get('origin'), rule_status=rule.get('status'), validation=rule.get('validation'),
+            description=rule.get('description'), tags=rule.get('tags', []),
+            falsepositives=rule.get('falsepositives', []), logsource=rule.get('logsource'),
+            applicable_event_ids=list(applicable), evaluated_events=len(compatible))
         results.append(result)
         if ids: matches.append(result)
     observed=sorted({e['event_id'] for e in sysmon})
     incomplete=bool(errors or len(sysmon)!=len(events) or any(e['missing_fields'] or e['kind'] in ('unsupported','sensor_error') for e in events) or
                     any(r['status'] in ('unsupported','field_incompatible') for r in results))
-    status='unavailable' if rules_error else 'incomplete' if incomplete else 'matched' if matches else 'no_match' if any(e['event_id']==1 for e in sysmon) else 'not_observed'
-    return dict(schema=1, parser_version='sysmon-offline-v1', status=status,
+    evaluated_ids=sorted({identity for r in results if r['status'] != 'unsupported' for identity in r['applicable_event_ids']})
+    status='unavailable' if rules_error else 'incomplete' if incomplete else 'matched' if matches else 'no_match' if set(observed)&set(evaluated_ids) else 'not_observed'
+    return dict(schema=1, parser_version='sysmon-offline-v2', status=status,
         source=dict(sha256=hashlib.sha256(data).hexdigest(), size_bytes=len(data), format=source_format),
         static_policy_modified=False, events=events, processes=processes, matches=matches, rules=results,
         rules_error=rules_error, parse_errors=errors,
@@ -321,6 +345,8 @@ def analyze(data, rules=None):
             observed_event_ids=observed, unsupported_event_ids=sorted(set(observed)-set(KINDS)),
             unobserved_event_ids=sorted(set(KINDS)-set(observed)),
             missing_field_events=sum(bool(e['missing_fields']) for e in events),
+            rule_count=len(results), project_rule_count=sum(r['origin']=='project' for r in results),
+            rule_event_ids=evaluated_ids, unobserved_rule_event_ids=sorted(set(evaluated_ids)-set(observed)),
             sensor_configuration_known=False, completeness_proven=False),
         limits=dict(max_bytes=MAX_BYTES,max_events=MAX_EVENTS,normalized_evidence_bytes=768*1024),
         correlation_policy='host-guid-time-v1; pid fallback only inside unique explicit closed lifetime',

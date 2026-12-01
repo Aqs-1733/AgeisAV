@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "sigma-offline-v1",
+  "version": "sigma-offline-v2",
   "upstream_revision": "b7920ed31356fb7f6a9275b34737d8604c65bac3",
   "license": "DRL-1.1",
   "license_source": "https://raw.githubusercontent.com/SigmaHQ/Detection-Rule-License/bcbdc605172d00390572cd774ba395ec9e975dfc/LICENSE.Detection.Rules.md",
@@ -8,12 +8,114 @@
     {
       "file": "proc_creation_win_certutil_download.yml",
       "sha256": "1262c65c22592b28f2c63906462f07f9c0d95e8fa065405505d18979a5f278af",
-      "source": "https://github.com/SigmaHQ/sigma/blob/b7920ed31356fb7f6a9275b34737d8604c65bac3/rules/windows/process_creation/proc_creation_win_certutil_download.yml"
+      "source": "https://github.com/SigmaHQ/sigma/blob/b7920ed31356fb7f6a9275b34737d8604c65bac3/rules/windows/process_creation/proc_creation_win_certutil_download.yml",
+      "origin": "upstream",
+      "license": "DRL-1.1",
+      "validation": "synthetic_only; course_sample_validation_pending"
     },
     {
       "file": "proc_creation_win_whoami_groups_discovery.yml",
       "sha256": "9811f214ced5d77bc91b9ba4656513fd488a4c98e25f058fd43c3b86cb190cc1",
-      "source": "https://github.com/SigmaHQ/sigma/blob/b7920ed31356fb7f6a9275b34737d8604c65bac3/rules/windows/process_creation/proc_creation_win_whoami_groups_discovery.yml"
+      "source": "https://github.com/SigmaHQ/sigma/blob/b7920ed31356fb7f6a9275b34737d8604c65bac3/rules/windows/process_creation/proc_creation_win_whoami_groups_discovery.yml",
+      "origin": "upstream",
+      "license": "DRL-1.1",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_defender_disable.yml",
+      "sha256": "0abce011cfb1b8b9dda9f25c99ed9f14205631e95210002cfd017f9996d29055",
+      "source": "rules/sigma/aegisav_defender_disable.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_mshta_remote.yml",
+      "sha256": "88da1b6931e47bfb4c6ec8d1b49b8424c23cc05922973a5070cdbf581ef6514f",
+      "source": "rules/sigma/aegisav_mshta_remote.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_office_script_child.yml",
+      "sha256": "76c02e5ab043ef9f03777f4d48d1d9fe3aafe719b8bedbf8207d51a197d2a122",
+      "source": "rules/sigma/aegisav_office_script_child.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_powershell_encoded.yml",
+      "sha256": "ae7107dec8675f7f00aa36273f221418ed11b1edd4f055247a8a87a8eef969c7",
+      "source": "rules/sigma/aegisav_powershell_encoded.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_registry_run.yml",
+      "sha256": "3de596fb945f7ab291fb8ba303fb00e5a9d61c86faed6370355128de02e85de7",
+      "source": "rules/sigma/aegisav_registry_run.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_registry_winlogon.yml",
+      "sha256": "322a94b11f5648a0a23fbfb9450d791dc36ea060aec3610f1886c908384dab54",
+      "source": "rules/sigma/aegisav_registry_winlogon.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_regsvr32_remote.yml",
+      "sha256": "13eaa7f1702536b5b166e0b3282c081877ab89bd423bb869d737c3e0b0d9b6a8",
+      "source": "rules/sigma/aegisav_regsvr32_remote.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_rundll32_script.yml",
+      "sha256": "a6e2cd10aec618fe9a80c09efd8fdb398ed321fde825374bcac08861609e4dd3",
+      "source": "rules/sigma/aegisav_rundll32_script.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_scheduled_task.yml",
+      "sha256": "b853f656d715211af2ae12606997d0403c6d3396e10f456245983042b367dfc3",
+      "source": "rules/sigma/aegisav_scheduled_task.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_service_create.yml",
+      "sha256": "595fca7aa605beb853e5a33b94dfefe89925fa34f8edb7efb3540bbe84171988",
+      "source": "rules/sigma/aegisav_service_create.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_shadow_delete.yml",
+      "sha256": "9666a9bf302de8ecb5836c13ef69fb60df780dc802626d2f6616f4b6f28b0f97",
+      "source": "rules/sigma/aegisav_shadow_delete.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_startup_file.yml",
+      "sha256": "63efef4c68933fab792034c7e65b2081c1097dce3f12fb2c837ce8f27a05b2b1",
+      "source": "rules/sigma/aegisav_startup_file.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
     }
   ]
 }

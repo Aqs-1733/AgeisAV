@@ -1,0 +1,29 @@
+title: AegisAV - Scheduled Task Creation With User Writable Payload
+id: 74cb8b30-d6a0-4a2c-a201-000000000004
+status: experimental
+description: schtasks 创建任务且命令指向临时或用户可写目录，可能是持久化。
+author: AegisAV contributors
+date: 2026-12-01
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\schtasks.exe'
+    selection_create:
+        CommandLine|contains|all:
+            - '/create'
+            - '/tr'
+    selection_path:
+        CommandLine|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '\Users\Public\'
+    condition: selection_image and selection_create and selection_path
+falsepositives:
+    - Authorized administration, software installation or controlled security testing
+level: medium

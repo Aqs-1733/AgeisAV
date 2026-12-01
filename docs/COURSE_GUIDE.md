@@ -1,5 +1,7 @@
 # 课程验收与实验指南
 
+**2026-12-01 源码更新：** 下文八案例、两规则及原始提交范围均为历史记录。当前源码新增 12 条项目自编 Sigma 实验规则，总计 14 条，支持 Event 1/11/13 的规则检测；原八案例继续检查两条历史规则的预期结果。新增规则尚未完成真实课程样本日志验证，不能据此宣称全部教材 Lab 与五个额外样本检出。当前验收及导入示例见 [Sysmon 扩展说明](BEHAVIOR_ANALYSIS.md#coverage-v2)，既有便携 ZIP 未更新。
+
 整理日期：2026-11-22。以下实际结果来自 2026-10-23 的私有证据盘点与无害实验；本次合并文档没有重新执行恶意样本检测或平台查询。
 以五样本静态报告、教师 100 条 SHA-256 的 VT 报告、YARA 和 Sigma 实验为交付范围。
 详细查询接口见 [VT 查询](COURSE_HASH_QUERY.md)，检测效果与数据边界见 [评测](EVALUATION.md)。
@@ -201,7 +203,7 @@ python -m aegisav.teaching_cli analyze /existing/vm/path/teacher.exe --existing-
 
 上游 [OTRF 固定数据](https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/discovery/host/cmd_discover_iexplorer_version_registry.zip) 与 [该提交 MIT 许可](https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/LICENSE)可核对；不要把上游主分支的许可说明代替已固定版本。真实日志的主机名、用户、命令行按私有报告处理。
 
-### 适度扩展建议，尚未接入
+### 历史扩展建议（当前扩展见页首说明）
 
 先维持两条规则完成课堂验收。后续最多先增加以下两条教学候选；本次没有下载到规则目录、修改 manifest 或改变生产规则：
 

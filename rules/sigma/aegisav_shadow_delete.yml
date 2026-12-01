@@ -1,0 +1,28 @@
+title: AegisAV - Shadow Copy Deletion Command
+id: 74cb8b30-d6a0-4a2c-a201-000000000002
+status: experimental
+description: vssadmin 或 wmic 命令行包含卷影副本删除操作，需要核对备份维护用途。
+author: AegisAV contributors
+date: 2026-12-01
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.t1490
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_vss:
+        Image|endswith: '\vssadmin.exe'
+        CommandLine|contains|all:
+            - 'delete'
+            - 'shadows'
+    selection_wmic:
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains|all:
+            - 'shadowcopy'
+            - 'delete'
+    condition: 1 of selection_*
+falsepositives:
+    - Authorized administration, software installation or controlled security testing
+level: high

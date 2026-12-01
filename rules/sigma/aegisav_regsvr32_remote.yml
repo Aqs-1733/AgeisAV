@@ -1,0 +1,25 @@
+title: AegisAV - Regsvr32 Remote Scriptlet Command
+id: 74cb8b30-d6a0-4a2c-a201-000000000006
+status: experimental
+description: regsvr32 同时引用远程地址和 scrobj.dll，可能用于代理执行。
+author: AegisAV contributors
+date: 2026-12-01
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.t1218.010
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\regsvr32.exe'
+        CommandLine|contains: 'scrobj.dll'
+    selection_url:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+    condition: selection and selection_url
+falsepositives:
+    - Authorized administration, software installation or controlled security testing
+level: high

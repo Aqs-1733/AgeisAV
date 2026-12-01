@@ -1,0 +1,32 @@
+title: AegisAV - Office Spawns Script Or Command Interpreter
+id: 74cb8b30-d6a0-4a2c-a201-000000000008
+status: experimental
+description: Office 父进程创建脚本或命令解释器；需要检查宏和自动化用途。
+author: AegisAV contributors
+date: 2026-12-01
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.t1204.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\winword.exe'
+            - '\excel.exe'
+            - '\powerpnt.exe'
+            - '\outlook.exe'
+    selection_child:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\cmd.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+    condition: selection_parent and selection_child
+falsepositives:
+    - Authorized administration, software installation or controlled security testing
+level: medium

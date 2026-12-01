@@ -1,0 +1,29 @@
+title: AegisAV - Service Creation With User Writable Binary
+id: 74cb8b30-d6a0-4a2c-a201-000000000005
+status: experimental
+description: sc 创建服务且二进制位于用户可写目录，需要复核安装来源。
+author: AegisAV contributors
+date: 2026-12-01
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.t1543.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\sc.exe'
+    selection_create:
+        CommandLine|contains|all:
+            - ' create '
+            - 'binpath'
+    selection_path:
+        CommandLine|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '\Users\Public\'
+    condition: selection_image and selection_create and selection_path
+falsepositives:
+    - Authorized administration, software installation or controlled security testing
+level: medium

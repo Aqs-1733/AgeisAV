@@ -9,13 +9,13 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "df62430c6213754e67505f04a27d526f47c21e9e9524734e5657be54f7b1991f",
-      "bytes": 220
+      "sha256": "51ac53d8247c784163935726918582a12c7c455c96d700bd059d40146e78efe8",
+      "bytes": 571
     },
     {
       "path": "README.md",
-      "sha256": "8b53d855d3eba97ac1061834c88f987f0b6655d6f27603b31f877991a64ec9a2",
-      "bytes": 13596
+      "sha256": "0975a23a32cba1fb6f95eb05c0842a428e5ed081229b0db092c432acf45af642",
+      "bytes": 13871
     },
     {
       "path": "backend/aegisav/__init__.py",
@@ -29,8 +29,8 @@
     },
     {
       "path": "backend/aegisav/behavior.py",
-      "sha256": "98652b8a40689e73c4dcd75ae64d0eb138cb416e2e2ef4cba6c86f45f392ea39",
-      "bytes": 16937
+      "sha256": "6040d9776a00111055804e017311c58b0305a56ac79fe9c66c37917dbcfe5721",
+      "bytes": 18543
     },
     {
       "path": "backend/aegisav/behavior_api.py",
@@ -178,6 +178,11 @@
       "bytes": 647
     },
     {
+      "path": "backend/tests/fixtures/sysmon_coverage_synthetic.json",
+      "sha256": "d82f07093b90a7e59e6195352d0b6985da6708c8d0bb47bb1a07059a8f9daa39",
+      "bytes": 1659
+    },
+    {
       "path": "backend/tests/fixtures/sysmon_harmless.json",
       "sha256": "b0275810202ab02bef3cf7190e6ccc33afcc56cd1b0cac009ae9a8f13bc912b5",
       "bytes": 2434
@@ -231,6 +236,11 @@
       "path": "backend/tests/test_behavior_cli.py",
       "sha256": "3ff538db5e656bb0656e846e6886c47ae4b46ef31ce81cf0aab93b15ceb80732",
       "bytes": 1485
+    },
+    {
+      "path": "backend/tests/test_behavior_coverage.py",
+      "sha256": "f43222f6f470e4fe3309523b1f88d9b29113db182c4b010daf66c7fe3b70849c",
+      "bytes": 10398
     },
     {
       "path": "backend/tests/test_benign_checkpoint.py",
@@ -463,6 +473,21 @@
       "bytes": 2008
     },
     {
+      "path": "dataset/README.md",
+      "sha256": "efed92f5e9b7be8209d8f353b052915c0ee9e8c229623ddba283a85046729316",
+      "bytes": 2993
+    },
+    {
+      "path": "dataset/benign/.gitkeep",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "dataset/malicious/.gitkeep",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
       "path": "distribution/Access-Key.cmd",
       "sha256": "1c5f74920dee6f0e459cb56af4694bd857c8ec95453b2d51618968a614c26c18",
       "bytes": 90
@@ -524,13 +549,13 @@
     },
     {
       "path": "docs/BEHAVIOR_ANALYSIS.md",
-      "sha256": "e2a5bb63db4d8d0113feb8088359731c2c1f4e20c94292743118ef0e9470c4d6",
-      "bytes": 8637
+      "sha256": "5c9fc9a38203f0ed4d84b094472eef8ae187c738dde8ed1394266e27e6102524",
+      "bytes": 14625
     },
     {
       "path": "docs/COURSE_GUIDE.md",
-      "sha256": "e662561cbc87d8076484bc0583af8e090e9ed878513310af4f8718c66a102814",
-      "bytes": 22660
+      "sha256": "ad1fa5aec47ef870c6f072fb12a96b96798f0a05f2ad03fda758fb54a83b9dfc",
+      "bytes": 23194
     },
     {
       "path": "docs/COURSE_HASH_QUERY.md",
@@ -554,8 +579,8 @@
     },
     {
       "path": "docs/README.md",
-      "sha256": "7b692f81dc2d57443b5a83d99a840b3564f61fd81e42e8c698e33190957b49be",
-      "bytes": 2278
+      "sha256": "0951a8a2db1e0c5f7fa75136789d20acb715bbbab2ea278f20465e8a541b61f8",
+      "bytes": 2581
     },
     {
       "path": "docs/SYSTEM_DESIGN.md",
@@ -564,8 +589,8 @@
     },
     {
       "path": "docs/USER_GUIDE.md",
-      "sha256": "1dd7c25893785c5cdbcb02fd4f46fd846b27f2b1435513decd3466cd150f7d72",
-      "bytes": 8314
+      "sha256": "c636a440d7f58d6fc7f75f5902a29cd8354e902781c074a1c7f17be518c08d63",
+      "bytes": 8787
     },
     {
       "path": "docs/benchmarks/collection_expansion_summary_20261014.json",
@@ -636,6 +661,11 @@
       "path": "docs/examples/course-query/sha256.txt",
       "sha256": "6794eb79f509777f72a7087018bfadd7f3027f7b5235ed048e6313d8a1f8e26e",
       "bytes": 141
+    },
+    {
+      "path": "docs/plans/2026-12-01-sysmon-coverage.md",
+      "sha256": "9473080ed8ffe03e5bca63c86a5ad39a5ae7189072775780707923400e4e67ea",
+      "bytes": 3395
     },
     {
       "path": "experiments/NATIVE_SSDEEP_LICENSE.txt",
@@ -724,8 +754,8 @@
     },
     {
       "path": "experiments/course_sigma_demo.py",
-      "sha256": "0ff07a1a0dc4c23c3922d34b8b9d992935ae4a81f0d08c57874433cb941d3831",
-      "bytes": 4799
+      "sha256": "0cde07a3ab9dc19b9cf67606a58cc3f24084269b97f665a84aa61df1642e06b6",
+      "bytes": 4844
     },
     {
       "path": "experiments/ember_baseline.py",
@@ -879,8 +909,8 @@
     },
     {
       "path": "frontend/src/components/behavior-workspace.tsx",
-      "sha256": "017b1ed10aa335e85148f8e64d4a9f9774e83aec84b80291438510ba1f3021ec",
-      "bytes": 12463
+      "sha256": "5ca78b2023182fa1103f395696f39d0731656dd9547c818bd81e58f6acb87b91",
+      "bytes": 14488
     },
     {
       "path": "frontend/src/components/charts.tsx",
@@ -939,8 +969,8 @@
     },
     {
       "path": "frontend/src/lib/behavior.ts",
-      "sha256": "743ac8b08da7c1fdab81232e3811dc6c95b9ac200a129cb0d1ef32771e5e9cf2",
-      "bytes": 2120
+      "sha256": "302996bdb989fbc4b68a32765f52a577c22b148dd0bcf347529ce0e58cc8ec8c",
+      "bytes": 2472
     },
     {
       "path": "frontend/src/lib/use-api.ts",
@@ -983,14 +1013,79 @@
       "bytes": 2657
     },
     {
+      "path": "rules/sigma/LICENSE.AegisAV.txt",
+      "sha256": "dd04b163ad52a9d6b877bb34ea4163b58c2a6e1cb0c3ed0640356c8661d6c3bc",
+      "bytes": 1148
+    },
+    {
       "path": "rules/sigma/LICENSE.Detection.Rules.md",
       "sha256": "d5f4c36a0528e01cfdd9e4fc60879201d3af49b41c520200643d321fe53da5f9",
       "bytes": 1896
     },
     {
+      "path": "rules/sigma/aegisav_defender_disable.yml",
+      "sha256": "0abce011cfb1b8b9dda9f25c99ed9f14205631e95210002cfd017f9996d29055",
+      "bytes": 895
+    },
+    {
+      "path": "rules/sigma/aegisav_mshta_remote.yml",
+      "sha256": "88da1b6931e47bfb4c6ec8d1b49b8424c23cc05922973a5070cdbf581ef6514f",
+      "bytes": 828
+    },
+    {
+      "path": "rules/sigma/aegisav_office_script_child.yml",
+      "sha256": "76c02e5ab043ef9f03777f4d48d1d9fe3aafe719b8bedbf8207d51a197d2a122",
+      "bytes": 1001
+    },
+    {
+      "path": "rules/sigma/aegisav_powershell_encoded.yml",
+      "sha256": "ae7107dec8675f7f00aa36273f221418ed11b1edd4f055247a8a87a8eef969c7",
+      "bytes": 860
+    },
+    {
+      "path": "rules/sigma/aegisav_registry_run.yml",
+      "sha256": "3de596fb945f7ab291fb8ba303fb00e5a9d61c86faed6370355128de02e85de7",
+      "bytes": 1036
+    },
+    {
+      "path": "rules/sigma/aegisav_registry_winlogon.yml",
+      "sha256": "322a94b11f5648a0a23fbfb9450d791dc36ea060aec3610f1886c908384dab54",
+      "bytes": 1056
+    },
+    {
+      "path": "rules/sigma/aegisav_regsvr32_remote.yml",
+      "sha256": "13eaa7f1702536b5b166e0b3282c081877ab89bd423bb869d737c3e0b0d9b6a8",
+      "bytes": 788
+    },
+    {
+      "path": "rules/sigma/aegisav_rundll32_script.yml",
+      "sha256": "a6e2cd10aec618fe9a80c09efd8fdb398ed321fde825374bcac08861609e4dd3",
+      "bytes": 773
+    },
+    {
+      "path": "rules/sigma/aegisav_scheduled_task.yml",
+      "sha256": "b853f656d715211af2ae12606997d0403c6d3396e10f456245983042b367dfc3",
+      "bytes": 940
+    },
+    {
+      "path": "rules/sigma/aegisav_service_create.yml",
+      "sha256": "595fca7aa605beb853e5a33b94dfefe89925fa34f8edb7efb3540bbe84171988",
+      "bytes": 925
+    },
+    {
+      "path": "rules/sigma/aegisav_shadow_delete.yml",
+      "sha256": "9666a9bf302de8ecb5836c13ef69fb60df780dc802626d2f6616f4b6f28b0f97",
+      "bytes": 868
+    },
+    {
+      "path": "rules/sigma/aegisav_startup_file.yml",
+      "sha256": "63efef4c68933fab792034c7e65b2081c1097dce3f12fb2c837ce8f27a05b2b1",
+      "bytes": 993
+    },
+    {
       "path": "rules/sigma/manifest.json",
-      "sha256": "b8e20fbc1a9001a08e563bfac70fcc0ffd1d89cbf504e643cf6874456a87aab6",
-      "bytes": 971
+      "sha256": "9753c40adf936e0a932958577c804b46dd58aa21c74ec8eb52869151b0287ecb",
+      "bytes": 5097
     },
     {
       "path": "rules/sigma/proc_creation_win_certutil_download.yml",
@@ -2408,47 +2503,38 @@
       "bytes": 5099
     }
   ],
-  "inherited_public_gate_revision": "a4a76fd9334eb7eb275512ada3a9c773b31175bb",
+  "inherited_public_gate_revision": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
   "changed_paths": [
+    ".gitignore",
     "README.md",
-    "backend/aegisav/api.py",
-    "backend/aegisav/desktop.py",
-    "backend/aegisav/hashes.py",
-    "backend/aegisav/scanner.py",
-    "backend/aegisav/yara_engine.py",
-    "distribution/Read-Me-First.txt",
+    "backend/aegisav/behavior.py",
+    "backend/tests/fixtures/sysmon_coverage_synthetic.json",
+    "backend/tests/test_behavior_coverage.py",
+    "dataset/README.md",
+    "dataset/benign/.gitkeep",
+    "dataset/malicious/.gitkeep",
     "docs/BEHAVIOR_ANALYSIS.md",
     "docs/COURSE_GUIDE.md",
-    "docs/SYSTEM_DESIGN.md",
+    "docs/README.md",
     "docs/USER_GUIDE.md",
-    "experiments/build_windows_delivery.py",
-    "experiments/serve_local.py",
-    "frontend/package-lock.json",
-    "frontend/package.json",
-    "frontend/src/app/assets/page.tsx",
-    "frontend/src/app/behavior/page.tsx",
-    "frontend/src/app/dashboard/page.tsx",
-    "frontend/src/app/globals.css",
-    "frontend/src/app/layout.tsx",
-    "frontend/src/app/linen/page.tsx",
-    "frontend/src/app/page.tsx",
-    "frontend/src/app/report/page.tsx",
-    "frontend/src/app/statistics/page.tsx",
-    "frontend/src/app/tasks/page.tsx",
-    "frontend/src/components/asset-status.tsx",
+    "docs/plans/2026-12-01-sysmon-coverage.md",
+    "experiments/course_sigma_demo.py",
     "frontend/src/components/behavior-workspace.tsx",
-    "frontend/src/components/charts.tsx",
-    "frontend/src/components/dashboard.tsx",
-    "frontend/src/components/dot-number.tsx",
-    "frontend/src/components/home.tsx",
-    "frontend/src/components/report-detail.tsx",
-    "frontend/src/components/runtime-statistics.tsx",
-    "frontend/src/components/scan-composer.tsx",
-    "frontend/src/components/shell.tsx",
-    "frontend/src/components/source-map.tsx",
-    "frontend/src/components/task-ledger.tsx",
-    "frontend/src/lib/api.ts",
-    "frontend/src/lib/use-api.ts"
+    "frontend/src/lib/behavior.ts",
+    "rules/sigma/LICENSE.AegisAV.txt",
+    "rules/sigma/aegisav_defender_disable.yml",
+    "rules/sigma/aegisav_mshta_remote.yml",
+    "rules/sigma/aegisav_office_script_child.yml",
+    "rules/sigma/aegisav_powershell_encoded.yml",
+    "rules/sigma/aegisav_registry_run.yml",
+    "rules/sigma/aegisav_registry_winlogon.yml",
+    "rules/sigma/aegisav_regsvr32_remote.yml",
+    "rules/sigma/aegisav_rundll32_script.yml",
+    "rules/sigma/aegisav_scheduled_task.yml",
+    "rules/sigma/aegisav_service_create.yml",
+    "rules/sigma/aegisav_shadow_delete.yml",
+    "rules/sigma/aegisav_startup_file.yml",
+    "rules/sigma/manifest.json"
   ],
   "secret_values_read": false,
   "secrets_checked": 0,
@@ -2458,12 +2544,13 @@
   "private_history_included": false,
   "limitation": "Generic checks plus review; no assertion of exact secret-value exclusion for changed blobs.",
   "public_update": {
-    "date": "2026-11-30",
-    "parent_revision": "d5e3ade245320dbd28c03bb303dc54b2324e37b3",
-    "removed_files": 70,
-    "scope": "Simplify scanner/API code with byte-identical reports, remove one-off research scripts and their tests, replace the Linen UI with the dark dashboard frontend (/ workbench, /dashboard/, detection source map), and move launchers from /linen/ to /.",
+    "date": "2026-12-01",
+    "parent_revision": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+    "removed_files": 0,
+    "scope": "Expand offline Sysmon detection with twelve original Sigma rules, explicit Event 1/11/13 routing and provenance UI; add synthetic regressions and a dataset skeleton with collection documentation. No sample payloads, local manifests or detection results published.",
     "source_revision_semantics": "source_revision retains original export provenance; files bind the staged public tree.",
     "private_identity_catalog_read": false,
-    "checks": "Single squashed change on the public parent; no private commits included. Staged blob SHA256/size; generic checks of every added line for e-mail addresses, user paths, credentials, private-file markers and 64-hex sample hashes found none."
+    "checks": "Refreshed staged blob SHA256/size for all tracked public files. Changed blobs checked for common credential/private-key patterns, personal local paths and binary/sample payloads; none found. Only public parent history is included. No exact secret-value or private-identity catalogue comparison performed.",
+    "validation": "59 focused backend tests passed; frontend typecheck and build passed. Existing Next.js security advisory remains; no dependency upgrade or real malware evaluation performed."
   }
 }

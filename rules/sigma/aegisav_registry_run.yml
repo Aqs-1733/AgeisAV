@@ -1,0 +1,31 @@
+title: AegisAV - Run Key Set To Script Or User Writable Payload
+id: 74cb8b30-d6a0-4a2c-a201-000000000010
+status: experimental
+description: Run 或 RunOnce 值设置为用户可写路径或脚本宿主，可能形成登录持久化。
+author: AegisAV contributors
+date: 2026-12-01
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.t1547.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection_key:
+        TargetObject|contains:
+            - '\Software\Microsoft\Windows\CurrentVersion\Run\'
+            - '\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+    selection_payload:
+        Details|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '\Users\Public\'
+            - 'powershell'
+            - 'wscript'
+            - 'cscript'
+            - 'mshta'
+    condition: selection_key and selection_payload
+falsepositives:
+    - Authorized administration, software installation or controlled security testing
+level: medium

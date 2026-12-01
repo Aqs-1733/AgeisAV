@@ -1,5 +1,70 @@
 # Stage F：离线 Windows 行为证据
 
+<a id="coverage-v2"></a>
+
+## 2026-12-01 源码：扩展规则与半自动上传
+
+当前资产集为 `sigma-offline-v2`，共 **14 条：12 条项目自编 experimental 规则（MIT），两条原样保留的 SigmaHQ test 规则（DRL-1.1）**。下文提及 `sigma-offline-v1`、两规则及旧结果处均为历史记录；既有 0.2.0 / 0.2.1rc1 ZIP 没有更新。
+
+| 检测内容 | Sysmon 事件 | 自编文件前缀 `rules/sigma/aegisav_` |
+| --- | --- | --- |
+| PowerShell 编码命令参数 | 1 | `powershell_encoded.yml` |
+| vssadmin / wmic 删除卷影副本 | 1 | `shadow_delete.yml` |
+| PowerShell 关闭 Defender 实时监控参数 | 1 | `defender_disable.yml` |
+| 创建任务并引用用户可写目录 | 1 | `scheduled_task.yml` |
+| 创建服务并引用用户可写目录 | 1 | `service_create.yml` |
+| Regsvr32 远程脚本组件 | 1 | `regsvr32_remote.yml` |
+| Mshta 远程或内联脚本 | 1 | `mshta_remote.yml` |
+| Office 创建脚本/命令解释器 | 1 | `office_script_child.yml` |
+| Rundll32 内联脚本 | 1 | `rundll32_script.yml` |
+| Run / RunOnce 设置为脚本或用户可写路径 | 13 | `registry_run.yml` |
+| Winlogon Shell / Userinit 设置为可疑路径 | 13 | `registry_winlogon.yml` |
+| 启动目录创建可执行文件、脚本或快捷方式 | 11 | `startup_file.yml` |
+
+这是基于常见行为特征编写的项目规则，不是对公开规则改名，也不表示已覆盖课程全部样本。条件采用字符串/布尔子集，可被编码、参数变体、重命名或其他持久化方法绕过；合法维护、安装、宏自动化也可能命中。先复核原事件及上下文，不能用单条信号确认恶意性。
+
+匹配器明确映射 Windows `process_creation → 1`、`registry_set → 13`、`file_event → 11`，不会把 Event 12 删除键或 Event 14 重命名误当作值设置，也不会把文件删除当文件创建。其他已解析事件仍可显示为时间线证据，但没有对应检测规则。映射依据 [Microsoft Sysmon 事件定义](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)，规则 logsource 与 experimental 状态见 [Sigma 官方规则说明](https://sigmahq.io/docs/basics/rules.html)。
+
+报告新增来源类型、规则状态、技术标签、误报说明、适用事件、实际评估事件数及检测覆盖；旧持久报告字段缺失时显示未记录。每份规则按清单摘要校验，逐条保留许可；规则不可用、字段缺失和未观察事件仍与未命中分开。出现 `incomplete` 时仍保留并显示已经命中的信号。静态裁决不变。
+
+### 上传与演示
+
+1. 从源码安装依赖、构建并启动服务，打开 `/behavior/`。
+2. 选择 `backend/tests/fixtures/sysmon_coverage_synthetic.json` 并点击“分析日志”。这是三条合成描述，不运行其中的命令；预期 3 事件、1 进程、3 条自编规则信号（编码命令、Run 键和启动目录）。
+3. 查看“本次检测覆盖”、展开规则并点击“查看证据”，再导出 JSON；报告和历史保存在原本的行为数据库。
+4. 真实课程日志从既有隔离 Windows 采集环境导出，不将恶意 PE 搬到日常主机。只需导出日志，不需要为本功能新执行恶意程序。
+
+原生 EVTX 仍需先导出 UTF-8 XML。以下 PowerShell 仅查询采集机已有的 Sysmon 日志，不安装或更改 Sysmon，不运行攻击行为。请在隔离采集机执行，选择新的私有输出文件；需具备读取该日志的权限：
+
+```powershell
+$SysmonOutput = 'D:\private-evidence\sysmon-new.xml'
+$RecentEvents = Get-WinEvent -FilterHashtable @{
+    LogName = 'Microsoft-Windows-Sysmon/Operational'
+    StartTime = (Get-Date).AddMinutes(-15)
+    Id = 1,3,5,11,12,13,14,22,23,26,255
+} -MaxEvents 500 -ErrorAction Stop
+$SysmonXml = '<Events>' + (($RecentEvents | ForEach-Object { $_.ToXml() }) -join "`n") + '</Events>'
+$SysmonBytes = [System.Text.UTF8Encoding]::new($false).GetBytes($SysmonXml)
+if ($SysmonBytes.Length -gt 4MB) { throw '日志超过 4 MiB，请缩短时间范围后重新导出。' }
+$SysmonStream = [System.IO.File]::Open($SysmonOutput, [System.IO.FileMode]::CreateNew)
+try { $SysmonStream.Write($SysmonBytes, 0, $SysmonBytes.Length) } finally { $SysmonStream.Dispose() }
+```
+
+父目录须已存在。最多 500 条及 15 分钟窗口只是有界导出；达到上限时应缩短窗口分批导出，不可宣称日志完整。进程链需要相关 Event 1；注册表规则依赖 `TargetObject` / `Details`，Office 子进程规则依赖 `ParentImage`。未采集到相应事件或字段时不会自动补齐。日志中的用户、主机、路径和命令行可能敏感，传回分析前按需脱敏并保留原件及对应关系。
+
+### 功能验证
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest backend/tests/test_behavior.py backend/tests/test_behavior_coverage.py backend/tests/test_behavior_api.py backend/tests/test_behavior_cli.py backend/tests/test_course_sigma_demo.py -q
+npm --prefix frontend run typecheck
+```
+
+新增测试为每条自编规则提供阳性、正常操作近似反例、字段缺失和错误事件/来源测试，同时检查 XML/JSON、规则资产篡改、真实 API 保存和受限 CLI。合成验证只能说明这些固定条件及接线工作正常，不能当作真实样本召回率或误报率。
+
+2026-12-01 实际验证：Windows、CPython 3.12.16、`requirements-win-py312.txt` 固定依赖；上述五份测试文件 **59 passed**，一个既有 AnyIO 弃用警告。覆盖真实受限子进程上传及重启后的报告读取；没有运行恶意样本。前端 `typecheck` 和生产 `build` 通过。首次构建因现有 Next.js 16.4.0 的已知漏洞提醒退出，再次构建完成但仍有告警；本次未升级依赖。这些结果只适用于当前源码，不替代完整回归、浏览器交互验收或真实日志评测。
+
+## 原始实现与历史说明
+
 ## 运行
 
 安装既有 Python 3.12 环境及新增固定依赖 `PyYAML==6.0.3`（MIT），重新构建前端：
@@ -40,7 +105,7 @@ JSON 字段名区分大小写，事件字段值为字符串。时间必须带时
 
 固定 upstream `b7920ed31356fb7f6a9275b34737d8604c65bac3`，清单 `rules/sigma/manifest.json`，资产集 `sigma-offline-v1`。每次受限解析校验原文件 SHA，使用 `yaml.safe_load`；不接受任意规则上传。命中报告保留作者（DRL 要求）、规则 ID、来源、版本、资产 SHA、级别和事件 ID。发现测试状态规则不等于生产准确率已验证。
 
-支持 Windows process_creation 映射 Event 1，字段 map 的 AND、list-of-maps 的 OR、字符串值/列表、默认不区分大小写的 Sigma `*` / `?` 与转义、`contains` / `startswith` / `endswith` / `all`；条件为 selector、括号、and/or/not、all/1 of glob/them。字符串匹配不做分词、编码转换或命令执行。
+当前支持 Windows process_creation 映射 Event 1、registry_set 映射 Event 13、file_event 映射 Event 11；字段 map 的 AND、list-of-maps 的 OR、字符串值/列表、默认不区分大小写的 Sigma `*` / `?` 与转义、`contains` / `startswith` / `endswith` / `all`；条件为 selector、括号、and/or/not、all/1 of glob/them。字符串匹配不做分词、编码转换或命令执行。
 
 **不支持** regex/re、windash、base64、cidr、fieldref、数值比较、聚合/时间窗、多事件 correlation、其他 logsource、null/非字符串检测值。逐条完整检查，非命中分支中的不支持项也标 unsupported。缺字段使用三值逻辑，`not missing` 不会变成命中。unsupported / field_incompatible / not_observed / unavailable 与 no_match 分开呈现。
 

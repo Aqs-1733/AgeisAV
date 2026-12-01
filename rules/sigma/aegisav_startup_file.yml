@@ -1,0 +1,31 @@
+title: AegisAV - Executable Or Script Created In Startup Folder
+id: 74cb8b30-d6a0-4a2c-a201-000000000012
+status: experimental
+description: 启动目录出现可执行文件或脚本，可能形成登录持久化；合法安装也可能触发。
+author: AegisAV contributors
+date: 2026-12-01
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.t1547.001
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_folder:
+        TargetFilename|contains: '\Microsoft\Windows\Start Menu\Programs\Startup\'
+    selection_extension:
+        TargetFilename|endswith:
+            - '.exe'
+            - '.dll'
+            - '.ps1'
+            - '.vbs'
+            - '.js'
+            - '.bat'
+            - '.cmd'
+            - '.hta'
+            - '.lnk'
+    condition: selection_folder and selection_extension
+falsepositives:
+    - Authorized administration, software installation or controlled security testing
+level: medium
