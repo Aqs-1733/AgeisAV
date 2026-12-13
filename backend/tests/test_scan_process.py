@@ -1,16 +1,45 @@
+import io
 import sys
+import zipfile
 from pathlib import Path
 import threading
 import time
 
 import pytest
 
+from aegisav.file_formats import zip_layout_hint
 from aegisav.scan_process import ProcessScanner
 from aegisav.tasks import ScanStopped
 
 
 def runner(code):
     return ProcessScanner(command=[sys.executable, str(Path(__file__).with_name('fixtures_scan_worker.py')), code], memory_bytes=512*1024**2)
+
+
+@pytest.mark.parametrize("kind, entries", [
+    ("apk", ["META-INF/MANIFEST.MF", "AndroidManifest.xml", "classes.dex"]),
+    ("jar", ["META-INF/MANIFEST.MF"]),
+    ("word", ["[Content_Types].xml", "word/document.xml"]),
+    ("excel", ["[Content_Types].xml", "xl/workbook.xml"]),
+    ("powerpoint", ["[Content_Types].xml", "ppt/presentation.xml"]),
+    ("zip", ["assets/classes.dex"]),
+])
+def test_archive_hint_only_reads_directory(kind, entries, monkeypatch):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as archive:
+        for name in entries:
+            archive.writestr(name, b"AndroidManifest.xml classes.dex")
+        archive.comment = b"test"
+    data = buf.getvalue()
+    assert zip_layout_hint(data) == kind
+    assert zip_layout_hint(data[:-1]) is None
+    assert zip_layout_hint(data.replace(b"PK\x01\x02", b"0000")) is None
+    if kind == "apk":
+        monkeypatch.setenv("AEGISAV_INCLUDE_OTHER", "1")
+        runner = ProcessScanner.for_static_service()
+        report = runner.scan(data, threading.Event(), time.monotonic() + 15)
+        assert (report["file_format"], report["format_hint"]) == ("other", "apk")
+        assert report["verdict"] == "undetermined"
 
 
 def test_unsupported_input_is_rejected_before_loading_engine_configuration(monkeypatch):

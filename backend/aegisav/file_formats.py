@@ -1,4 +1,5 @@
 import re
+import struct
 
 
 # A format signature for routing, independent of the filename. Full PDF parsing
@@ -21,3 +22,35 @@ def require_static_format(data: bytes, *, include_other: bool = False) -> str:
             return "other"
         raise ValueError("Input is not a supported PE or PDF file")
     return kind
+
+
+def zip_layout_hint(data: bytes) -> str | None:
+    """Read bounded classic ZIP directory metadata only. Never use as a verdict."""
+    if not data.startswith(b"PK\x03\x04"):
+        return None
+    end = data.rfind(b"PK\x05\x06", -65557)
+    if end < 0 or end + 22 > len(data):
+        return None
+    disk, start, local, count, size, pos, comment = struct.unpack_from("<4H2IH", data, end + 4)
+    if (disk or start or local != count or not 0 < count <= 16384
+            or pos + size != end or end + 22 + comment != len(data)):
+        return None
+    names = set()
+    for _ in range(count):
+        if pos + 46 > end or not data.startswith(b"PK\x01\x02", pos):
+            return None
+        length, extra, note = struct.unpack_from("<3H", data, pos + 28)
+        pos += 46
+        if 0 < length <= 32:
+            names.add(data[pos:pos + length])
+        pos += length + extra + note
+    if pos != end:
+        return None
+    if {b"AndroidManifest.xml", b"classes.dex"} <= names:
+        return "apk"
+    if b"[Content_Types].xml" in names:
+        for marker, kind in ((b"word/document.xml", "word"), (b"xl/workbook.xml", "excel"),
+                             (b"ppt/presentation.xml", "powerpoint")):
+            if marker in names:
+                return kind
+    return "jar" if b"META-INF/MANIFEST.MF" in names else "zip"

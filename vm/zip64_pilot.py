@@ -399,6 +399,7 @@ def main():
                     raise ValueError("Scan report identity mismatch")
                 return {
                     "verdict": report["verdict"],
+                    **({"format_hint": report["format_hint"]} if "format_hint" in report else {}),
                     **({"pe_validation": "failed"} if report.get("file_format") == "invalid_pe" else {}),
                     "engines": {name: summarize_engine(engine) for name, engine in report["engines"].items()},
                     "model": {key: report["engines"]["lightgbm"].get(key)
