@@ -1,6 +1,7 @@
 """Bounded development scan of a single existing archive in the offline Ubuntu VM."""
 
 import argparse
+import errno
 from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, nullcontext
@@ -115,6 +116,52 @@ def archive_unchanged(source, original):
     current = os.fstat(source.fileno())
     return (current.st_size, current.st_mtime_ns, current.st_ctime_ns) == (
         original.st_size, original.st_mtime_ns, original.st_ctime_ns)
+
+
+def verify_archive(source, expected, *, record=False, pin=None):
+    """Bind a full SHA-256 to a canonical map of nonzero 1 MiB pages."""
+    source.seek(0)
+    proof = {}
+    if not record and pin is None:
+        digest = hashlib.file_digest(source, "sha256").hexdigest()
+    else:
+        if pin is not None and not expected:
+            raise ValueError("Sparse replay requires a saved archive SHA-256")
+        size = os.fstat(source.fileno()).st_size
+        pages = hashlib.sha256(b"AegisAV-sparse-v1\0" + struct.pack("<Q", size))
+        full = hashlib.sha256()
+        zeros = bytes(MIB)
+        offset = 0
+        while offset < size:
+            if pin is not None:
+                # Only replay uses extent hints. A filesystem reporting dense
+                # data still produces the same pin, reading every page.
+                try:
+                    position = os.lseek(source.fileno(), offset, os.SEEK_DATA)
+                except OSError as error:
+                    if error.errno == errno.ENXIO:
+                        break
+                    raise
+                offset = position // MIB * MIB
+                source.seek(offset)
+            count = min(MIB, size-offset)
+            block = source.read(count)
+            if len(block) != count:
+                raise ValueError("Short read during archive verification")
+            if pin is None:
+                full.update(block)
+            if block != zeros[:count]:
+                pages.update(struct.pack("<Q", offset) + hashlib.sha256(block).digest())
+            offset += count
+        digest = full.hexdigest() if pin is None else expected
+        pages.update(bytes.fromhex(digest))
+        if pin is not None and pages.hexdigest() != pin:
+            raise ValueError("Sparse pin does not match this projection and archive SHA-256")
+        proof = {"sparse_pin": pages.hexdigest(),
+                 "archive_verification": "full_sha256" if pin is None else "sparse_v1"}
+    if expected is not None and digest != expected:
+        raise ValueError("Saved selection does not match this archive SHA-256")
+    return digest, proof
 
 
 def read_members(package, password, indices, prefix_screen, include_pdf, include_other):
@@ -238,6 +285,10 @@ def main():
     parser.add_argument("--indices-file", type=Path, action="append",
                         help="Replay a saved header. Repeat for up to four disjoint batches of the same archive")
     parser.add_argument("--password-file", type=Path)
+    verification = parser.add_mutually_exclusive_group()
+    verification.add_argument("--record-sparse-pin", action="store_true",
+                              help="Record a sparse replay pin during full SHA-256 verification")
+    verification.add_argument("--sparse-pin", help="Trusted pin from a previous full scan of this projection")
     parser.add_argument("--prefix-screen", action="store_true",
                         help="Skip full CRC validation for entries without a supported format prefix")
     parser.add_argument("--include-pdf", action="store_true", help="Scan PDF members alongside PE")
@@ -246,6 +297,8 @@ def main():
                         help="Keep generic engine results for invalid PE candidates and exclude them from PE ML")
     parser.add_argument("--workers", type=int, choices=(1, 2), default=1, help="Bounded offline scan concurrency")
     args = parser.parse_args()
+    if args.sparse_pin is not None and not args.indices_file:
+        parser.error("--sparse-pin requires --indices-file")
     if args.indices_file and (args.count is not None or args.seed is not None):
         parser.error("--indices-file cannot be combined with --count or --seed")
     count = args.count if args.count is not None else 24
@@ -267,7 +320,8 @@ def main():
         f'main(include_other={args.include_other}, scan_invalid_pe={args.scan_invalid_pe})',
     ] if args.include_other or args.scan_invalid_pe else None
 
-    with archive.open("rb") as source:
+    # Extent seeks share the file descriptor with ZipFile. Avoid stale read-ahead.
+    with archive.open("rb", buffering=0 if args.sparse_pin is not None else -1) as source:
         original = os.fstat(source.fileno())
         if not stat.S_ISREG(original.st_mode) or original.st_size > 48 * 1024 * MIB:
             raise ValueError("Expected a regular archive up to 48 GiB")
@@ -300,12 +354,10 @@ def main():
                     raise ValueError("Empty password")
             else:
                 password = None
-            source.seek(0)
             hash_started = time.perf_counter()
-            archive_sha256 = hashlib.file_digest(source, "sha256").hexdigest()
+            archive_sha256, proof = verify_archive(source, expected_archive, record=args.record_sparse_pin,
+                                                   pin=args.sparse_pin)
             hash_seconds = time.perf_counter() - hash_started
-            if expected_archive is not None and archive_sha256 != expected_archive:
-                raise ValueError("Saved selection does not match this archive SHA-256")
             if not archive_unchanged(source, original):
                 raise ValueError("Archive changed during verification")
             deadline = time.monotonic() + 600
@@ -352,7 +404,7 @@ def main():
 
                 record({"schema": 1 if len(sizes) == 1 else 2, "archive_sha256": archive_sha256,
                         "archive_hash_seconds": hash_seconds, **({"batch_sizes": sizes} if len(sizes) > 1 else {}),
-                        "entries": entries,
+                        "entries": entries, **proof,
                         "files": len(files), "size_limit_exclusions": sum(
                             package.infolist()[i].file_size > MAX_MEMBER for i in files),
                         "isolation": isolation, "role": "development", "labels": "unknown",

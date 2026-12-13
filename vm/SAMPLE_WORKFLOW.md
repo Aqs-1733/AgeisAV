@@ -111,6 +111,23 @@ PYTHONPATH=backend python -B -m vm.zip64_pilot /absolute/path/input.zip /absolut
 投影只覆盖冻结索引，应使用绑定到该投影摘要的索引清单。去除历史索引后抽样的批次仅凭种子和数量无法重放。
 换样或全量评测需补齐对应区段。仅传输加密区段，不转移解密产物。
 
+### 重复验证稀疏投影
+
+仅适用于既有隔离 Linux 客户机中同一份稀疏投影的反复扫描。默认仍逐字节计算完整 SHA-256。
+首次给原命令加 `--record-sparse-pin`，在一次顺序读取中计算完整摘要及复测校验值。确认末行的
+`completed` 和 `archive_stable` 均为真，再将首行保存为受信清单，保护它和 `sparse_pin` 免受修改。
+
+```bash
+PYTHONPATH=backend python -B -m vm.zip64_pilot projection.zip first.jsonl --indices-file selection.json --record-sparse-pin --include-other --scan-invalid-pe --workers 2
+head -n 1 first.jsonl > trusted-header.json
+pin=$(python -c 'import json; print(json.load(open("trusted-header.json"))["sparse_pin"])')
+PYTHONPATH=backend python -B -m vm.zip64_pilot projection.zip repeat.jsonl --indices-file trusted-header.json --sparse-pin "$pin" --include-other --scan-invalid-pe --workers 2
+```
+
+复测依据文件系统的 `SEEK_DATA` 跳过空洞，重新检查文件长度、非零 1 MiB 块的位置与摘要，以及绑定的原完整摘要。
+`archive_verification=sparse_v1` 表示本次按块复核，`archive_sha256` 沿用首次完整验证的身份。
+不要从待检归档或不可信来源接受校验值。校验失败时先检查文件和清单，禁止自动重建基准。文件系统不支持该接口时使用默认完整校验。
+
 ## 后续独立数据集仍需落实的步骤
 
 - 样本必须来自许可及标签可核查的来源，先冻结实验协议和样本批次，核对用户对大规模下载的授权。不能把测试 SHA-256 加入参考库后报告未知样本检出率。

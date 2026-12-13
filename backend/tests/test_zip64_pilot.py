@@ -1,3 +1,5 @@
+import errno
+import hashlib
 import json
 import os
 import struct
@@ -7,6 +9,41 @@ import zipfile
 import pytest
 
 from vm.zip64_pilot import archive_unchanged, inspect_archive, read_sample_batches, read_sample_selection, scan_sample
+
+
+def test_sparse_pin_binds_bytes_positions_size_and_original_digest(tmp_path, monkeypatch):
+    from vm.zip64_pilot import MIB, verify_archive
+
+    path = tmp_path / "sparse"
+    original = b"a" + bytes(3*MIB-1) + b"tail"
+    path.write_bytes(original)
+    expected = hashlib.sha256(original).hexdigest()
+    with path.open('rb') as stream:
+        assert verify_archive(stream, expected) == (expected, {})
+        digest, proof = verify_archive(stream, expected, record=True)
+    assert digest == expected
+    pin = proof["sparse_pin"]
+    # Simulate extent queries on platforms without SEEK_DATA, including all-hole tails.
+    monkeypatch.setattr(os, "SEEK_DATA", 3, raising=False)
+    def seek_data(fd, offset, how):
+        assert how == os.SEEK_DATA
+        data = path.read_bytes()
+        position = len(data) - len(data[offset:].lstrip(b"\0"))
+        if position == len(data):
+            raise OSError(errno.ENXIO, "No more data")
+        return position
+    monkeypatch.setattr(os, "lseek", seek_data)
+    with path.open('rb') as stream:
+        assert verify_archive(stream, expected, pin=pin)[0] == digest
+        with pytest.raises(ValueError, match="pin"):
+            verify_archive(stream, "b"*64, pin=pin)
+        with pytest.raises(ValueError, match="requires"):
+            verify_archive(stream, None, pin=pin)
+    for changed in (original[:-1], original+b"\0", original[:-4]+bytes(4), b"b"+original[1:],
+                    original[:MIB]+b"x"+original[MIB+1:], bytes(MIB)+original[:1]+original[MIB+1:]):
+        path.write_bytes(changed)
+        with path.open('rb') as stream, pytest.raises(ValueError, match="pin"):
+            verify_archive(stream, expected, pin=pin)
 
 
 def test_zip64_pilot_counts_duplicate_contents_and_does_not_extract(tmp_path, monkeypatch, pe_bytes):
