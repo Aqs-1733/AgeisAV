@@ -3,7 +3,7 @@
 import argparse
 import errno
 from collections import Counter, deque
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import closing, nullcontext
 import getpass
 import hashlib
@@ -25,6 +25,7 @@ MAX_MEMBER = 16 * MIB
 MAX_MEMBERS = 100_000
 MAX_SELECTION_BYTES = 8192
 MAX_BATCHES = 4
+MAX_PENDING_REPORTS = 8
 
 
 def summarize_engine(engine):
@@ -242,14 +243,13 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
     with ThreadPoolExecutor(max_workers=2) if workers == 2 else nullcontext() as pool:
         try:
             for row, data in members:
-                # One previous item may overlap this read. Drain before retrying a
-                # digest, reporting a skip, or starting another memory-heavy PE.
-                if pending:
-                    previous, future = pending[0]
-                    if (data is None or row["sha256"] in seen or previous["sha256"] == row["sha256"]
-                            or previous.get("file_format", "pe") == row.get("file_format", "pe") == "pe"):
-                        pending.popleft()
-                        yield finish(future.result())
+                # Drain before a skip, a possible retry, or a second active PE.
+                if pending and (data is None or row["sha256"] in seen or any(
+                        previous["sha256"] == row["sha256"] or
+                        (previous.get("file_format", "pe") == row.get("file_format", "pe") == "pe"
+                         and not future.done()) for previous, future in pending)):
+                    while pending:
+                        yield finish(pending.popleft()[1].result())
                 if data is None:
                     yield row
                 elif row["sha256"] in seen:
@@ -258,10 +258,19 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
                     yield finish(run(row, data))
                 else:
                     pending.append((row, pool.submit(run, row, data)))
-                    if len(pending) == 2:
+                    # Wait for either slot. Buffer only completed reports behind
+                    # a slow predecessor, never a queue of unread sample bytes.
+                    active = [f for _, f in pending if not f.done()]
+                    if len(active) == 2:
+                        wait(active, return_when=FIRST_COMPLETED)
+                    # Fatal worker failures must not wait behind an earlier report.
+                    for _, future in pending:
+                        if future.done():
+                            future.result()
+                    while pending and (pending[0][1].done() or len(pending) >= MAX_PENDING_REPORTS):
                         yield finish(pending.popleft()[1].result())
                 del data
-            if pending:
+            while pending:
                 yield finish(pending.popleft()[1].result())
         except BaseException:
             # Includes generator close on deadline and an operator interrupt.

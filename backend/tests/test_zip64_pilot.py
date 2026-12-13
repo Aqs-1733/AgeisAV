@@ -233,6 +233,54 @@ def test_parallel_mixed_order_retry_and_duplicate_after_pending(tmp_path, pe_byt
     assert calls.count(pe_bytes) == 1 and calls.count(b"notes") == 2
 
 
+def test_parallel_reuses_free_slot_and_keeps_output_order(tmp_path):
+    path = tmp_path / "ordered.zip"
+    inputs = [b"MZ-first", b"second", b"third", b"second", b"MZ-last"]
+    with zipfile.ZipFile(path, "w") as package:
+        for i, data in enumerate(inputs):
+            package.writestr(str(i), data)
+    third_started = Event()
+    first_done = Event()
+
+    def scan(data, digest):
+        if data == inputs[0]:
+            assert third_started.wait(2)
+            first_done.set()
+        if data == inputs[2]:
+            third_started.set()
+        if data == inputs[-1]:
+            assert first_done.is_set()
+        return {"verdict": "undetermined"}
+
+    with zipfile.ZipFile(path) as package:
+        rows = list(scan_sample(package, None, range(5), scan, workers=2, include_other=True))
+    assert [r["index"] for r in rows] == list(range(5))
+    assert [r["status"] for r in rows] == ["completed"]*3 + ["duplicate", "completed"]
+
+
+def test_parallel_fatal_error_stops_dispatch_before_slow_first_result(tmp_path):
+    path = tmp_path / "abort.zip"
+    with zipfile.ZipFile(path, "w") as package:
+        for name in ("slow", "fatal", "later"):
+            package.writestr(name, name)
+    started, cancel = Event(), Event()
+    calls = []
+
+    def scan(data, digest):
+        calls.append(data)
+        if data == b"slow":
+            started.set()
+            assert cancel.wait(2)
+        elif data == b"fatal":
+            assert started.wait(2)
+            raise RuntimeError("worker cleanup failed")
+        return {"status": "cancelled"}
+
+    with zipfile.ZipFile(path) as package, pytest.raises(RuntimeError, match="cleanup"):
+        list(scan_sample(package, None, range(3), scan, workers=2, include_other=True, cancel=cancel))
+    assert cancel.is_set() and b"later" not in calls
+
+
 def test_parallel_close_cancels_and_joins_pending_worker(tmp_path):
     path = tmp_path / "cancel.zip"
     with zipfile.ZipFile(path, "w") as package:
