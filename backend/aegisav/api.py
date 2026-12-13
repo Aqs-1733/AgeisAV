@@ -220,6 +220,7 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = file_limit(), relea
                 'hash_reference_count':len(getattr(getattr(scanner,'database',None),'records',[])),
                 'task_limits':{'max_file_bytes':max_file_bytes,'max_files':MAX_FILES,'max_task_bytes':MAX_TASK_BYTES,
                                'include_other':getattr(runner,'include_other',False),
+                               'non_pe_workers':2 if getattr(runner,'non_pe_pair',None) else 1,
                                'max_pending':tasks.max_pending,'max_reserved_bytes':tasks.max_bytes,'workers':1,'persistent':tasks.persistent,
                                'file_timeout_seconds':file_timeout,'task_deadline_seconds':task_timeout,
                                'cancellation':'process_tree' if runner else 'cooperative',

@@ -1,7 +1,7 @@
 import copy
 from collections import OrderedDict
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
@@ -9,6 +9,7 @@ import time
 from threading import Event, Lock
 from uuid import uuid4
 
+from .file_formats import static_format
 from .task_store import TaskStore
 
 ACTIVE = ('queued', 'running', 'cancelling')
@@ -65,8 +66,9 @@ class ScanTasks:
 
     def submit(self, files, idempotency_key=None):
         size = sum(len(data) for _, data in files)
-        fingerprint = hashlib.sha256(json.dumps({'files':[(name,len(data),hashlib.sha256(data).hexdigest())
-                                                          for name,data in files],
+        digests = [hashlib.sha256(data).hexdigest() for _,data in files]
+        fingerprint = hashlib.sha256(json.dumps({'files':[(name,len(data),digest)
+                                                          for (name,data),digest in zip(files,digests)],
                                                  'operation':'static-task-v1'},ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
         if idempotency_key is not None and (not 1 <= len(idempotency_key) <= 128 or
                                             not all(c.isascii() and (c.isalnum() or c in '-_.:') for c in idempotency_key)):
@@ -96,10 +98,25 @@ class ScanTasks:
             self.signals[identity] = Event()
             self.pending += 1
             self.reserved_bytes += size
-            self.executor.submit(self._run, identity, files, size, time.monotonic()+self.task_timeout)
+            self.executor.submit(self._run, identity, files, digests, size, time.monotonic()+self.task_timeout)
             return copy.deepcopy(job)
 
-    def _run(self, identity, files, size, deadline):
+    def _scan_one(self, runner, data, signal, deadline):
+        started = time.perf_counter()
+        result = dict(status='completed', report=None, error=None)
+        try:
+            if runner:
+                result['report'] = runner.scan(data, signal, min(deadline,time.monotonic()+self.file_timeout))
+            else:
+                result['report'] = self.scanner.scan(data)
+        except ScanStopped as error:
+            result.update(status=error.status,error='scan_process_'+error.status)
+        except Exception as error:
+            result.update(status='error',error=str(error)[:200] if isinstance(error,ValueError) else type(error).__name__)
+        result['elapsed_ms'] = round((time.perf_counter()-started)*1000,3)
+        return result
+
+    def _run(self, identity, files, digests, size, deadline):
         seen = {}
         ending = None
         try:
@@ -108,7 +125,27 @@ class ScanTasks:
                 if not job['cancel_requested']:
                     job['status'] = 'running'
                     self._save(job)
-            for index, (_, data) in enumerate(files):
+            pair = getattr(self.runner,'non_pe_pair',None)
+            signal = self.signals[identity]
+
+            def small_non_pe(i):
+                data = files[i][1]
+                return (0 < len(data) <= 1024**2 and digests[i] not in seen and
+                        (static_format(data) == 'pdf' or (self.runner.include_other and not data.startswith(b'MZ'))))
+
+            def record(i, result):
+                with self.lock:
+                    job['files'][i].update(result)
+                    job['finished'] += 1
+                    if result['status'] == 'completed':
+                        seen.setdefault(digests[i],i)
+                    self._save(job)
+
+            index = 0
+            while index < len(files):
+                parallel = (pair and index+1 < len(files) and digests[index] != digests[index+1]
+                            and small_non_pe(index) and small_non_pe(index+1))
+                end = index + (2 if parallel else 1)
                 with self.lock:
                     if job['cancel_requested'] or self.closed or time.monotonic() >= deadline:
                         stop = 'cancelled' if job['cancel_requested'] else 'interrupted' if self.closed else 'timed_out'
@@ -117,44 +154,40 @@ class ScanTasks:
                         ending = stop
                         self._save(job)
                         break
-                    job['files'][index]['status'] = 'running'
+                    for row in job['files'][index:end]:
+                        row['status'] = 'running'
                     self._save(job)
-                started = time.perf_counter()
-                result = dict(status='completed', report=None, error=None)
-                try:
-                    digest = hashlib.sha256(data).hexdigest()
-                    if digest in seen:
-                        previous = seen[digest]
-                        result.update(report=copy.deepcopy(job['files'][previous]['report']),duplicate_of=previous)
-                    else:
-                        if self.runner:
-                            result['report'] = self.runner.scan(data, self.signals[identity],
-                                                               min(deadline,time.monotonic()+self.file_timeout))
-                        else:
-                            result['report'] = self.scanner.scan(data)
-                        seen[digest] = index
-                except ScanStopped as error:
-                    result.update(status=error.status,error='scan_process_'+error.status)
-                except Exception as error:
-                    result.update(status='error',error=str(error)[:200] if isinstance(error,ValueError) else type(error).__name__)
-                    if self.runner and not getattr(self.runner,'healthy',True):
+
+                if parallel:
+                    # Only the dispatcher journals results. No child ever sees two files.
+                    with ThreadPoolExecutor(max_workers=2) as pool:
+                        pending = {pool.submit(self._scan_one, worker, files[i][1], signal, deadline):i
+                                   for i,worker in enumerate(pair,index)}
+                        for future in as_completed(pending):
+                            record(pending[future],future.result())
+                elif digests[index] in seen:
+                    started = time.perf_counter()
+                    previous = seen[digests[index]]
+                    report = copy.deepcopy(job['files'][previous]['report'])
+                    record(index,dict(status='completed',report=report,error=None,duplicate_of=previous,
+                                      elapsed_ms=round((time.perf_counter()-started)*1000,3)))
+                else:
+                    record(index,self._scan_one(self.runner,files[index][1],signal,deadline))
+                index = end
+                with self.lock:
+                    if any(not getattr(w,'healthy',True) for w in (pair if parallel else (self.runner,))):
                         self.closed = True
                         ending = 'failed'
-                with self.lock:
-                    result['elapsed_ms'] = round((time.perf_counter()-started)*1000,3)
-                    job['files'][index].update(result)
-                    job['finished'] += 1
-                    if ending == 'failed':
                         job['error'] = 'process_cleanup_not_confirmed'
-                        for row in job['files'][index+1:]:
+                        for row in job['files'][index:]:
                             row.update(status='interrupted',error='process_cleanup_not_confirmed',report=None)
                     elif not job['cancel_requested'] and time.monotonic() >= deadline:
                         ending = 'timed_out'
-                        for row in job['files'][index+1:]:
+                        for row in job['files'][index:]:
                             row.update(status='timed_out',error='timed_out_before_scan',report=None)
-                    self._save(job)
-                if ending:
-                    break
+                    if ending:
+                        self._save(job)
+                        break
         except Exception:
             # Persistence failures are not successful scans. No new work is admitted.
             with self.lock:

@@ -87,6 +87,80 @@ def test_os_memory_quota_is_enforced():
     assert report['limited'] is True
 
 
+def test_non_pe_pair_limits_order_and_dedup(monkeypatch):
+    from aegisav.tasks import ScanTasks
+    monkeypatch.setenv('AEGISAV_NON_PE_WORKERS','2')
+    scanner = ProcessScanner.for_static_service()
+    assert sum(w.memory_bytes for w in scanner.non_pe_pair) == scanner.memory_bytes
+    barrier = threading.Barrier(2)
+    def paired(data, cancel, deadline):
+        barrier.wait(timeout=3)
+        return {'pair':data.decode()}
+    for worker in scanner.non_pe_pair:
+        monkeypatch.setattr(worker,'scan',paired)
+    monkeypatch.setattr(scanner,'scan',lambda data,*_: {'single':len(data)})
+    manager = ScanTasks(None,runner=scanner)
+    try:
+        inputs = [b'%PDF-1.4\na',b'%PDF-1.4\nb',b'%PDF-1.4\na',b'MZ',b'x'*(1024**2+1),b'y']
+        identity = manager.submit([(str(i),data) for i,data in enumerate(inputs)])['id']
+        manager.executor.shutdown(wait=True)
+        job = manager.get(identity)
+        assert job['status']=='completed'
+        assert job['files'][2]['duplicate_of']==0
+        assert [r['report'] for r in job['files']]==[
+            {'pair':data.decode()} if i<3 else {'single':len(data)} for i,data in enumerate(inputs)]
+    finally:
+        manager.close()
+
+
+@pytest.mark.parametrize('cancel', [True, False])
+def test_non_pe_pair_terminates_both_and_releases_reservations(cancel):
+    from aegisav.tasks import ScanTasks
+    scanner = runner('hang')
+    scanner.non_pe_pair = (runner('hang'),runner('hang'))
+    manager = ScanTasks(None,runner=scanner,file_timeout=10,task_timeout=6 if cancel else 1)
+    try:
+        identity = manager.submit([('one',b'%PDF-1.4\na'),('two',b'%PDF-1.4\nb')])['id']
+        for _ in range(150):
+            if all(w.active_pid for w in scanner.non_pe_pair):
+                break
+            time.sleep(.01)
+        assert all(w.active_pid for w in scanner.non_pe_pair)
+        if cancel:
+            manager.cancel(identity)
+        manager.executor.shutdown(wait=True)
+        job = manager.get(identity)
+        assert job['status']==('cancelled' if cancel else 'timed_out')
+        assert all(row['status']==job['status'] for row in job['files'])
+        assert all(w.active_pid is None and w.healthy for w in scanner.non_pe_pair)
+        assert manager.pending==manager.reserved_bytes==0
+    finally:
+        manager.close()
+
+
+def test_pair_crash_keeps_sibling_and_retries_duplicate(tmp_path):
+    from aegisav.tasks import ScanTasks
+    scanner = runner('echo')
+    scanner.non_pe_pair = (runner('crash'),runner('echo'))
+    path = tmp_path/'pair.sqlite3'
+    manager = ScanTasks(None,runner=scanner,db_path=path)
+    try:
+        first = b'%PDF-1.4\na'
+        identity = manager.submit([('a',first),('b',b'%PDF-1.4\nb'),('retry',first)])['id']
+        manager.executor.shutdown(wait=True)
+        job = manager.get(identity)
+        assert job['status']=='completed_with_errors'
+        assert [row['status'] for row in job['files']]==['error','completed','completed']
+        assert all(w.active_pid is None and w.healthy for w in scanner.non_pe_pair)
+    finally:
+        manager.close()
+    restored = ScanTasks(None,db_path=path)
+    try:
+        assert restored.get(identity)==job
+    finally:
+        restored.close()
+
+
 def test_task_deadline_never_publishes_terminal_with_queued_files():
     from aegisav.tasks import ScanTasks
     manager = ScanTasks(None,runner=runner('hang'),file_timeout=5,task_timeout=.4)

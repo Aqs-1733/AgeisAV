@@ -98,6 +98,11 @@ class ProcessScanner:
         if value == '1':
             runner.command.append('--include-other')
             runner.include_other = True
+        workers = os.getenv('AEGISAV_NON_PE_WORKERS', '1')
+        if workers not in ('1', '2'):
+            raise ValueError('AEGISAV_NON_PE_WORKERS must be 1 or 2')
+        if workers == '2':
+            runner.non_pe_pair = tuple(cls(runner.command.copy(), runner.memory_bytes // 2) for _ in range(2))
         return runner
 
     def __init__(self, command=None, memory_bytes=2*1024**3):
