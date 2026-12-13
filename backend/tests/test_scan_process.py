@@ -22,10 +22,14 @@ def test_unsupported_input_is_rejected_before_loading_engine_configuration(monke
     assert scanner.healthy and scanner.active_pid is None
 
 
-def test_other_intake_worker_is_explicit_and_reports_pe_model_inapplicable():
+def test_other_intake_worker_is_explicit_and_reports_pe_model_inapplicable(monkeypatch):
     data = b"<!doctype html><title>Benign appendix</title>"
-    scanner = ProcessScanner([sys.executable, '-B', '-c',
-                              'from aegisav.scan_worker import main; main(include_other=True)'])
+    monkeypatch.delenv("AEGISAV_INCLUDE_OTHER", raising=False)
+    default = ProcessScanner.for_static_service()
+    assert not default.include_other
+    monkeypatch.setenv("AEGISAV_INCLUDE_OTHER", "1")
+    scanner = ProcessScanner.for_static_service()
+    assert scanner.include_other
     report = scanner.scan(data, threading.Event(), time.monotonic() + 15)
     assert report["file_format"] == "other"
     assert report["engines"]["lightgbm"]["status"] == "not_applicable"
@@ -33,7 +37,10 @@ def test_other_intake_worker_is_explicit_and_reports_pe_model_inapplicable():
     with pytest.raises(ValueError, match="valid PE"):
         scanner.scan(b"MZtruncated", threading.Event(), time.monotonic() + 15)
     with pytest.raises(ValueError, match="not a supported PE or PDF file"):
-        ProcessScanner().scan(data, threading.Event(), time.monotonic() + 5)
+        default.scan(data, threading.Event(), time.monotonic() + 10)
+    monkeypatch.setenv("AEGISAV_INCLUDE_OTHER", "typo")
+    with pytest.raises(ValueError, match="AEGISAV_INCLUDE_OTHER"):
+        ProcessScanner.for_static_service()
 
 
 def test_process_deadline_kills_owned_tree_and_releases_slot():

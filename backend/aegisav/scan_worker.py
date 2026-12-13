@@ -27,4 +27,4 @@ def main(*, include_other=False, scan_invalid_pe=False):
 
 
 if __name__ == '__main__':
-    main()
+    main(include_other=sys.argv[1:] == ['--include-other'])

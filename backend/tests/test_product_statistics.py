@@ -29,6 +29,8 @@ def test_statistics_preserve_failure_missing_evidence_and_have_no_fake_accuracy(
         assert stats['recent']['reports']==1 and stats['recent']['distinct_report_sha256']==1
         assert stats['recent']['engines']['sha256']['statuses']=={'no_match':1}
         assert stats['recent']['engines']['lightgbm']['abstentions']==1
+        assert stats['recent']['engines']['lightgbm']['cost']['p50_ms'] is None
+        assert stats['recent']['engines']['sha256']['cost']['p50_ms']==1
         assert stats['recent']['engines']['yara_x']['statuses']=={'missing':1}
         assert client.get('/v1/tasks?state=terminal').json()['tasks'][0]['id']==job['id']
         assert client.get('/v1/tasks?state=active').json()['tasks']==[]

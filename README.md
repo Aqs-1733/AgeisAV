@@ -1,4 +1,8 @@
-## 当前核对：2026-12-11 开发候选
+## 当前核对：2026-12-12 开发候选
+
+工作台和 API 默认接收 PE、PDF。在 PowerShell 中执行 `$env:AEGISAV_INCLUDE_OTHER='1'` 后从同一窗口启动开发服务，可对脚本、网页、压缩包等非空文件做通用静态扫描。设为 `'0'` 并重启可恢复默认范围。工作台读取 `/v1/engines` 的 `task_limits.include_other`，上传请求不能更改范围。
+
+通用报告标记为 `file_format=other`，使用 SHA-256、模糊哈希、YARA-X 和 ClamAV。PE 模型标记为不适用，统计页计算引擎耗时时排除不适用项。以 MZ 开头的文件仍须通过 PE 校验。压缩包按整文件提交，内部扫描能力受引擎和资源限制，不能保证覆盖每个成员。真实恶意样本只在既有隔离 VM 内静态评测。
 
 扫描工作台、API 和离线 ZIP64 抽样已接入 PDF。PDF 使用哈希、YARA-X 和 ClamAV，PE 模型显示为不适用。
 同一归档 80 个冻结条目中完成了 27 个 PE、43 个 PDF 的扫描。复测的 27 对 PE 完整报告除计时外一致。
@@ -36,7 +40,7 @@ PDF 链接密度候选在正常 RFC 文档上产生告警，已淘汰。参见[�
 
 当前验收入口：[矩阵](ACCEPTANCE_MATRIX.json)、[本轮验证](VERIFICATION.txt)、[继续开发交接](quality/next_stage/HANDOFF.md)。历史记录保留，旧环境阻塞描述不代替当前状态；最终验收仍未通过。本轮不合并、不推送。
 
-面向课程实验和研究的 **PE / PDF 多引擎静态检测与离线行为证据平台**。PDF 支持位于开发候选源码。
+面向课程实验和研究的 **多格式静态检测与离线行为证据平台**。PDF 和通用文件支持位于开发候选源码。
 程序名为 AegisAV，GitHub 仓库名为 [Skylar-Jiang/AgeisAV](https://github.com/Skylar-Jiang/AgeisAV)。
 
 **状态核对：2026-11-26；最近一轮检测流水线实验：2026-11-26。**

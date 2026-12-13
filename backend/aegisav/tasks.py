@@ -243,7 +243,7 @@ class ScanTasks:
             statuses = Counter(row[name+'_status'] or 'missing' for row in reports)
             stats['recent']['engines'][name] = {'statuses':dict(statuses),
                 'abstentions':sum(count for status,count in statuses.items() if status not in ('matched','no_match')),
-                'cost':costs(row[name+'_ms'] for row in reports)}
+                'cost':costs(row[name+'_ms'] for row in reports if row[name+'_status'] != 'not_applicable')}
         return stats
 
     def close(self):

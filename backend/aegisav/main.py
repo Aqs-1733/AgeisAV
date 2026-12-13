@@ -23,4 +23,4 @@ if database_path.is_relative_to(ROOT):
     raise ValueError('Private task database must be stored outside the repository')
 app = create_app(build_scanner(), release_id=release_id, access_token=load_access_token(key_path),
                  frontend_dir=frontend if (frontend/'index.html').exists() else None,
-                 db_path=database_path, runner=ProcessScanner())
+                 db_path=database_path, runner=ProcessScanner.for_static_service())

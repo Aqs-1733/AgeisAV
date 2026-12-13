@@ -192,7 +192,7 @@ def run_server(profile,port,instance):
     key=load_access_token(profile/'local-access.key')
     scanner=build_scanner()
     app=create_app(scanner,release_id=manifest['package_id'],access_token=key,db_path=profile/'tasks.sqlite3',
-        runner=ProcessScanner([sys.executable,'-B','-m','aegisav.scan_worker']),
+        runner=ProcessScanner.for_static_service(),
         behavior_runner=ProcessScanner([sys.executable,'-B','-m','aegisav.behavior_worker'],memory_bytes=256*1024**2))
     server=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=port,proxy_headers=False,access_log=False,
         log_config={'version':1,'disable_existing_loggers':False,'handlers':{'private':{

@@ -86,6 +86,20 @@ def contain_worker():
 
 
 class ProcessScanner:
+    include_other = False
+
+    @classmethod
+    def for_static_service(cls):
+        # Freeze the advertised scope and worker arguments together at startup.
+        value = os.getenv('AEGISAV_INCLUDE_OTHER', '0')
+        if value not in ('0', '1'):
+            raise ValueError('AEGISAV_INCLUDE_OTHER must be 0 or 1')
+        runner = cls([sys.executable, '-B', '-m', 'aegisav.scan_worker'])
+        if value == '1':
+            runner.command.append('--include-other')
+            runner.include_other = True
+        return runner
+
     def __init__(self, command=None, memory_bytes=2*1024**3):
         self.command = command or [sys.executable,'-m','aegisav.scan_worker']
         self.memory_bytes = memory_bytes
