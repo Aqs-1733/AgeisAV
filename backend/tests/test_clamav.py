@@ -77,11 +77,15 @@ def test_clamav_rejects_unexpected_ok_prefix(pe_bytes):
 
 @pytest.mark.parametrize("signature", ["Heuristics.Limits.Exceeded", "Heuristics.Limits.Exceeded.MaxScanSize"])
 def test_clamav_scan_limit_is_not_a_malware_detection(pe_bytes, signature):
+    from vm.zip64_pilot import summarize_engine
     port, _, thread = fake_clamd(f"stream: {signature} FOUND\0".encode())
     result = ClamAVEngine(port=port).scan(pe_bytes)
     thread.join(timeout=2)
     assert result["status"] == "error"
     assert result["risk_signal"] is None
+    summary = summarize_engine(result)
+    assert summary["reason"] == ("max_scan_size" if signature.endswith(".MaxScanSize") else "scan_limit")
+    assert "evidence" not in summary
 
 
 def test_probe_reads_daemon_and_signature_version():

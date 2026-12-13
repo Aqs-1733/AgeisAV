@@ -26,6 +26,18 @@ MAX_SELECTION_BYTES = 8192
 MAX_BATCHES = 4
 
 
+def summarize_engine(engine):
+    summary = {key: engine[key] for key in ("status", "artifact_version", "engine_version", "elapsed_ms")}
+    # Keep the resource diagnosis without exporting any signature or sample strings.
+    if engine["engine_id"] == "clamav" and engine["status"] == "error":
+        for item in engine["evidence"]:
+            signature = item.get("signature", "")
+            if signature.startswith("Heuristics.Limits.Exceeded"):
+                summary["reason"] = ("max_scan_size" if signature == "Heuristics.Limits.Exceeded.MaxScanSize"
+                                     else "scan_limit")
+    return summary
+
+
 def inspect_archive(stream):
     # The runtime is pinned to Python 3.12. Bound ZipFile's metadata allocation first.
     end = zipfile._EndRecData(stream)
@@ -327,9 +339,7 @@ def main():
                 return {
                     "verdict": report["verdict"],
                     **({"pe_validation": "failed"} if report.get("file_format") == "invalid_pe" else {}),
-                    "engines": {name: {key: engine[key] for key in
-                                       ("status", "artifact_version", "engine_version", "elapsed_ms")}
-                                for name, engine in report["engines"].items()},
+                    "engines": {name: summarize_engine(engine) for name, engine in report["engines"].items()},
                     "model": {key: report["engines"]["lightgbm"].get(key)
                               for key in ("score", "threshold", "pe_scope")},
                 }
