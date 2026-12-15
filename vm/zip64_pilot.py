@@ -413,6 +413,7 @@ def main():
                 return {
                     "verdict": report["verdict"],
                     **({"format_hint": report["format_hint"]} if "format_hint" in report else {}),
+                    **({"review_signals": report["review_signals"]} if "review_signals" in report else {}),
                     **({"pe_validation": "failed"} if report.get("file_format") == "invalid_pe" else {}),
                     "engines": {name: summarize_engine(engine) for name, engine in report["engines"].items()},
                     "model": {key: report["engines"]["lightgbm"].get(key)

@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-from aegisav.file_formats import zip_layout_hint
+from aegisav.file_formats import prefilled_password_form, zip_layout_hint
 from aegisav.scan_process import ProcessScanner
 from aegisav.tasks import ScanStopped
 
@@ -40,6 +40,24 @@ def test_archive_hint_only_reads_directory(kind, entries, monkeypatch):
         report = runner.scan(data, threading.Event(), time.monotonic() + 15)
         assert (report["file_format"], report["format_hint"]) == ("other", "apk")
         assert report["verdict"] == "undetermined"
+
+
+def test_prefilled_form_requires_one_form_and_keeps_values_private(monkeypatch):
+    start = b'<FORM action="https://example.invalid/session" method=POST>'
+    email = b'<input value="reader@example.invalid" type=email>'
+    password = b'<input type=password>'
+    data = start + email + password + b'</form>'
+    assert prefilled_password_form(data)
+    for negative in (data.replace(email, b'<input type=email>'), data.replace(b'POST', b'get'),
+                     data.replace(b'https://example.invalid', b''), b'<!--' + data + b'-->',
+                     start + email + b'</form>' + start + password + b'</form>',
+                     b'<script>' + data + b'</script>', data + b'x' * (512 * 1024)):
+        assert not prefilled_password_form(negative)
+    monkeypatch.setenv("AEGISAV_INCLUDE_OTHER", "1")
+    report = ProcessScanner.for_static_service().scan(data, threading.Event(), time.monotonic() + 15)
+    assert report["review_signals"] == ["prefilled_email_password_post_absolute_url"]
+    assert report["format_hint"] == "html" and report["verdict"] == "undetermined"
+    assert "example.invalid" not in str(report)
 
 
 def test_unsupported_input_is_rejected_before_loading_engine_configuration(monkeypatch):

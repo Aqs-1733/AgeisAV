@@ -54,3 +54,48 @@ def zip_layout_hint(data: bytes) -> str | None:
             if marker in names:
                 return kind
     return "jar" if b"META-INF/MANIFEST.MF" in names else "zip"
+
+
+def prefilled_password_form(data: bytes) -> bool:
+    """Review only. A legitimate hosted sign-in page can have this layout."""
+    if len(data) > 512 * 1024 or b"\0" in data or data.count(b"<") > 4096:
+        return False
+    if not re.search(rb"<(?:html|form)\b", data[:4096], re.I):
+        return False
+    lower = data.lower()
+    if not all(token in lower for token in (b"<form", b"password", b"@", b"http")):
+        return False
+    from html.parser import HTMLParser
+
+    class Forms(HTMLParser):
+        active = found = False
+
+        def handle_starttag(self, tag, attrs):
+            if tag not in ("form", "input"):
+                return
+            fields = {k: (v or "").strip() for k, v in attrs}
+            if tag == "form":
+                self.email = self.password = False
+                self.active = (fields.get("method", "").lower() == "post" and
+                               bool(re.match(r"https?://[^/\s?#]+", fields.get("action", ""), re.I)))
+            elif self.active:
+                kind = fields.get("type", "text").lower()
+                if kind == "password":
+                    self.password = True
+                if kind in ("text", "email") and re.fullmatch(
+                        r"[^@\s]{1,64}@[^@\s]{1,253}\.[^@\s]{1,63}", fields.get("value", "")):
+                    self.email = True
+
+        def handle_endtag(self, tag):
+            if tag == "form" and self.active:
+                self.found |= self.email and self.password
+                self.active = False
+
+    parser = Forms()
+    try:
+        parser.feed(data.decode("latin-1"))
+        parser.close()
+    except (AssertionError, ValueError):
+        # Malformed declarations must not discard results from the engines.
+        return False
+    return parser.found
