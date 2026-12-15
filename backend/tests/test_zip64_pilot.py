@@ -11,6 +11,22 @@ import pytest
 from vm.zip64_pilot import archive_unchanged, inspect_archive, read_sample_batches, read_sample_selection, scan_sample
 
 
+def test_invalid_deflate_is_a_member_error_and_batch_continues(tmp_path):
+    archive = tmp_path / "broken.zip"
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as package:
+        package.writestr("broken", b"invalid block")
+        package.writestr("next", b"valid data")
+    raw = bytearray(archive.read_bytes())
+    # Reserved DEFLATE block type in the first member's payload.
+    raw[30 + len("broken")] |= 6
+    archive.write_bytes(raw)
+    with zipfile.ZipFile(archive) as package:
+        rows = list(scan_sample(package, None, range(2), lambda *_: {"verdict": "undetermined"},
+                                include_other=True))
+    assert [row["status"] for row in rows] == ["read_error", "completed"]
+    assert rows[1]["sha256"] == hashlib.sha256(b"valid data").hexdigest()
+
+
 def test_sparse_pin_binds_bytes_positions_size_and_original_digest(tmp_path, monkeypatch):
     from vm.zip64_pilot import MIB, verify_archive
 

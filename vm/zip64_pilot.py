@@ -19,6 +19,7 @@ from threading import Event
 import time
 import warnings
 import zipfile
+import zlib
 
 MIB = 1024**2
 MAX_MEMBER = 16 * MIB
@@ -165,7 +166,7 @@ def verify_archive(source, expected, *, record=False, pin=None):
     return digest, proof
 
 
-def read_members(package, password, indices, prefix_screen, include_pdf, include_other):
+def read_members(package, password, indices, prefix_screen, include_pdf, include_other, reader=None):
     from aegisav.file_formats import static_format
 
     if prefix_screen and include_other:
@@ -190,12 +191,14 @@ def read_members(package, password, indices, prefix_screen, include_pdf, include
         started = time.perf_counter()
         try:
             with package.open(member, pwd=password) as source:
+                if reader is not None:
+                    reader(source)
                 data = None
                 if not prefix_screen or static_format(source.peek(9)[:9]) in formats:
                     data = source.read(member.file_size + 1)
             if data is not None and len(data) != member.file_size:
                 raise ValueError("Size mismatch")
-        except (OSError, ValueError, RuntimeError, zipfile.BadZipFile):
+        except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error):
             yield dict(row, status="read_error", read_seconds=time.perf_counter() - started), None
             continue
         row["read_seconds"] = time.perf_counter() - started
@@ -216,7 +219,7 @@ def read_members(package, password, indices, prefix_screen, include_pdf, include
 
 
 def scan_sample(package, password, indices, scan, *, prefix_screen=False, include_pdf=False, include_other=False,
-                workers=1, cancel=None):
+                workers=1, cancel=None, reader=None):
     if workers not in (1, 2):
         raise ValueError("Expected one or two workers")
     seen = set()
@@ -239,7 +242,7 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
                 row["file_format"] = "invalid_pe"
         return row
 
-    members = read_members(package, password, indices, prefix_screen, include_pdf, include_other)
+    members = read_members(package, password, indices, prefix_screen, include_pdf, include_other, reader)
     with ThreadPoolExecutor(max_workers=2) if workers == 2 else nullcontext() as pool:
         try:
             for row, data in members:
@@ -294,6 +297,7 @@ def main():
     parser.add_argument("--indices-file", type=Path, action="append",
                         help="Replay a saved header. Repeat for up to four disjoint batches of the same archive")
     parser.add_argument("--password-file", type=Path)
+    parser.add_argument("--zip-reader-sha256", help="Enable the locally built, digest-pinned libaegis_zip.so")
     verification = parser.add_mutually_exclusive_group()
     verification.add_argument("--record-sparse-pin", action="store_true",
                               help="Record a sparse replay pin during full SHA-256 verification")
@@ -323,6 +327,13 @@ def main():
     if not isolation.startswith("AEGISAV_ISOLATION PASS "):
         raise RuntimeError("Guest isolation check did not pass")
     os.umask(0o077)
+    reader = None
+    if args.zip_reader_sha256 is not None:
+        if __package__:
+            from .zip_reader import load_reader
+        else:
+            from zip_reader import load_reader
+        reader = load_reader(args.zip_reader_sha256)
     archive = args.archive.expanduser()
     command = [
         sys.executable, '-B', '-c', 'from aegisav.scan_worker import main; '
@@ -367,6 +378,8 @@ def main():
             archive_sha256, proof = verify_archive(source, expected_archive, record=args.record_sparse_pin,
                                                    pin=args.sparse_pin)
             hash_seconds = time.perf_counter() - hash_started
+            if reader is not None:
+                proof["zip_reader_sha256"] = args.zip_reader_sha256
             if not archive_unchanged(source, original):
                 raise ValueError("Archive changed during verification")
             deadline = time.monotonic() + 600
@@ -425,7 +438,7 @@ def main():
                 started = time.perf_counter()
                 with closing(scan_sample(package, password, indices, scan, prefix_screen=args.prefix_screen,
                                          include_pdf=include_pdf, include_other=args.include_other,
-                                         workers=args.workers, cancel=cancel)) as rows:
+                                         workers=args.workers, cancel=cancel, reader=reader)) as rows:
                     for row in rows:
                         record(row)
                         statuses[row["status"]] += 1

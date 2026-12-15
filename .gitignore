@@ -22,6 +22,7 @@ models/
 artifacts/
 *.exe
 *.dll
+/vm/libaegis_zip.so
 *.sys
 *.zip
 .playwright-cli/

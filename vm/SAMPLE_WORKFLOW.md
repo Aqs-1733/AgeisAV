@@ -129,6 +129,25 @@ PYTHONPATH=backend python -B -m vm.zip64_pilot projection.zip repeat.jsonl --ind
 `archive_verification=sparse_v1` 表示本次按块复核，`archive_sha256` 沿用首次完整验证的身份。
 不要从待检归档或不可信来源接受校验值。校验失败时先检查文件和清单，禁止自动重建基准。文件系统不支持该接口时使用默认完整校验。
 
+### 可选的加密 ZIP 读取加速
+
+仅适用于隔离 Linux 客体的 CPython 3.12 离线评测。默认仍使用标准库。
+在同架构可信 Linux 构建环境中仅编译仓库源码，记录产物摘要，随受信代码将库放到客体 `vm/zip_reader.py` 旁。
+
+```bash
+gcc -shared -fPIC -O3 -nostdlib -Wall -Wextra -Werror -Wl,-z,relro,-z,now,-z,noexecstack vm/zip_reader.c -o vm/libaegis_zip.so
+sha256sum vm/libaegis_zip.so
+```
+
+将构建时记录的摘要设为 `READER_SHA256`，在客体仓库根目录执行
+`python -B -m vm.tests.check_zip_reader "$READER_SHA256"`。通过后给原评测命令追加
+`--zip-reader-sha256 "$READER_SHA256"`。校验值来自受信构建，禁止使用归档附带的库或摘要。
+首行记录启用的库摘要。去掉参数即可回退。库加载失败会中止，不能将失败视作一次有效测速。
+
+本候选依赖 CPython 私有实现，仅接管传统 ZIP 加密成员通过标准库口令头检查后的字节读取。
+解压、长度和完整读取时的 CRC 校验仍由标准库处理，前缀筛查的局限不变。损坏的 DEFLATE 数据计入
+`read_error`。不改变 Web 上传路径、PE 检测策略或成员大小限制。
+
 ## 后续独立数据集仍需落实的步骤
 
 - 样本必须来自许可及标签可核查的来源，先冻结实验协议和样本批次，核对用户对大规模下载的授权。不能把测试 SHA-256 加入参考库后报告未知样本检出率。
