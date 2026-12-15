@@ -108,6 +108,12 @@ PYTHONPATH=backend python -B -m vm.zip64_pilot /absolute/path/input.zip /absolut
 首行 `archive_hash_seconds` 记录整包校验，末行 `batch_seconds` 包含成员读取、扫描和逐行输出。
 并行时逐文件耗时有重叠，计算批次吞吐应使用实际完成数除以批次墙钟。完整命令用外部墙钟另计。
 
+末行 `summary` 只在归档稳定且所有索引均已记录时生成。先看 `status_counts` 中的读取错误、超时、跳过和重复项。
+汇总只使用 `completed` 行，`format_verdicts` 按格式提示或主格式统计融合结论，
+`engine_statuses` 保留每个引擎的错误、不可用及不适用状态。`match_combinations` 统计同时返回
+`matched` 的引擎组合，良性哈希也可能命中，`none` 也可能包含弃权。不可据此推断准确率。
+`completed_per_second` 含整批失败项占用的时间，Worker 的 P50/P95 取成功任务的最近秩，无成功项时为 null。
+
 若大文件集中在批尾，可在 `--workers 2` 下追加 `--large-first`。它在合并后的选择中优先派发解压大小最大的
 8 项，同大小保持原顺序，其余项保持原顺序。所选总大小超过 256 MiB 时沿用原顺序，以免改变预算内成员。
 首行 `selection_indices` 保存原顺序，`sample_indices` 为实际派发和输出顺序，保存首行可直接重放实际顺序。

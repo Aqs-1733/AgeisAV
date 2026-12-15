@@ -42,6 +42,32 @@ def summarize_engine(engine):
     return summary
 
 
+def summarize_batch(rows, seconds):
+    """Count completed reports only. A match need not imply a malicious verdict."""
+    formats, engines, matches = {}, {}, Counter()
+    times = []
+    for row in rows:
+        if row["status"] != "completed":
+            continue
+        report = row["report"]
+        kind = report.get("format_hint") or row.get("file_format", "pe")
+        formats.setdefault(kind, Counter())[report["verdict"]] += 1
+        matched = []
+        for name, engine in report["engines"].items():
+            status = engine["status"]
+            engines.setdefault(name, Counter())[status] += 1
+            if status == "matched":
+                matched.append(name)
+        matches["+".join(sorted(matched)) or "none"] += 1
+        times.append(row["worker_seconds"])
+    times.sort()
+    count = len(times)
+    return {"format_verdicts": formats, "engine_statuses": engines, "match_combinations": matches,
+            "completed_per_second": count / seconds if seconds > 0 else None,
+            "worker_p50_seconds": times[(count - 1) // 2] if times else None,
+            "worker_p95_seconds": times[(95 * count - 1) // 100] if times else None}
+
+
 def inspect_archive(stream):
     # The runtime is pinned to Python 3.12. Bound ZipFile's metadata allocation first.
     end = zipfile._EndRecData(stream)
@@ -440,6 +466,7 @@ def main():
                 }
 
             statuses = Counter()
+            results = []
             with args.output.open("x", encoding="utf-8") as output:
                 def record(row):
                     output.write(json.dumps(row, allow_nan=False) + "\n")
@@ -461,13 +488,17 @@ def main():
                                          workers=args.workers, cancel=cancel, reader=reader)) as rows:
                     for row in rows:
                         record(row)
+                        results.append(row)
                         statuses[row["status"]] += 1
                         if time.monotonic() >= deadline:
                             break
                 stable = archive_unchanged(source, original)
-                record({"completed": stable and sum(statuses.values()) == len(indices),
+                elapsed = time.perf_counter() - started
+                complete = stable and len(results) == len(indices)
+                record({"completed": complete,
                         "archive_stable": stable, "status_counts": dict(statuses),
-                        "batch_seconds": time.perf_counter() - started})
+                        "batch_seconds": elapsed,
+                        "summary": summarize_batch(results, elapsed) if complete else None})
 
 
 if __name__ == "__main__":

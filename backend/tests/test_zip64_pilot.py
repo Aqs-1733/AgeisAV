@@ -11,6 +11,27 @@ import pytest
 from vm.zip64_pilot import archive_unchanged, inspect_archive, read_sample_batches, read_sample_selection, scan_sample
 
 
+def test_batch_summary_separates_statuses_matches_and_verdicts():
+    from vm.zip64_pilot import summarize_batch
+
+    skipped = [{"status": "timed_out", "worker_seconds": 90}, {"status": "duplicate"}]
+    assert summarize_batch(skipped, 90)["worker_p95_seconds"] is None
+    rows = [{"status": "completed", "worker_seconds": n, "file_format": "other",
+             "report": {"format_hint": "html", "verdict": "undetermined",
+                        "engines": {"clamav": {"status": "unavailable"},
+                                    "lightgbm": {"status": "not_applicable"}}}} for n in range(19, 0, -1)]
+    rows.append({"status": "completed", "worker_seconds": 20,
+                 "report": {"verdict": "benign", "engines": {"sha256": {"status": "matched"},
+                                                             "clamav": {"status": "error"}}}})
+    result = summarize_batch(rows + skipped, 200)
+    assert result["format_verdicts"] == {"html": {"undetermined": 19}, "pe": {"benign": 1}}
+    assert result["match_combinations"] == {"none": 19, "sha256": 1}
+    assert result["engine_statuses"]["clamav"] == {"unavailable": 19, "error": 1}
+    assert result["engine_statuses"]["lightgbm"] == {"not_applicable": 19}
+    assert result["completed_per_second"] == .1
+    assert (result["worker_p50_seconds"], result["worker_p95_seconds"]) == (10, 19)
+
+
 def test_invalid_deflate_is_a_member_error_and_batch_continues(tmp_path):
     archive = tmp_path / "broken.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as package:
