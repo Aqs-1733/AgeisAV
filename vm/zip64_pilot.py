@@ -27,6 +27,7 @@ MAX_MEMBERS = 100_000
 MAX_SELECTION_BYTES = 8192
 MAX_BATCHES = 4
 MAX_PENDING_REPORTS = 8
+READ_BUDGET = 256 * MIB
 
 
 def summarize_engine(engine):
@@ -166,6 +167,17 @@ def verify_archive(source, expected, *, record=False, pin=None):
     return digest, proof
 
 
+def large_first_order(package, indices):
+    """Give up to eight large members a head start without sorting the entire tail."""
+    members = package.infolist()
+    # Reordering must never change which members fit the aggregate read budget.
+    if sum(members[i].file_size for i in indices) > READ_BUDGET:
+        return indices
+    # Stable ties keep the original first occurrence of duplicate content.
+    first = sorted(indices, key=lambda i: -members[i].file_size)[:8]
+    return first + [i for i in indices if i not in first]
+
+
 def read_members(package, password, indices, prefix_screen, include_pdf, include_other, reader=None):
     from aegisav.file_formats import static_format
 
@@ -175,7 +187,7 @@ def read_members(package, password, indices, prefix_screen, include_pdf, include
     formats = {"pe", "pdf"} if include_pdf else {"pe"}
     if include_other:
         formats.add("other")
-    remaining_bytes = 256 * MIB
+    remaining_bytes = READ_BUDGET
     for index in indices:
         member = package.infolist()[index]
         row = {"index": index, "size_bytes": member.file_size}
@@ -309,7 +321,11 @@ def main():
     parser.add_argument("--scan-invalid-pe", action="store_true",
                         help="Keep generic engine results for invalid PE candidates and exclude them from PE ML")
     parser.add_argument("--workers", type=int, choices=(1, 2), default=1, help="Bounded offline scan concurrency")
+    parser.add_argument("--large-first", action="store_true",
+                        help="Dispatch the eight largest members first and record the original selection")
     args = parser.parse_args()
+    if args.large_first and args.workers != 2:
+        parser.error("--large-first requires --workers 2")
     if args.sparse_pin is not None and not args.indices_file:
         parser.error("--sparse-pin requires --indices-file")
     if args.indices_file and (args.count is not None or args.seed is not None):
@@ -380,6 +396,9 @@ def main():
             hash_seconds = time.perf_counter() - hash_started
             if reader is not None:
                 proof["zip_reader_sha256"] = args.zip_reader_sha256
+            if args.large_first:
+                proof["selection_indices"] = indices
+                indices = large_first_order(package, indices)
             if not archive_unchanged(source, original):
                 raise ValueError("Archive changed during verification")
             deadline = time.monotonic() + 600

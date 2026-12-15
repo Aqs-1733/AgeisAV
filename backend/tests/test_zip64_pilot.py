@@ -160,6 +160,22 @@ def test_other_intake_checks_crc_and_deduplicates_by_content(tmp_path, workers):
     assert [rows[i]["file_format"] for i in (0, 1, 3)] == ["other", "other", "pdf"]
 
 
+def test_large_first_retains_order_for_ties_tail_and_budget_exclusions(tmp_path, monkeypatch):
+    from vm import zip64_pilot
+
+    path = tmp_path / "sizes.zip"
+    with zipfile.ZipFile(path, "w") as package:
+        for i in range(12):
+            package.writestr(str(i), b"x" * min(i + 1, 11))
+    with zipfile.ZipFile(path) as package:
+        selected = [2, 0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        order = zip64_pilot.large_first_order(package, selected)
+        assert order == [10, 11, 9, 8, 7, 6, 5, 4, 2, 0, 1, 3]
+        assert zip64_pilot.large_first_order(package, order) == order
+        monkeypatch.setattr(zip64_pilot, "READ_BUDGET", 14)
+        assert zip64_pilot.large_first_order(package, selected) == selected
+
+
 def test_saved_selection_preserves_order_and_requires_explicit_archive_binding(tmp_path):
     plan = tmp_path / "selection.json"
     digest = "7" * 64
