@@ -286,6 +286,26 @@ def test_parallel_mixed_order_retry_and_duplicate_after_pending(tmp_path, pe_byt
     assert calls.count(pe_bytes) == 1 and calls.count(b"notes") == 2
 
 
+def test_parallel_slow_first_member_allows_a_batch_of_small_reports(tmp_path):
+    path = tmp_path / "slow-first.zip"
+    with zipfile.ZipFile(path, "w") as package:
+        for i in range(32):
+            package.writestr(str(i), str(i).encode())
+    last_started = Event()
+
+    def scan(data, digest):
+        if data == b"0":
+            assert last_started.wait(3)
+        if data == b"31":
+            last_started.set()
+        return {"verdict": "undetermined"}
+
+    with zipfile.ZipFile(path) as package:
+        rows = list(scan_sample(package, None, range(32), scan, workers=2, include_other=True))
+    assert [r["index"] for r in rows] == list(range(32))
+    assert all(r["status"] == "completed" for r in rows)
+
+
 def test_parallel_reuses_free_slot_and_keeps_output_order(tmp_path):
     path = tmp_path / "ordered.zip"
     inputs = [b"MZ-first", b"second", b"third", b"second", b"MZ-last"]
