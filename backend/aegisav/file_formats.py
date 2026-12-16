@@ -24,6 +24,17 @@ def require_static_format(data: bytes, *, include_other: bool = False) -> str:
     return kind
 
 
+def binary_layout_hint(data: bytes) -> str | None:
+    """Identify common containers by structure without extracting their contents."""
+    if len(data) >= 112 and re.match(rb"dex\n[0-9]{3}\x00", data):
+        if struct.unpack_from("<3I", data, 32) == (len(data), 112, 0x12345678):
+            return "dex"
+    # Fixed header, at least two deflate bytes and trailer. No reserved flags.
+    if len(data) >= 20 and data.startswith(b"\x1f\x8b\x08") and not data[3] & 0xe0:
+        return "gzip"
+    return zip_layout_hint(data)
+
+
 def zip_layout_hint(data: bytes) -> str | None:
     """Read bounded classic ZIP directory metadata only. Never use as a verdict."""
     if not data.startswith(b"PK\x03\x04"):

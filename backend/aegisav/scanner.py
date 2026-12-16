@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from importlib.metadata import version
 from threading import Lock
 
-from .file_formats import html_review_signals, require_static_format, zip_layout_hint
+from .file_formats import binary_layout_hint, html_review_signals, require_static_format
 from .hashes import HashDatabase, hash_scan
 from .pe import validate_pe
 
@@ -133,7 +133,7 @@ class StaticScanner:
                   "engines": engines, "cached": False}
         if not is_pe:
             report["file_format"] = file_format
-            if file_format == "other" and (hint := zip_layout_hint(data)):
+            if file_format == "other" and (hint := binary_layout_hint(data)):
                 report["format_hint"] = hint
             elif file_format == "other" and (signals := html_review_signals(data)):
                 report["format_hint"] = "html"

@@ -1,4 +1,6 @@
+import gzip
 import io
+import struct
 import sys
 import zipfile
 from pathlib import Path
@@ -7,13 +9,27 @@ import time
 
 import pytest
 
-from aegisav.file_formats import html_review_signals, zip_layout_hint
+from aegisav.file_formats import binary_layout_hint, html_review_signals, zip_layout_hint
 from aegisav.scan_process import ProcessScanner
 from aegisav.tasks import ScanStopped
 
 
 def runner(code):
     return ProcessScanner(command=[sys.executable, str(Path(__file__).with_name('fixtures_scan_worker.py')), code], memory_bytes=512*1024**2)
+
+
+def test_binary_layout_hints_do_not_decide_verdict(monkeypatch):
+    dex = b"dex\n035\0" + bytes(24) + struct.pack("<3I", 112, 112, 0x12345678) + bytes(68)
+    gz = gzip.compress(b"harmless", mtime=0)
+    for invalid in (dex[:-1], dex + b"x", dex.replace(b"035", b"abc"), gz[:19], gz[:3] + b"\xe0" + gz[4:]):
+        assert binary_layout_hint(invalid) is None
+    monkeypatch.setenv("AEGISAV_INCLUDE_OTHER", "1")
+    scanner = ProcessScanner.for_static_service()
+    for data, kind in ((dex, "dex"), (gz, "gzip")):
+        report = scanner.scan(data, threading.Event(), time.monotonic() + 15)
+        assert report["format_hint"] == kind
+        assert report["verdict"] == "undetermined"
+        assert report["engines"]["lightgbm"]["status"] == "not_applicable"
 
 
 @pytest.mark.parametrize("kind, entries", [
