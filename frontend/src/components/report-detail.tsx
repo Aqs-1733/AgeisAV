@@ -58,6 +58,8 @@ export function ReportDetail() {
           <div className="hash"><span className="card-sub" style={{ margin: 0 }}>SHA-256</span><code translate="no">{report.sha256}</code><button className="btn btn-ghost btn-icon" aria-label="复制 SHA-256" onClick={async () => { try { await navigator.clipboard.writeText(report.sha256); setNotice('SHA-256 已复制'); } catch { setNotice('剪贴板不可用，请手动复制。'); } }}><Copy/></button></div>
           {report.review_signals?.includes('prefilled_email_password_post_absolute_url') &&
             <p className="notice">此 HTML 表单已预填邮箱，并要求输入密码。请核实页面来源和提交地址。该提示不参与恶意判定。</p>}
+          {report.review_signals?.includes('encoded_inline_script_eval') &&
+            <p className="notice">同一段内嵌脚本含密集十六进制转义、字符转换和多处动态求值标记。请复核页面来源。此提示不参与恶意判定。</p>}
           <p className="notice" role="status">{notice || '只有经审定来源的精确哈希命中才直接支持「恶意 / 良性」；其他告警只产生「需复核」。'}</p>
         </section>
 

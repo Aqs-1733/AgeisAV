@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-from aegisav.file_formats import prefilled_password_form, zip_layout_hint
+from aegisav.file_formats import html_review_signals, zip_layout_hint
 from aegisav.scan_process import ProcessScanner
 from aegisav.tasks import ScanStopped
 
@@ -47,17 +47,32 @@ def test_prefilled_form_requires_one_form_and_keeps_values_private(monkeypatch):
     email = b'<input value="reader@example.invalid" type=email>'
     password = b'<input type=password>'
     data = start + email + password + b'</form>'
-    assert prefilled_password_form(data)
+    assert html_review_signals(data) == ["prefilled_email_password_post_absolute_url"]
     for negative in (data.replace(email, b'<input type=email>'), data.replace(b'POST', b'get'),
                      data.replace(b'https://example.invalid', b''), b'<!--' + data + b'-->',
                      start + email + b'</form>' + start + password + b'</form>',
                      b'<script>' + data + b'</script>', data + b'x' * (512 * 1024)):
-        assert not prefilled_password_form(negative)
+        assert not html_review_signals(negative)
     monkeypatch.setenv("AEGISAV_INCLUDE_OTHER", "1")
     report = ProcessScanner.for_static_service().scan(data, threading.Event(), time.monotonic() + 15)
     assert report["review_signals"] == ["prefilled_email_password_post_absolute_url"]
     assert report["format_hint"] == "html" and report["verdict"] == "undetermined"
     assert "example.invalid" not in str(report)
+
+
+def test_encoded_inline_review_ignores_comments_data_and_separate_blocks():
+    markers = b"eval( eval( fromCharCode( charCodeAt( "
+    literal = b"'" + br"\x41" * 16 + b"'"
+    content = markers + literal
+    assert html_review_signals(b"<script>" + content + b"</script>") == ["encoded_inline_script_eval"]
+    for negative in (b"<script>/*" + content + b"*/</script>",
+                     b"<script>\"" + content + b"\"</script>",
+                     b"<script>\"" + br'\"' * 8000 + content + b"</script>",
+                     b"<script>" + markers + b"</script><script>" + literal + b"</script>",
+                     b"<script type='application/json'>" + content + b"</script>",
+                     b"<script src='demo.js'>" + content + b"</script>",
+                     b"<!--<script>" + content + b"</script>-->"):
+        assert not html_review_signals(negative)
 
 
 def test_unsupported_input_is_rejected_before_loading_engine_configuration(monkeypatch):

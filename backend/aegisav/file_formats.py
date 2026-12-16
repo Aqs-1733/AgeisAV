@@ -56,22 +56,47 @@ def zip_layout_hint(data: bytes) -> str | None:
     return "jar" if b"META-INF/MANIFEST.MF" in names else "zip"
 
 
-def prefilled_password_form(data: bytes) -> bool:
-    """Review only. A legitimate hosted sign-in page can have this layout."""
+def _encoded_script(text: str) -> bool:
+    # Conservative lexical check, not a JavaScript interpreter. Reject ambiguous
+    # comments and template literals. Only count escapes inside quoted strings.
+    if len(text) > 16384 or any(mark in text for mark in ("/*", "//", "<!--", "`")):
+        return False
+    escapes = 0
+
+    def mask(match):
+        nonlocal escapes
+        escapes += len(re.findall(r"\\x[0-9a-fA-F]{2}", match[0]))
+        return " "
+
+    # Consume unterminated strings through EOF to avoid retrying each escaped quote.
+    code = re.sub(r"""'(?:[^'\\]|\\.)*(?:'|\\?\Z)|"(?:[^"\\]|\\.)*(?:"|\\?\Z)""", mask, text, flags=re.S)
+    return (escapes >= 16 and len(re.findall(r"\beval\s*\(", code)) >= 2
+            and bool(re.search(r"\bfromCharCode\s*\(", code))
+            and bool(re.search(r"\bcharCodeAt\s*\(", code)))
+
+
+def html_review_signals(data: bytes) -> list[str]:
+    """Review only. Never execute script or retain form values."""
     if len(data) > 512 * 1024 or b"\0" in data or data.count(b"<") > 4096:
-        return False
-    if not re.search(rb"<(?:html|form)\b", data[:4096], re.I):
-        return False
+        return []
+    if not re.search(rb"<(?:html|form|script)\b", data[:4096], re.I):
+        return []
     lower = data.lower()
-    if not all(token in lower for token in (b"<form", b"password", b"@", b"http")):
-        return False
+    check_form = all(token in lower for token in (b"<form", b"password", b"@", b"http"))
+    check_script = all(token in lower for token in (b"<script", b"\\x", b"eval", b"fromcharcode", b"charcodeat"))
+    if not check_form and not check_script:
+        return []
     from html.parser import HTMLParser
 
-    class Forms(HTMLParser):
-        active = found = False
+    class Page(HTMLParser):
+        active = found = inline = encoded = False
 
         def handle_starttag(self, tag, attrs):
-            if tag not in ("form", "input"):
+            if tag == "script" and check_script:
+                fields = dict(attrs)
+                self.inline = "src" not in fields and (fields.get("type") or "").strip().lower() in (
+                    "", "module", "text/javascript", "application/javascript")
+            if not check_form or tag not in ("form", "input"):
                 return
             fields = {k: (v or "").strip() for k, v in attrs}
             if tag == "form":
@@ -86,16 +111,28 @@ def prefilled_password_form(data: bytes) -> bool:
                         r"[^@\s]{1,64}@[^@\s]{1,253}\.[^@\s]{1,63}", fields.get("value", "")):
                     self.email = True
 
+        def handle_data(self, text):
+            # HTMLParser supplies an entire inline block when its closing tag arrives.
+            if self.inline and not self.encoded:
+                self.encoded = _encoded_script(text)
+
         def handle_endtag(self, tag):
+            if tag == "script":
+                self.inline = False
             if tag == "form" and self.active:
                 self.found |= self.email and self.password
                 self.active = False
 
-    parser = Forms()
+    parser = Page()
     try:
         parser.feed(data.decode("latin-1"))
         parser.close()
     except (AssertionError, ValueError):
         # Malformed declarations must not discard results from the engines.
-        return False
-    return parser.found
+        return []
+    signals = []
+    if parser.found:
+        signals.append("prefilled_email_password_post_absolute_url")
+    if parser.encoded:
+        signals.append("encoded_inline_script_eval")
+    return signals

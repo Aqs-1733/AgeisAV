@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from importlib.metadata import version
 from threading import Lock
 
-from .file_formats import prefilled_password_form, require_static_format, zip_layout_hint
+from .file_formats import html_review_signals, require_static_format, zip_layout_hint
 from .hashes import HashDatabase, hash_scan
 from .pe import validate_pe
 
@@ -135,9 +135,9 @@ class StaticScanner:
             report["file_format"] = file_format
             if file_format == "other" and (hint := zip_layout_hint(data)):
                 report["format_hint"] = hint
-            elif file_format == "other" and prefilled_password_form(data):
+            elif file_format == "other" and (signals := html_review_signals(data)):
                 report["format_hint"] = "html"
-                report["review_signals"] = ["prefilled_email_password_post_absolute_url"]
+                report["review_signals"] = signals
         report["fusion"] = {"policy_id": "evidence-or-v1",
                             "positive_engines": [name for name, item in engines.items() if item.get("risk_signal")],
                             "abstained_engines": [name for name, item in engines.items()
