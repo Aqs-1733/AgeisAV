@@ -27,7 +27,8 @@ def build(source, destination):
     destination.mkdir()
     for name, data in assets.items():
         (destination / name).write_bytes(data)
-    (destination / 'registry.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    # The registry's byte digest is the model identity on both Windows and Linux.
+    (destination / 'registry.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

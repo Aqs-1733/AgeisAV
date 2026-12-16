@@ -52,6 +52,8 @@ def main():
     parser.add_argument('--baseline-python', type=Path, default=ROOT / '.venv/Scripts/python.exe')
     parser.add_argument('--candidate-python', type=Path, default=ROOT / '.venv/Scripts/python.exe')
     parser.add_argument('--native-candidate', action='store_true')
+    parser.add_argument('--pattern-candidate', action='store_true',
+                        help='Build and compare only the compiled-pattern EMBER change')
     parser.add_argument('--candidate-yara-bundle', type=Path)
     parser.add_argument('--candidate-yara-sha256')
     parser.add_argument('--shared-native-root', type=Path,
@@ -69,6 +71,10 @@ def main():
         if ClamAVEngine().probe() != (args.clam_state == 'healthy'):
             raise ValueError('Declared ClamAV measurement stratum does not match actual service')
     roots = {'baseline': args.baseline_root.resolve(), 'candidate': args.candidate_root.resolve()}
+    if args.pattern_candidate and (args.native_candidate or args.shared_native_root or args.candidate_yara_bundle
+                                   or roots['baseline'] != roots['candidate']
+                                   or args.baseline_python.resolve() != args.candidate_python.resolve()):
+        parser.error('Pattern comparison requires identical code, interpreters and other engines')
     # HTTP controllers use the same API/store/task implementation; reject a
     # portable comparison if either package contains different controller code.
     for root in roots.values():
@@ -106,6 +112,16 @@ def main():
     servers, clients, runners, databases, recorded = {}, {}, {}, {}, {}
     with ExitStack() as stack:
         temporary = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='aegisav-task-study-')))
+        if args.pattern_candidate:
+            from experiments.build_pattern_candidate import build
+            models = {'baseline': Path(os.environ['AEGISAV_MODEL_DIR']).resolve(), 'candidate': temporary / 'pattern'}
+            build(models['baseline'], models['candidate'])
+            result['pattern_assets'] = {}
+            for arm, folder in models.items():
+                raw = (folder / 'registry.json').read_bytes()
+                result['pattern_assets'][arm] = {
+                    'artifact_version': hashlib.sha256(raw).hexdigest() + ':general',
+                    'feature_schema': json.loads(raw)['files']['features.py']}
         try:
             for name, root in roots.items():
                 key = secrets.token_urlsafe(32)
@@ -114,6 +130,8 @@ def main():
                         f'os.environ["AEGISAV_SSDEEP_BACKEND"]={mode!r}; '
                         'from aegisav.scan_worker import main; main()')
                 python = args.baseline_python if name == 'baseline' else args.candidate_python
+                if args.pattern_candidate:
+                    code = f'import os; os.environ["AEGISAV_MODEL_DIR"]={str(models[name])!r}; ' + code
                 worker_args = [str(python), '-B', '-c', code]
                 if args.shared_native_root or (name == 'candidate' and args.candidate_yara_bundle):
                     from experiments.yara_bundle import worker_command
@@ -163,6 +181,14 @@ def main():
                         args.output.write_text(json.dumps(result, indent=2), encoding='utf-8')
                         if job['status'] != 'completed':
                             raise RuntimeError('Task scan did not complete; partial record retained')
+                        if args.pattern_candidate:
+                            for item in pair[name]:
+                                ml = item['report']['engines']['lightgbm']
+                                if ml['status'] not in ('matched', 'no_match') or not ml.get('feature_sha256'):
+                                    raise AssertionError('Missing model decision or feature digest')
+                                for field, expected in result['pattern_assets'][name].items():
+                                    if ml.pop(field) != expected:
+                                        raise AssertionError('Unexpected model or extractor identity')
                         if args.clam_state:
                             expected_clam = {'no_match', 'matched'} if args.clam_state == 'healthy' else {'unavailable'}
                             if any(row['report']['engines']['clamav']['status'] not in expected_clam for row in job['files']):
