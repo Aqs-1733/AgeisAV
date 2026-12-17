@@ -27,6 +27,30 @@ for mode in ('no_read','hang'):
 assert ProcessScanner([sys.executable,fixture,'allocate'],memory_bytes=512*1024**2).scan(b'inert',threading.Event(),time.monotonic()+5)['limited']
 checks.append('OS address-space limit')
 
+runner = ProcessScanner([sys.executable,fixture,'crash'],memory_bytes=512*1024**2)
+try:
+    runner.scan(b'inert',threading.Event(),time.monotonic()+5)
+    raise AssertionError('Worker crash was ignored')
+except RuntimeError as error:
+    assert 'complete bounded report' in str(error)
+assert runner.healthy and runner.active_pid is None
+runner.command[-1] = 'hang'
+cancel = threading.Event()
+timer = threading.Timer(.5, cancel.set)
+timer.start()
+try:
+    runner.scan(b'inert',cancel,time.monotonic()+5)
+    raise AssertionError('Cancellation was ignored')
+except ScanStopped as error:
+    assert error.status == 'cancelled'
+finally:
+    timer.cancel()
+    timer.join()
+assert runner.healthy and runner.active_pid is None
+runner.command[-1] = 'ok'
+assert runner.scan(b'inert',threading.Event(),time.monotonic()+5)['fixture']
+checks.append('crash, cancellation and successful retry')
+
 # The stand-in owner starts a supervisor/parser tree. Stop the parser (no Python
 # signal handler can run), then kill only the owner and verify the group is dead.
 code = '''import os,subprocess,sys,time

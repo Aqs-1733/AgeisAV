@@ -18,12 +18,22 @@ def main():
     worker = subprocess.Popen(sys.argv[1:],stdin=sys.stdin.buffer,stdout=sys.stdout.buffer,
                               stderr=subprocess.DEVNULL,env=env)
     try:
-        while worker.poll() is None:
-            if select.select([owner],[],[],.05)[0]:
+        # Wake on either process exit, including a worker that already exited.
+        child = os.pidfd_open(worker.pid)
+        try:
+            ready, _, _ = select.select([owner, child], [], [])
+            if owner in ready:
                 os.killpg(os.getpgrp(),signal.SIGKILL)
-        sys.exit(worker.returncode if worker.returncode >= 0 else 1)
+            worker.wait()
+        finally:
+            os.close(child)
+    except OSError:
+        # Fail closed if the supervisor cannot monitor the child.
+        os.killpg(os.getpgrp(),signal.SIGKILL)
+        raise
     finally:
         os.close(owner)
+    sys.exit(worker.returncode if worker.returncode >= 0 else 1)
 
 
 if __name__ == '__main__':

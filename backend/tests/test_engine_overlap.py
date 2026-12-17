@@ -8,7 +8,8 @@ from aegisav.hashes import HashDatabase
 from aegisav.scanner import StaticScanner
 
 
-def test_fuzzy_work_does_not_delay_independent_engines_or_change_fusion_order(monkeypatch, pe_bytes):
+@pytest.mark.parametrize('padding', [128 * 1024, 1024**2])
+def test_fuzzy_work_does_not_delay_independent_engines_or_change_fusion_order(monkeypatch, pe_bytes, padding):
     from aegisav import scanner as module
     started = Event()
     original = module.hash_scan
@@ -30,7 +31,7 @@ def test_fuzzy_work_does_not_delay_independent_engines_or_change_fusion_order(mo
                         status='matched', elapsed_ms=0., evidence=['harmless fixture'], risk_signal='suspicious')
 
     monkeypatch.setattr(module, 'hash_scan', hash_scan)
-    pe_bytes += random.Random(0).randbytes(1024**2)
+    pe_bytes += random.Random(0).randbytes(padding)
     database = HashDatabase.from_records([dict(sha256=hashlib.sha256(pe_bytes).hexdigest(),
                                               verdict='malicious', source='harmless fixture only')])
     scanner = StaticScanner(database, yara_engine=Positive('yara_x'), clamav_engine=Positive('clamav'),

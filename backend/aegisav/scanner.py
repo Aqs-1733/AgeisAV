@@ -89,20 +89,16 @@ class StaticScanner:
         hash_args = (data, self.database, digest)
         if self.ssdeep_backend is not None:
             hash_args += (self.ssdeep_backend.hash,)
-        # Large files: overlap fuzzy hashing with the other engines; small files: hash inline.
-        overlap_hashes = len(data) >= 1024**2
-        hashes = None if overlap_hashes else hash_scan(*hash_args)
         configured = [("yara_x", self.yara_engine), ("clamav", self.clamav_engine)]
         if is_pe and self.ml_engine is not None:
             configured.append(("lightgbm", self.ml_engine))
 
-        with ThreadPoolExecutor(max_workers=4 if overlap_hashes else 3) as pool:
-            hash_future = pool.submit(hash_scan, *hash_args) if overlap_hashes else None
+        with ThreadPoolExecutor(max_workers=3) as pool:
             futures = {name: pool.submit(self._run_engine, name, engine, data)
                        for name, engine in configured
                        if engine is not None and (name != "clamav" or clamav_ready)}
-            if hash_future is not None:
-                hashes = hash_future.result()
+            # Overlap hashing on the calling thread with independent engine work.
+            hashes = hash_scan(*hash_args)
             exact, fuzzy = hashes["exact"], hashes["fuzzy"]
             engines = {
                 "sha256": engine_result(
