@@ -13,3 +13,16 @@ def test_loaded_ids_and_harmless_negative(profile, pe_bytes):
     assert set(engine.metadata)==expected
     assert engine.scan(pe_bytes)['status']=='no_match'
     assert not any(e['rule_id'].startswith('Course_Identity_') for e in engine.scan(pe_bytes)['evidence'])
+
+
+@pytest.mark.parametrize('rule,markers,distinctive', [
+    ('BitmapCapture', b'GetDIBits BitBlt CreateCompatibleBitmap GetDesktopWindow GetTickCount WriteFile', b'temp%08x'),
+    ('SocketChild', b'WSASocketA CreateProcessA GetModuleFileNameA ws2_32.dll SetHandleCount GetLastActivePopup', b'GetEnvironmentStringsW'),
+])
+def test_course_feature_requires_more_than_common_apis(pe_bytes, rule, markers, distinctive):
+    engine = load_yara_engine(ROOT, ROOT/'metadata.json', extra_dirs=extra_dirs(ROOT, 'course'))
+    target = 'PMA_Feature_' + rule
+    control = pe_bytes + b'\0' + markers + b'\0'
+    assert engine.scan(control)['status'] == 'no_match'
+    positive = engine.scan(control + distinctive)
+    assert target in {e['rule_id'] for e in positive['evidence']}

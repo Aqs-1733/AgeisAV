@@ -1,4 +1,6 @@
-## 当前核对：2026-12-12 开发候选
+## 当前核对：2026-12-16 开发候选
+
+课程档新增 23 条自编 BinaryCollection 特征规则。默认公共档仍为 246 条 YARA，`course` 为 279 条，`report_candidates` 为 289 条。教材开发集的 40 个可解析 PE 在报告档自编特征规则合集中均有命中。[复测范围、误报对照与耗时](docs/COURSE_GUIDE.md)
 
 工作台和 API 默认接收 PE、PDF。在 PowerShell 中执行 `$env:AEGISAV_INCLUDE_OTHER='1'` 后从同一窗口启动开发服务，可对脚本、网页、压缩包等非空文件做通用静态扫描。设为 `'0'` 并重启可恢复默认范围。工作台读取 `/v1/engines` 的 `task_limits.include_other`，上传请求不能更改范围。
 
