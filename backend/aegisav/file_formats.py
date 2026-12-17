@@ -1,3 +1,5 @@
+import ast
+import codecs
 import re
 import struct
 
@@ -26,6 +28,11 @@ def require_static_format(data: bytes, *, include_other: bool = False) -> str:
 
 def binary_layout_hint(data: bytes) -> str | None:
     """Identify common containers by structure without extracting their contents."""
+    if data.startswith(b"{\\rtf1"):
+        return "rtf"
+    if len(data) >= 512 and data.startswith(bytes.fromhex("d0cf11e0a1b11ae1")):
+        if data[28:30] == b"\xfe\xff" and data[30:32] in (b"\x09\x00", b"\x0c\x00"):
+            return "ole"
     if len(data) >= 112 and re.match(rb"dex\n[0-9]{3}\x00", data):
         if struct.unpack_from("<3I", data, 32) == (len(data), 112, 0x12345678):
             return "dex"
@@ -100,7 +107,8 @@ def zip_layout_hint(data: bytes) -> str | None:
         for marker, kind in ((b"word/document.xml", "word"), (b"xl/workbook.xml", "excel"),
                              (b"ppt/presentation.xml", "powerpoint")):
             if marker in names:
-                return kind
+                directory = marker.partition(b"/")[0]
+                return kind + "_macro" if directory + b"/vbaProject.bin" in names else kind
     return "jar" if b"META-INF/MANIFEST.MF" in names else "zip"
 
 
@@ -121,6 +129,138 @@ def _encoded_script(text: str) -> bool:
     return (escapes >= 16 and len(re.findall(r"\beval\s*\(", code)) >= 2
             and bool(re.search(r"\bfromCharCode\s*\(", code))
             and bool(re.search(r"\bcharCodeAt\s*\(", code)))
+
+
+_SCRIPT_PREFIX = 16 * 1024
+_INTERPRETERS = {
+    "python": "python", "python3": "python", "node": "javascript", "nodejs": "javascript",
+    "pwsh": "powershell", "sh": "shell", "bash": "shell", "dash": "shell", "zsh": "shell",
+}
+
+
+def script_hint(data: bytes) -> tuple[str | None, list[str]]:
+    kind, signals, _ = script_analysis(data)
+    return kind, signals
+
+
+def script_analysis(data: bytes):
+    """Inspect at most 16 KiB. Never return strings, paths or argument values."""
+    unknown = (None, [], None)
+    prefix = data[:_SCRIPT_PREFIX]
+    complete = len(prefix) == len(data)
+    if prefix.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        encoding = "utf-16"
+    else:
+        encoding = "utf-8-sig" if prefix.startswith(codecs.BOM_UTF8) else "utf-8"
+    try:
+        text = codecs.getincrementaldecoder(encoding)().decode(prefix, final=complete)
+    except UnicodeError:
+        if encoding != "utf-8":
+            return unknown
+        try:
+            text = codecs.getincrementaldecoder("gbk")().decode(prefix, final=complete)
+            encoding = "gbk"
+        except UnicodeError:
+            return unknown
+    if (re.search(r"[\x00-\x08\x0b\x0e-\x1f\x7f]", text) or text.lstrip().startswith("<")
+            or re.search(r"(?i)<(?:html|script|body)\b", text[:4096])):
+        return unknown
+
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    kind = None
+    if text.startswith("#!"):
+        line = text.partition("\n")[0]
+        match = re.fullmatch(r"#!\s*/(?:usr/(?:local/)?)?bin/(?:env\s+(?:-S\s+)?)?([\w.-]+)(?:\s.*)?", line)
+        kind = _INTERPRETERS.get(match[1]) if match else None
+        if not kind:
+            return unknown
+    else:
+        # Require corroborating syntax for common keywords shared with prose or other languages.
+        candidates = []
+        if (re.search(r"(?m)^(?:from [\w.]+ import |import [\w.]+|def \w+\()", text)
+                and re.search(r"""(?m)^(?:if __name__\s*==\s*['"]__main__['"]|def \w+\([^\n)]*\)\s*:|print\(|\w+\s*=\s*\w+\.\w+\()""", text)):
+            candidates.append("python")
+        if (re.search(r"(?im)^[ \t]*@?echo[ \t]+off[ \t]*\r?$", text)
+                and re.search(r"(?im)^[ \t]*@?(?:setlocal\b|endlocal\b|set[ \t]+[\"']?[\w.-]+=|echo[ \t]+(?!off\b)\S)", text)):
+            candidates.append("batch")
+        if (re.search(r"(?im)^[ \t]*(?:option[ \t]+explicit\b|dim[ \t]+\w+|set[ \t]+\w+[ \t]*=)", text)
+                and re.search(r"(?im)^[ \t]*(?:wscript\.\w+|msgbox\b|set[ \t]+\w+[ \t]*=[ \t]*createobject\()", text)):
+            candidates.append("vbscript")
+        if (re.search(r"(?im)^[ \t]*(?:\$\w+[ \t]*=|param[ \t]*\(|\[cmdletbinding\()", text)
+                and re.search(r"(?im)^[ \t]*(?:\$\w+[ \t]*=[ \t]*)?"
+                              r"(?:get|set|write|out|new|invoke|import|convertto)-[a-z]+\b", text)):
+            candidates.append("powershell")
+        if (re.search(r"(?m)^[ \t]*(?:(?:const|let|var)[ \t]+[\w$]+[ \t]*=|function[ \t]+[\w$]+[ \t]*\()", text)
+                and re.search(r"\b(?:console\.\w+|WScript\.\w+|require|ActiveXObject|String\.fromCharCode|fetch)\s*\(|=>", text)):
+            candidates.append("javascript")
+        if len(candidates) != 1:
+            return unknown
+        kind = candidates[0]
+    signals = ["encoded_standalone_script_eval"] if kind == "javascript" and complete and _encoded_script(text) else []
+    details = {"encoding": encoding, "bytes_inspected": len(prefix), "truncated": not complete,
+               "lines_inspected": len(text.splitlines()), "method": "lexical", "features": []}
+    if kind == "python" and complete:
+        tree = _python_tree(text)
+        if tree is not None:
+            details["method"] = "python_ast"
+            details["imports"] = sum(isinstance(n, (ast.Import, ast.ImportFrom)) for n in ast.walk(tree))
+            details["functions"] = sum(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) for n in ast.walk(tree))
+            details["calls"] = sum(isinstance(n, ast.Call) for n in ast.walk(tree))
+            details["features"] = _python_features(tree)
+        elif not text.startswith("#!"):
+            return unknown
+    if details["method"] == "lexical":
+        details["features"] = _lexical_features(text, kind)
+    return kind, signals, details
+
+
+def _python_tree(text):
+    # Keep pathological operator chains and deep nesting away from the AST builder.
+    if len(re.findall(r"[()\[\]{}+\-*/^&|%~.@:<>]|\b(?:not|if|else|lambda)\b", text)) > 256:
+        return None
+    try:
+        return ast.parse(text)
+    except (ValueError, SyntaxError, RecursionError, OverflowError):
+        return None
+
+
+def _python_features(tree):
+    calls = {"exec": "dynamic_eval", "eval": "dynamic_eval", "b64decode": "decode",
+             "urlopen": "network", "connect": "network", "Popen": "process",
+             "system": "process", "spawn": "process", "write_bytes": "file_write",
+             "write_text": "file_write", "SetValueEx": "registry"}
+    markers = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            name = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
+            if name in calls:
+                markers.add((node.lineno, calls[name]))
+    return [{"line": n, "category": c} for n, c in sorted(markers)[:16]]
+
+
+_TEXT_FEATURES = {
+    "dynamic_eval": re.compile(r"\b(?:eval\s*\(|Invoke-Expression\b|ExecuteGlobal\b)", re.I),
+    "decode": re.compile(r"\b(?:FromBase64String|atob|fromCharCode|ChrW)\s*\(|\bbase64\b", re.I),
+    "network": re.compile(r"\b(?:DownloadString|XMLHTTP|Invoke-WebRequest|curl|wget|fetch)\b", re.I),
+    "process": re.compile(r"\b(?:Start-Process|WScript\.Shell|powershell\.exe|cmd\.exe)\b", re.I),
+    "registry": re.compile(r"\b(?:RegWrite|Set-ItemProperty|reg\s+add)\b", re.I),
+    "file_write": re.compile(r"\b(?:SaveToFile|WriteAllBytes|Set-Content|Out-File)\b", re.I),
+}
+
+
+def _lexical_features(text, kind):
+    markers = []
+    comments = {"javascript": ("//", "/*"), "batch": ("rem ", "::"),
+                "vbscript": ("'", "rem ")}.get(kind, ("#",))
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().lower().startswith(comments):
+            continue
+        for category, pattern in _TEXT_FEATURES.items():
+            if pattern.search(line):
+                markers.append({"line": number, "category": category})
+                if len(markers) == 16:
+                    return markers
+    return markers
 
 
 def html_review_signals(data: bytes) -> list[str]:

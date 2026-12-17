@@ -1,0 +1,269 @@
+// AegisAV training project. Static co-occurrence for review, no family attribution.
+
+rule Aegis_PowerShell_EncodedAssembly : multiformat powershell
+{
+    meta:
+        author = "AegisAV"
+        description = "编码数据与程序集反射加载"
+        false_positive = "运维部署脚本"
+        version = "1.0.0"
+    strings:
+        $s1 = "[System.Reflection.Assembly]" ascii wide nocase
+        $s2 = "::Load(" ascii wide nocase
+        $s3 = "FromBase64String(" ascii wide nocase
+        $s4 = "GetMethod(" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_PowerShell_CompressedEval : multiformat powershell
+{
+    meta:
+        author = "AegisAV"
+        description = "压缩流解码与动态求值"
+        false_positive = "受信打包器"
+        version = "1.0.0"
+    strings:
+        $s1 = "IO.Compression.GZipStream" ascii wide nocase
+        $s2 = "FromBase64String(" ascii wide nocase
+        $s3 = "Invoke-Expression" ascii wide nocase
+        $s4 = "StreamReader" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_PowerShell_HiddenFetch : multiformat powershell
+{
+    meta:
+        author = "AegisAV"
+        description = "隐藏窗口与网络内容求值"
+        false_positive = "自动化安装程序"
+        version = "1.0.0"
+    strings:
+        $s1 = "-WindowStyle Hidden" ascii wide nocase
+        $s2 = "Net.WebClient" ascii wide nocase
+        $s3 = "DownloadString(" ascii wide nocase
+        $s4 = "Invoke-Expression" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_JavaScript_StreamLaunch : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "脚本对象保存外部内容并调用外壳"
+        false_positive = "旧版部署程序"
+        version = "1.0.0"
+    strings:
+        $s1 = "ActiveXObject(" ascii wide
+        $s2 = "ADODB.Stream" ascii wide
+        $s3 = "XMLHTTP" ascii wide
+        $s4 = "SaveToFile" ascii wide
+        $s5 = "WScript.Shell" ascii wide
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_JavaScript_EncodedEval : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "动态求值与字符编码转换"
+        false_positive = "混淆的前端库"
+        version = "1.0.0"
+    strings:
+        $s1 = "String.fromCharCode(" ascii wide
+        $s2 = ".charCodeAt(" ascii wide
+        $s3 = "eval(" ascii wide
+        $s4 = "unescape(" ascii wide
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_JavaScript_ScriptPersistence : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "脚本宿主、启动项与持久化写入"
+        false_positive = "登录自动化脚本"
+        version = "1.0.0"
+    strings:
+        $s1 = "ActiveXObject(" ascii wide
+        $s2 = "WScript.Shell" ascii wide
+        $s3 = ".RegWrite(" ascii wide
+        $s4 = "\\CurrentVersion\\Run" ascii wide
+        $s5 = "WScript.ScriptFullName" ascii wide
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_VBScript_StreamLaunch : multiformat vbscript
+{
+    meta:
+        author = "AegisAV"
+        description = "脚本宿主与外部流保存和启动"
+        false_positive = "旧式自动安装脚本"
+        version = "1.0.0"
+    strings:
+        $s1 = "CreateObject(" ascii wide nocase
+        $s2 = "ADODB.Stream" ascii wide nocase
+        $s3 = "XMLHTTP" ascii wide nocase
+        $s4 = "SaveToFile" ascii wide nocase
+        $s5 = /WScript\.Shell/ ascii wide nocase
+        $s6 = ".Run " ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_VBScript_DynamicDecode : multiformat vbscript
+{
+    meta:
+        author = "AegisAV"
+        description = "脚本解码与动态语句"
+        false_positive = "脚本保护工具"
+        version = "1.0.0"
+    strings:
+        $s1 = "ExecuteGlobal " ascii wide nocase
+        $s2 = "ChrW(" ascii wide nocase
+        $s3 = "Mid(" ascii wide nocase
+        $s4 = "WScript." ascii wide nocase
+        $s5 = "Replace(" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_VBScript_StartupCopy : multiformat vbscript
+{
+    meta:
+        author = "AegisAV"
+        description = "脚本复制与启动目录引用"
+        false_positive = "受信登录配置脚本"
+        version = "1.0.0"
+    strings:
+        $s1 = "CreateObject(" ascii wide nocase
+        $s2 = "FileSystemObject" ascii wide nocase
+        $s3 = "SpecialFolders(" ascii wide nocase
+        $s4 = "Startup" ascii wide nocase
+        $s5 = "WScript.ScriptFullName" ascii wide nocase
+        $s6 = "CopyFile" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_Batch_RecoveryChanges : multiformat batch
+{
+    meta:
+        author = "AegisAV"
+        description = "批处理涉及多项恢复配置修改"
+        false_positive = "磁盘维护工具"
+        version = "1.0.0"
+    strings:
+        $s1 = "@echo off" ascii wide nocase
+        $s2 = "vssadmin" ascii wide nocase
+        $s3 = "shadow" ascii wide nocase
+        $s4 = "bcdedit" ascii wide nocase
+        $s5 = "recoveryenabled" ascii wide nocase
+        $s6 = "wbadmin" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_Batch_TransferLaunch : multiformat batch
+{
+    meta:
+        author = "AegisAV"
+        description = "批处理同时涉及传输、解码和脚本宿主"
+        false_positive = "企业安装工具"
+        version = "1.0.0"
+    strings:
+        $s1 = "@echo off" ascii wide nocase
+        $s2 = "certutil" ascii wide nocase
+        $s3 = "-decode" ascii wide nocase
+        $s4 = "bitsadmin" ascii wide nocase
+        $s5 = "wscript.exe" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_Python_PackedExec : multiformat python
+{
+    meta:
+        author = "AegisAV"
+        description = "压缩封装的 Python 动态代码"
+        false_positive = "打包器和教学示例"
+        version = "1.0.0"
+    strings:
+        $s1 = "import marshal" ascii wide
+        $s2 = "marshal.loads(" ascii wide
+        $s3 = "zlib.decompress(" ascii wide
+        $s4 = "b64decode(" ascii wide
+        $s5 = "exec(" ascii wide
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_Python_BrowserSecrets : multiformat python
+{
+    meta:
+        author = "AegisAV"
+        description = "浏览器凭据数据库与本地密钥访问"
+        false_positive = "密码迁移工具"
+        version = "1.0.0"
+    strings:
+        $s1 = "import sqlite3" ascii wide
+        $s2 = "Login Data" ascii wide
+        $s3 = "CryptUnprotectData" ascii wide
+        $s4 = "password_value" ascii wide
+        $s5 = "Local State" ascii wide
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_Python_SocketShell : multiformat python
+{
+    meta:
+        author = "AegisAV"
+        description = "网络套接字、文件描述符复制与终端调用"
+        false_positive = "远程运维工具"
+        version = "1.0.0"
+    strings:
+        $s1 = "import socket" ascii wide
+        $s2 = "os.dup2(" ascii wide
+        $s3 = ".fileno()" ascii wide
+        $s4 = "pty.spawn(" ascii wide
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_Shell_EncodedPipe : multiformat shell
+{
+    meta:
+        author = "AegisAV"
+        description = "脚本涉及编码数据流和解释器管道"
+        false_positive = "自动化初始化脚本"
+        version = "1.0.0"
+    strings:
+        $s1 = "#!/bin/" ascii wide
+        $s2 = "base64" ascii wide
+        $s3 = "-d" ascii wide
+        $s4 = "| sh" ascii wide
+        $s5 = "curl " ascii wide
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}

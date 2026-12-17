@@ -1,0 +1,167 @@
+{
+  "Aegis_PowerShell_EncodedAssembly": [
+    "[System.Reflection.Assembly]",
+    "::Load(",
+    "FromBase64String(",
+    "GetMethod("
+  ],
+  "Aegis_PowerShell_CompressedEval": [
+    "IO.Compression.GZipStream",
+    "FromBase64String(",
+    "Invoke-Expression",
+    "StreamReader"
+  ],
+  "Aegis_PowerShell_HiddenFetch": [
+    "-WindowStyle Hidden",
+    "Net.WebClient",
+    "DownloadString(",
+    "Invoke-Expression"
+  ],
+  "Aegis_JavaScript_StreamLaunch": [
+    "ActiveXObject(",
+    "ADODB.Stream",
+    "XMLHTTP",
+    "SaveToFile",
+    "WScript.Shell"
+  ],
+  "Aegis_JavaScript_EncodedEval": [
+    "String.fromCharCode(",
+    ".charCodeAt(",
+    "eval(",
+    "unescape("
+  ],
+  "Aegis_JavaScript_ScriptPersistence": [
+    "ActiveXObject(",
+    "WScript.Shell",
+    ".RegWrite(",
+    "\\CurrentVersion\\Run",
+    "WScript.ScriptFullName"
+  ],
+  "Aegis_VBScript_StreamLaunch": [
+    "CreateObject(",
+    "ADODB.Stream",
+    "XMLHTTP",
+    "SaveToFile",
+    "WScript.Shell",
+    ".Run "
+  ],
+  "Aegis_VBScript_DynamicDecode": [
+    "ExecuteGlobal ",
+    "ChrW(",
+    "Mid(",
+    "WScript.",
+    "Replace("
+  ],
+  "Aegis_VBScript_StartupCopy": [
+    "CreateObject(",
+    "FileSystemObject",
+    "SpecialFolders(",
+    "Startup",
+    "WScript.ScriptFullName",
+    "CopyFile"
+  ],
+  "Aegis_Batch_RecoveryChanges": [
+    "@echo off",
+    "vssadmin",
+    "shadow",
+    "bcdedit",
+    "recoveryenabled",
+    "wbadmin"
+  ],
+  "Aegis_Batch_TransferLaunch": [
+    "@echo off",
+    "certutil",
+    "-decode",
+    "bitsadmin",
+    "wscript.exe"
+  ],
+  "Aegis_Python_PackedExec": [
+    "import marshal",
+    "marshal.loads(",
+    "zlib.decompress(",
+    "b64decode(",
+    "exec("
+  ],
+  "Aegis_Python_BrowserSecrets": [
+    "import sqlite3",
+    "Login Data",
+    "CryptUnprotectData",
+    "password_value",
+    "Local State"
+  ],
+  "Aegis_Python_SocketShell": [
+    "import socket",
+    "os.dup2(",
+    ".fileno()",
+    "pty.spawn("
+  ],
+  "Aegis_Shell_EncodedPipe": [
+    "#!/bin/",
+    "base64",
+    "-d",
+    "| sh",
+    "curl "
+  ],
+  "Aegis_HTML_EncodedRedirect": [
+    "<script",
+    "document.write(",
+    "atob(",
+    "location.replace(",
+    "decodeURIComponent("
+  ],
+  "Aegis_HTML_CredentialPost": [
+    "<form",
+    "type=\"password\"",
+    "action=\"https://",
+    "method=\"post\"",
+    "atob(",
+    "location.replace("
+  ],
+  "Aegis_HTML_BlobDownload": [
+    "<script",
+    "new Blob(",
+    "atob(",
+    "createObjectURL(",
+    ".download",
+    ".click("
+  ],
+  "Aegis_PDF_ScriptOpen": [
+    "/OpenAction",
+    "/JavaScript",
+    "/JS",
+    "unescape(",
+    "eval("
+  ],
+  "Aegis_PDF_EmbeddedLaunch": [
+    "/EmbeddedFile",
+    "/Filespec",
+    "/Launch",
+    "/OpenAction"
+  ],
+  "Aegis_PDF_ExternalSubmit": [
+    "/OpenAction",
+    "/SubmitForm",
+    "/URI",
+    "https://"
+  ],
+  "Aegis_Office_MacroProcess": [
+    "VBA",
+    "AutoOpen",
+    "WScript.Shell",
+    "PowerShell",
+    "FromBase64String"
+  ],
+  "Aegis_Office_RemoteTemplate": [
+    "word/settings.xml",
+    "word/_rels/settings.xml.rels",
+    "/attachedTemplate",
+    "TargetMode=\"External\"",
+    "https://"
+  ],
+  "Aegis_RTF_EmbeddedPackage": [
+    "\\object",
+    "\\objdata",
+    "\\objclass Package",
+    "wscript.exe"
+  ]
+}

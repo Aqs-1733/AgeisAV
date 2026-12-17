@@ -7,7 +7,7 @@ from .scanner import StaticScanner
 from .yara_engine import load_yara_engine
 from .ml_engine import MLEngine
 from .native_ssdeep import select_backend
-from .course_profiles import extra_dirs
+from .course_profiles import yara_dirs
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -27,7 +27,7 @@ def build_scanner(*, use_yara_bundle=False, enable_ml=True) -> StaticScanner:
             if not any(rule_dir.glob('*.yar')):
                 raise ValueError('Compiled YARA bundle requires matching rule sources')
     if any(rule_dir.glob("*.yar")):
-        yara_engine = load_yara_engine(rule_dir, rule_dir / "metadata.json", extra_dirs=extra_dirs(rule_dir),
+        yara_engine = load_yara_engine(rule_dir, rule_dir / "metadata.json", extra_dirs=yara_dirs(rule_dir),
                                        **bundle_options)
     clamav = ClamAVEngine()
     ml_engine = None

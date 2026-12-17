@@ -5,6 +5,7 @@ import re
 import time
 from dataclasses import dataclass
 from importlib.metadata import version
+from itertools import islice
 from pathlib import Path
 
 import yara_x
@@ -32,16 +33,20 @@ class YaraEngine:
             scanner = yara_x.Scanner(self.rules)
             scanner.set_timeout(self.timeout_seconds)
             for rule in scanner.scan(data).matching_rules:
+                meta = self.metadata[rule.identifier]
+                positions = ({"pattern": p.identifier, "offset": m.offset, "length": m.length}
+                             for p in rule.patterns for m in p.matches)
+                # Repeated script tokens must not exhaust the worker's JSON budget.
+                limit = 32 if meta.get("rule_kind") == "static_feature" else None
+                matches = list(islice(positions, limit + 1 if limit else None))
                 evidence.append({
                     "rule_id": rule.identifier,
                     "version": self.metadata[rule.identifier]["version"],
                     "source": self.metadata[rule.identifier]["source"],
                     "rule_origin": self.metadata[rule.identifier].get("rule_origin", "public"),
                     "rule_kind": self.metadata[rule.identifier].get("rule_kind", "upstream_feature"),
-                    "matches": [
-                        {"pattern": pattern.identifier, "offset": match.offset, "length": match.length}
-                        for pattern in rule.patterns for match in pattern.matches
-                    ],
+                    "matches": matches[:limit],
+                    **({"matches_truncated": True} if limit and len(matches) > limit else {}),
                 })
             status = "matched" if evidence else "no_match"
         except yara_x.TimeoutError:

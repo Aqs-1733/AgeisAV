@@ -71,10 +71,10 @@ def main():
     parser.add_argument('--rule-dir', type=Path, default=ROOT / 'rules/yara')
     parser.add_argument('--metadata', type=Path, default=ROOT / 'rules/yara/metadata.json')
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--profile', choices=('public', 'course', 'report_candidates'), default='public')
+    from aegisav.course_profiles import YARA_PROFILES, yara_dirs
+    parser.add_argument('--profile', choices=YARA_PROFILES, default='public')
     args = parser.parse_args()
-    from aegisav.course_profiles import extra_dirs
-    digest = build_bundle(args.rule_dir, args.metadata, args.output, extra_dirs=extra_dirs(args.rule_dir, args.profile))
+    digest = build_bundle(args.rule_dir, args.metadata, args.output, extra_dirs=yara_dirs(args.rule_dir, args.profile))
     print(json.dumps({'path': str(args.output.resolve()), 'sha256': digest}))
 
 

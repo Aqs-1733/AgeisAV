@@ -1,0 +1,145 @@
+"""All positive examples are disconnected labels, never valid scripts or documents."""
+import io
+import json
+from pathlib import Path
+import threading
+import time
+import zipfile
+
+import pytest
+
+from aegisav.course_profiles import yara_dirs, profile
+from aegisav.file_formats import binary_layout_hint, script_analysis
+from aegisav.scan_process import ProcessScanner
+from aegisav.yara_engine import load_yara_engine
+
+ROOT = Path(__file__).resolve().parents[2]
+YARA = ROOT / "rules/yara"
+CASES = json.loads((Path(__file__).parent / "fixtures/multiformat_tokens.json").read_text(encoding="utf-8"))
+
+
+def fixture(rid, markers, codec="utf-8"):
+    prefix = b""
+    if "_PDF_" in rid:
+        prefix = b"%PDF-1.4\n"
+    elif "_RTF_" in rid:
+        prefix = b"{\\rtf1"
+    elif "_Office_" in rid:
+        prefix = bytes.fromhex("d0cf11e0a1b11ae1") if rid.endswith("MacroProcess") else b"PK\x03\x04"
+    return prefix + ("\n[INERT MARKER]\n".join(reversed(markers))).encode(codec)
+
+
+@pytest.fixture(scope="module")
+def engine():
+    return load_yara_engine(YARA, YARA / "metadata.json", extra_dirs=yara_dirs(YARA, "multiformat"))
+
+
+def matches(engine, data):
+    result = engine.scan(data)
+    assert result["status"] in {"matched", "no_match"}
+    return {item["rule_id"] for item in result["evidence"]}
+
+
+def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
+    monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
+    assert not yara_dirs(YARA)
+    assert len(engine.metadata) == 313
+    assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
+    with pytest.raises(ValueError):
+        profile("multiformat")
+    previous = load_yara_engine(YARA, YARA / "metadata.json", extra_dirs=yara_dirs(YARA, "report_candidates"))
+    assert len(previous.metadata) == 289
+    assert not set(previous.metadata).intersection(CASES)
+    assert engine.source_sha256 != previous.source_sha256
+
+
+@pytest.mark.parametrize("rid", sorted(CASES))
+def test_positive_and_each_missing_marker(engine, rid):
+    tokens = CASES[rid]
+    assert matches(engine, fixture(rid, tokens)) == {rid}
+    for i in range(len(tokens)):
+        assert not matches(engine, fixture(rid, tokens[:i] + tokens[i+1:]))
+    if "_PDF_" in rid or "_Office_" in rid or "_RTF_" in rid:
+        assert not matches(engine, b"wrong" + fixture(rid, tokens))
+    else:
+        assert matches(engine, fixture(rid, tokens, "utf-16")) == {rid}
+        for prefix in (b"MZ", b"%PDF-", b"PK\x03\x04"):
+            assert rid not in matches(engine, prefix + fixture(rid, tokens))
+
+
+@pytest.mark.parametrize("codec", ["utf-8", "utf-16"])
+def test_shared_shell_marker_in_combined_rules(engine, codec):
+    rid = "Aegis_VBScript_StreamLaunch"
+    tokens = [token.swapcase() for token in CASES[rid]]
+    assert matches(engine, fixture(rid, tokens, codec)) == {rid}
+
+
+def test_repeated_patterns_and_size_budget(engine):
+    rid = "Aegis_Python_PackedExec"
+    data = fixture(rid, CASES[rid]) * 100
+    item, = engine.scan(data)["evidence"]
+    assert item["matches_truncated"] and len(item["matches"]) == 32
+    assert not matches(engine, data.ljust(512 * 1024 + 1))
+
+
+def test_python_ast_does_not_emit_literals_or_count_comments():
+    source = b"import base64\n# eval('private')\ndef demo():\n    return base64.b64decode('private')\n"
+    kind, signals, report = script_analysis(source)
+    assert kind == "python" and signals == []
+    assert report["method"] == "python_ast"
+    assert (report["functions"], report["imports"], report["calls"]) == (1, 1, 1)
+    assert report["features"] == [{"line": 4, "category": "decode"}]
+    assert "private" not in json.dumps(report)
+    assert script_analysis(b"import os\ndef broken(:\n")[0] is None
+    deep = b"#!/usr/bin/python3\n" + b"1+" * 4000
+    assert script_analysis(deep)[2]["method"] == "lexical"
+
+
+def test_encoding_comments_and_limit():
+    raw = ("@echo off\r\nREM curl ignored\r\necho 测试\r\n" + "echo curl\r\n" * 2000).encode("gbk")
+    kind, _, report = script_analysis(raw)
+    assert kind == "batch" and report["encoding"] == "gbk"
+    assert report["truncated"] and report["bytes_inspected"] == 16384
+    assert len(report["features"]) == 16
+    assert report["features"][0] == {"line": 4, "category": "network"}
+
+
+@pytest.mark.parametrize("root,main,expected", [("word", "document", "word_macro"),
+                                                 ("xl", "workbook", "excel_macro"),
+                                                 ("ppt", "presentation", "powerpoint_macro")])
+def test_office_directory_only(root, main, expected):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        for name in ("[Content_Types].xml", f"{root}/{main}.xml", f"{root}/vbaProject.bin"):
+            archive.writestr(name, b"empty")
+    assert binary_layout_hint(stream.getvalue()) == expected
+    assert binary_layout_hint(stream.getvalue()[:-1]) is None
+
+
+def test_document_signatures():
+    header = bytes.fromhex("d0cf11e0a1b11ae1").ljust(28, b"\0") + b"\xfe\xff\x09\0"
+    assert binary_layout_hint(header.ljust(512, b"\0")) == "ole"
+    assert binary_layout_hint(header) is None
+    assert binary_layout_hint(br"{\rtf1 hello}") == "rtf"
+
+
+def test_isolated_worker_opt_in_and_bundle(monkeypatch, tmp_path):
+    from experiments.yara_bundle import build_bundle
+    monkeypatch.setenv("AEGISAV_INCLUDE_OTHER", "1")
+    monkeypatch.setenv("AEGISAV_RULE_PROFILE", "multiformat")
+    monkeypatch.delenv("AEGISAV_YARA_BUNDLE", raising=False)
+    monkeypatch.delenv("AEGISAV_YARA_BUNDLE_SHA256", raising=False)
+    worker = ProcessScanner.for_static_service()
+    data = b"#!/usr/bin/env python3\nimport os\nprint('hello')"
+    clean = worker.scan(data, threading.Event(), time.monotonic() + 30)
+    assert clean["script_analysis"]["method"] == "python_ast"
+    assert clean["verdict"] == "undetermined"
+    bundle = tmp_path / "multi.bundle"
+    digest = build_bundle(YARA, YARA / "metadata.json", bundle, extra_dirs=yara_dirs(YARA, "multiformat"))
+    monkeypatch.setenv("AEGISAV_YARA_BUNDLE", str(bundle))
+    monkeypatch.setenv("AEGISAV_YARA_BUNDLE_SHA256", digest)
+    rid = "Aegis_Python_PackedExec"
+    report = worker.scan(fixture(rid, CASES[rid]), threading.Event(), time.monotonic() + 30)
+    assert report["engines"]["yara_x"]["evidence"][0]["rule_id"] == rid
+    assert report["verdict"] == "suspicious"
+    assert report["engines"]["lightgbm"]["status"] == "not_applicable"

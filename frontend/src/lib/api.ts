@@ -1,5 +1,10 @@
 export type EngineResult = { engine_id: string; engine_version: string; artifact_version: string | null; status: string; elapsed_ms: number; evidence: unknown[]; risk_signal?: string | null; score?: number | null; threshold?: number | null; profile?: string; model_id?: string; pe_scope?: string };
-export type ScanReport = { sha256: string; size_bytes: number; file_format?: 'pdf' | 'other'; format_hint?: string; review_signals?: string[]; verdict: string; cached: boolean; engines: Record<string, EngineResult>; fusion?: { policy_id: string; positive_engines?: string[]; abstained_engines: string[] } };
+type ScriptAnalysis = {
+  encoding: string; method: 'lexical' | 'python_ast'; bytes_inspected: number; lines_inspected: number;
+  truncated: boolean; imports?: number; functions?: number; calls?: number;
+  features: { line: number; category: string }[];
+};
+export type ScanReport = { sha256: string; size_bytes: number; file_format?: 'pdf' | 'other'; format_hint?: string; script_analysis?: ScriptAnalysis; review_signals?: string[]; verdict: string; cached: boolean; engines: Record<string, EngineResult>; fusion?: { policy_id: string; positive_engines?: string[]; abstained_engines: string[] } };
 export type TaskFile = { name: string; size_bytes: number; status: string; report: ScanReport | null; error: string | null; elapsed_ms?: number; duplicate_of?: number; verdict?: string | null };
 export type ScanTask = { id: string; status: string; created_at: string; updated_at?: string; deadline_at?: string; service_release?: string | null; error?: string | null; total: number; finished: number; persistent: boolean; cancel_requested: boolean; files: TaskFile[] };
 export type TaskList = { tasks: ScanTask[]; persistent: boolean };

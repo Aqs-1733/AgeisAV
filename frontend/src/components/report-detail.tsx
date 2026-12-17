@@ -11,6 +11,11 @@ import { SourceMap } from './source-map';
 
 const back = <a href="/" className="btn"><ArrowLeft/>返回工作台</a>;
 
+const featureNames: Record<string, string> = {
+  decode: '解码', network: '网络访问', process: '进程调用', registry: '注册表访问',
+  dynamic_eval: '动态求值', file_write: '文件写入',
+};
+
 export function ReportDetail() {
   const parameters = useSearchParams();
   const id = parameters.get('task') ?? '';
@@ -42,6 +47,7 @@ export function ReportDetail() {
   const verdictTone = tone(report.verdict);
   const VerdictIcon = verdictTone === 'critical' || verdictTone === 'review' ? ShieldAlert : verdictTone === 'ok' ? ShieldCheck : ShieldQuestion;
   const ml = report.engines.lightgbm;
+  const script = report.script_analysis;
   const sources = evidenceSources(report);
   const nodes = engines.map(engine => {
     const result = report.engines[engine.id];
@@ -57,7 +63,9 @@ export function ReportDetail() {
           <div className="verdict" data-tone={verdictTone}><div className="verdict-mark"><VerdictIcon aria-hidden="true"/></div><div><h2>{statusText[report.verdict] ?? report.verdict}</h2><p className="card-sub">{report.fusion?.positive_engines?.length ? `${report.fusion.positive_engines.length} 个引擎产生风险信号` : '没有引擎产生风险信号'} · {report.cached ? '缓存复用' : '本次计算'}</p></div></div>
           <div className="hash"><span className="card-sub" style={{ margin: 0 }}>SHA-256</span><code translate="no">{report.sha256}</code><button className="btn btn-ghost btn-icon" aria-label="复制 SHA-256" onClick={async () => { try { await navigator.clipboard.writeText(report.sha256); setNotice('SHA-256 已复制'); } catch { setNotice('剪贴板不可用，请手动复制。'); } }}><Copy/></button></div>
           {report.file_format === 'other' && report.format_hint &&
-            <p className="notice">格式提示 · {report.format_hint.toUpperCase()}（仅根据文件结构识别，不参与恶意判定）</p>}
+            <p className="notice">格式提示 · {report.format_hint.toUpperCase()}（根据文件结构或文本特征推测，不参与恶意判定）</p>}
+          {report.review_signals?.includes('encoded_standalone_script_eval') &&
+            <p className="notice">此脚本含密集十六进制转义、字符转换和多处动态求值标记。请复核脚本来源。此提示不参与恶意判定。</p>}
           {report.review_signals?.includes('pdf_prominent_external_link') &&
             <p className="notice">此 PDF 含大面积外部链接，目标主机与后续多份文档链接不同。请核实来源后再点击。此提示不参与恶意判定。</p>}
           {report.review_signals?.includes('prefilled_email_password_post_absolute_url') &&
@@ -86,6 +94,13 @@ export function ReportDetail() {
       </div>
 
       <div className="span-7 stack">
+        {script && <section className="card">
+          <div className="card-head"><h2>脚本静态分析</h2></div>
+          <p className="card-sub">{script.method === 'python_ast' ? 'Python 语法树' : '文本特征匹配'} · {script.encoding.toUpperCase()} · {script.truncated ? '仅检查开头 ' : '已检查 '}{bytesText(script.bytes_inspected)} · {script.lines_inspected} 行</p>
+          {script.method === 'python_ast' && <p>导入 {script.imports} 处 · 函数 {script.functions} 个 · 调用 {script.calls} 处</p>}
+          <ul>{script.features.map(item => <li key={item.line + '-' + item.category}>第 {item.line} 行 · {featureNames[item.category] ?? item.category}</li>)}</ul>
+          <p className="notice">{script.features.length ? '最多展示 16 处代码线索，文本匹配可能包含字符串或注释。' : '检查范围内没有识别到已知特征。'}这些线索不代表操作实际发生，不参与恶意判定。</p>
+        </section>}
         <section className="card">
           <div className="card-head"><div><h2>五引擎证据</h2><p className="card-sub">命中、未命中、超时、错误、不可用与不适用都单独保留</p></div></div>
           <div className="engine-list">{engines.map(engine => {

@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor, wait
 from importlib.metadata import version
 from threading import Lock
 
-from .file_formats import binary_layout_hint, html_review_signals, pdf_prominent_link, require_static_format
+from .file_formats import binary_layout_hint, html_review_signals, pdf_prominent_link, require_static_format, script_analysis
 from .hashes import HashDatabase, hash_scan
 from .pe import validate_pe
 
@@ -141,6 +141,13 @@ class StaticScanner:
             elif file_format == "other" and (signals := html_review_signals(data)):
                 report["format_hint"] = "html"
                 report["review_signals"] = signals
+            elif file_format == "other":
+                kind, signals, details = script_analysis(data)
+                if kind:
+                    report["format_hint"] = kind
+                    report["script_analysis"] = details
+                if signals:
+                    report["review_signals"] = signals
         report["fusion"] = {"policy_id": "evidence-or-v1",
                             "positive_engines": [name for name, item in engines.items() if item.get("risk_signal")],
                             "abstained_engines": [name for name, item in engines.items()

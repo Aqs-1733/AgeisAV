@@ -1,0 +1,85 @@
+# 多格式 YARA 与脚本静态分析
+
+基于 `348bf0d` 的本地开发版本。原有三个规则档保持不变。新档 `multiformat` 包含报告候选档及 24 条自编规则。新规则在扫描器中命中时按既有策略给出需复核信号。识别格式、解析脚本和显示行号本身不改变判定。
+
+## 开启与回退
+
+在仓库根目录的 PowerShell 设置以下两个变量，再从同一窗口按 [源码启动说明](../README.md) 启动服务。第一个变量选择静态规则，第二个允许工作台接收非 PE、非 PDF 文件。Sigma 日志仍使用原有三个档位。
+
+```powershell
+$env:AEGISAV_RULE_PROFILE = 'multiformat'
+$env:AEGISAV_INCLUDE_OTHER = '1'
+```
+
+在“规则与模型”确认 313 条 YARA。若先前绑定过预编译包，必须使用新配置对应的编译包及其可信摘要，旧包与新规则源不匹配时加载器会拒绝。回退时将两个变量分别恢复为此前值（默认 `public` 和 `0`），重启服务。历史报告不会重新计算。
+
+## 第一阶段 · 原规则审查
+
+对四档源码逐一编译，逐条对照元数据、ID、声明、来源、类别及规则文件。检查同名 ID、完全相同的文件和完全相同的 strings/condition 部分，未做逻辑等价证明。逐条清单见[审查数据](benchmarks/multiformat_20261217.json)的 `active_audit.rules`，其中 `file_witness_hit` 只说明整份规则文件中提取的字符串能否触发该规则。字节模式、文件属性和精确哈希等条件需要专门证据，未触发不代表无效。
+
+| 原配置 | 累计条数 | 增量 |
+| --- | ---: | --- |
+| public | 246 | 246 条 ReversingLabs 规则 |
+| course | 279 | 教材特征 28 条、样本身份 5 条 |
+| report_candidates | 289 | 特征候选 10 条 |
+
+## 第二阶段 · 公开候选筛选
+
+[上游清单](../quality/public_candidates/INVENTORY.json)记录历史 974 条中有 1 条已注释。核验 238 份 YARA 源文件的来源、摘要和声明。辅助规则不计入 973 条。原目录未改动。按文件禁用 include 独立编译，使用无执行内容的字符串夹具以及下述对照进行筛查。逐文件状态、原因、命中和耗时见数据的 `candidates`。每份文件可通过路径和 SHA-256 回查来源与授权说明。
+
+| 结论 | 数量 | 处理方式 |
+| --- | ---: | --- |
+| 合成命中且本轮对照未命中 | 322 | 仅作复核名单 |
+| 缺少合成正例 | 625 | 需要独立验证 |
+| 文件编译失败 | 25 | 涉及 9 份源文件，6 份缺少依赖标识符，2 份正则不兼容，1 份类型错误 |
+| 命中对照 | 1 | `with_sqlite` 在 6 个对照上触发，暂排除 |
+
+其中 91 份文件的全部 161 条检测声明通过本轮初筛，可用 `whole_file_for_review` 查找。其余入围规则与未通过的规则共处同一文件。不能按整文件直接加载。没有将这些规则加入运行配置。第三方规则仍待来源和授权逐项核对、代表性对照、真实阳性及额外收益验证。
+
+## 第三阶段 · 新增自编规则
+
+| 文件 | 类别 | 关注点 |
+| --- | --- | --- |
+| [脚本规则](../rules/yara/multiformat/scripts.yar) | PowerShell 3、JavaScript 3、VBScript 3、批处理 2、Python 3、Shell 1 | 多个静态标记共同出现，例如解码与动态调用、外部流与文件写入 |
+| [文档规则](../rules/yara/multiformat/documents.yar) | HTML 3、PDF 3、Office 2、RTF 1 | 表单和跳转、嵌入对象、宏相关标记与外部模板 |
+
+[规则元数据](../rules/yara/multiformat/metadata.json)列出每条规则的来源、版本、范围和潜在误报场景。合法部署脚本、前端打包程序、交互式表单也可能匹配。脚本和 HTML 的新规则限 512 KiB，其他文档限 16 MiB。每条新增规则最多返回 32 个匹配位置，截断时带 `matches_truncated`。规则仅看原始字节，不会解压 Office 内部流。脚本编码解析不会转换传给 YARA 的原始内容。
+
+## 第四阶段 · 格式分析
+
+- 脚本分析检查开头至多 16 KiB，按内容识别上述六类脚本。支持 UTF-8、带 BOM 的 UTF-16 和 GBK 回退。Shell 依赖解释器声明。Python 在完整且复杂度受限的文本上解析语法树，统计导入、函数和调用。其他语言使用词法线索，可能命中注释、文档或字符串。
+- 报告 `script_analysis` 只包含编码、扫描范围、结构数量及最多 16 处类别和行号。截断有明确标记。文件名不参与判定。解析器不执行脚本，不导入目标中的模块，不返回源代码和参数值。
+- 识别常见 RTF 头及 OLE 容器头。Office ZIP 只检查有界的经典目录，若发现对应 VBA 项目文件名显示宏容器提示。目录项不能证明宏有效或已执行。保留原有 PDF、HTML 和 PE 处理路径。
+
+## 第五阶段 · 测试与性能
+
+在本机对 24 条新增规则逐条执行独立的合成标记测试，24 条都能匹配。逐次去掉一个必要标记的 117 个近似反例均未命中。另测了 UTF-16、大小边界、文档头、错误格式、重复标记和受限 Worker 的预编译包。合编测试发现旧写法下的一个 VBScript 标记未返回，改用等价的大小写不敏感正则后复测通过。新增规则的正例使用不连续的无害文本片段，未创建可执行文件。
+
+原有 289 条中，通用的字符串夹具触发了 33 条。此前公开规则和身份规则的大部分条件不能通过该夹具覆盖。本次未证明其余规则的真实阳性能力，亦未补做恶意样本检测。
+
+本机 21 个官方来源文件均通过本地清单 SHA-256 核验。加入 5 个合成对照，4 个配置各测 26 个输入，每项交替顺序重复 4 次。以下为本次开发环境观测，构建及回归任务也在运行。耗时仅计 YARA 扫描器及证据整理，不含引擎编译、进程启动、其他引擎和文件读取。
+
+| 规则档 | 次数 | 对照命中 | P50（ms） | P95（ms） |
+| --- | ---: | ---: | ---: | ---: |
+| public | 104 | 0 | 62.992 | 88.666 |
+| course | 104 | 0 | 64.022 | 93.538 |
+| report_candidates | 104 | 0 | 64.548 | 93.583 |
+| multiformat | 104 | 0 | 63.853 | 92.995 |
+
+4 档无超时或扫描错误，原报告档与新档在这些输入的原有规则结果一致。4 次重复不是 4 份独立样本。不能由此推断提速、恶意检出率或正式误报率。真实脚本和文档仍需在受控评测中验证。
+
+### 复现
+
+下列命令在项目根目录运行。结果文件须使用新文件名。默认只使用 5 份合成对照。本机若保留与本次一致的 21 份官方软件清单和文件，可在审查命令末尾添加 `--official`。工具只读取清单内的固定对照，不读取恶意样本目录。
+
+```powershell
+.\.venv\Scripts\python.exe -B experiments/review_multiformat.py --output review-new.json
+.\.venv\Scripts\python.exe -B -m pytest -p no:cacheprovider -q backend/tests/test_multiformat.py backend/tests/test_script_formats.py backend/tests/test_yara_rules.py backend/tests/test_course_yara_profiles.py backend/tests/test_course_profiles_new.py backend/tests/test_scanner.py backend/tests/test_pdf_campaign_review.py backend/tests/test_scan_process.py backend/tests/test_yara_bundle.py
+```
+
+此次 300 项相关回归测试通过。用下列命令从审查结果筛选可整文件复核的候选。
+
+```powershell
+$review = Get-Content -Raw -Encoding UTF8 docs/benchmarks/multiformat_20261217.json | ConvertFrom-Json
+$review.candidates | Where-Object whole_file_for_review | Select-Object path, p95_ms, by_decision
+```

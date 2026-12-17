@@ -1,0 +1,166 @@
+// AegisAV training project. Static co-occurrence for review, no family attribution.
+
+rule Aegis_HTML_EncodedRedirect : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "页面解码并写入外部跳转"
+        false_positive = "前端打包页面"
+        version = "1.0.0"
+    strings:
+        $s1 = "<script" ascii wide nocase
+        $s2 = "document.write(" ascii wide nocase
+        $s3 = "atob(" ascii wide nocase
+        $s4 = "location.replace(" ascii wide nocase
+        $s5 = "decodeURIComponent(" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_HTML_CredentialPost : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "密码表单向外部提交且包含解码与跳转"
+        false_positive = "单点登录页面"
+        version = "1.0.0"
+    strings:
+        $s1 = "<form" ascii wide nocase
+        $s2 = "type=\"password\"" ascii wide nocase
+        $s3 = "action=\"https://" ascii wide nocase
+        $s4 = "method=\"post\"" ascii wide nocase
+        $s5 = "atob(" ascii wide nocase
+        $s6 = "location.replace(" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_HTML_BlobDownload : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "编码数据转换为自动下载对象"
+        false_positive = "浏览器文件导出页面"
+        version = "1.0.0"
+    strings:
+        $s1 = "<script" ascii wide nocase
+        $s2 = "new Blob(" ascii wide nocase
+        $s3 = "atob(" ascii wide nocase
+        $s4 = "createObjectURL(" ascii wide nocase
+        $s5 = ".download" ascii wide nocase
+        $s6 = ".click(" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of ($s*)
+}
+
+rule Aegis_PDF_ScriptOpen : multiformat pdf
+{
+    meta:
+        author = "AegisAV"
+        description = "打开动作调用嵌入式脚本与字符串解码"
+        false_positive = "交互式 PDF 表单"
+        version = "1.0.0"
+    strings:
+        $header = "%PDF-"
+        $s1 = "/OpenAction" ascii
+        $s2 = "/JavaScript" ascii
+        $s3 = "/JS" ascii
+        $s4 = "unescape(" ascii
+        $s5 = "eval(" ascii
+    condition:
+        filesize <= 16MB and $header at 0
+        and all of ($s*)
+}
+
+rule Aegis_PDF_EmbeddedLaunch : multiformat pdf
+{
+    meta:
+        author = "AegisAV"
+        description = "嵌入文件与启动动作共存"
+        false_positive = "合法的文档附件启动器"
+        version = "1.0.0"
+    strings:
+        $header = "%PDF-"
+        $s1 = "/EmbeddedFile" ascii
+        $s2 = "/Filespec" ascii
+        $s3 = "/Launch" ascii
+        $s4 = "/OpenAction" ascii
+    condition:
+        filesize <= 16MB and $header at 0
+        and all of ($s*)
+}
+
+rule Aegis_PDF_ExternalSubmit : multiformat pdf
+{
+    meta:
+        author = "AegisAV"
+        description = "打开动作与外部表单提交"
+        false_positive = "交互式在线表单"
+        version = "1.0.0"
+    strings:
+        $header = "%PDF-"
+        $s1 = "/OpenAction" ascii
+        $s2 = "/SubmitForm" ascii
+        $s3 = "/URI" ascii
+        $s4 = "https://" ascii
+    condition:
+        filesize <= 16MB and $header at 0
+        and all of ($s*)
+}
+
+rule Aegis_Office_MacroProcess : multiformat office
+{
+    meta:
+        author = "AegisAV"
+        description = "宏容器含自动入口与进程创建相关标记"
+        false_positive = "企业宏和自动化工具"
+        version = "1.0.0"
+    strings:
+        $s1 = "VBA" ascii wide nocase
+        $s2 = "AutoOpen" ascii wide nocase
+        $s3 = "WScript.Shell" ascii wide nocase
+        $s4 = "PowerShell" ascii wide nocase
+        $s5 = "FromBase64String" ascii wide nocase
+    condition:
+        filesize <= 16MB and uint32(0) == 0xe011cfd0 and uint32(4) == 0xe11ab1a1
+        and all of ($s*)
+}
+
+rule Aegis_Office_RemoteTemplate : multiformat office
+{
+    meta:
+        author = "AegisAV"
+        description = "明文文档关系中存在外部模板引用"
+        false_positive = "企业共享文档模板"
+        version = "1.0.0"
+    strings:
+        $s1 = "word/settings.xml" ascii wide nocase
+        $s2 = "word/_rels/settings.xml.rels" ascii wide nocase
+        $s3 = "/attachedTemplate" ascii wide nocase
+        $s4 = "TargetMode=\"External\"" ascii wide nocase
+        $s5 = "https://" ascii wide nocase
+    condition:
+        filesize <= 16MB and uint32(0) == 0x04034b50
+        and all of ($s*)
+}
+
+rule Aegis_RTF_EmbeddedPackage : multiformat rtf
+{
+    meta:
+        author = "AegisAV"
+        description = "RTF 内嵌对象与脚本宿主引用"
+        false_positive = "嵌入示例的安全培训材料"
+        version = "1.0.0"
+    strings:
+        $header = "{\\rtf"
+        $s1 = "\\object" ascii nocase
+        $s2 = "\\objdata" ascii nocase
+        $s3 = "\\objclass Package" ascii nocase
+        $s4 = "wscript.exe" ascii nocase
+    condition:
+        filesize <= 16MB and $header at 0
+        and all of ($s*)
+}
