@@ -5,6 +5,34 @@ import struct
 import pytest
 
 
+def test_linux_backend_rejects_untrusted_library_before_loading(monkeypatch, tmp_path):
+    from aegisav import native_ssdeep as native
+    monkeypatch.setenv('AEGISAV_SSDEEP_BACKEND', 'linux-libfuzzy')
+    monkeypatch.setattr(native.LinuxSSDeep, 'path', tmp_path / 'libfuzzy.so')
+    native.LinuxSSDeep.path.write_bytes(b'inert')
+    monkeypatch.setattr(native.ctypes, 'CDLL', lambda *args: pytest.fail('Unexpected native load'))
+    with pytest.raises(native.NativeBackendError):
+        native.select_backend(tmp_path)
+
+
+def test_linux_backend_output_and_limit(monkeypatch):
+    from aegisav import native_ssdeep as native
+    monkeypatch.setattr(native.LinuxSSDeep, '_verify', lambda self: None)
+    backend = native.LinuxSSDeep()
+
+    def valid(data, size, out):
+        out.value = b'3:abc:XY'
+        return 0
+
+    backend.function = valid
+    assert backend.hash(b'inert') == '3:abc:XY'
+    with pytest.raises(native.NativeBackendError):
+        backend.hash(bytes(16 * 1024**2 + 1))
+    backend.function = lambda data, size, out: 0
+    with pytest.raises(native.NativeBackendError):
+        backend.hash(b'inert')
+
+
 def test_explicit_native_mode_rejects_missing_bundle(tmp_path):
     from aegisav.native_ssdeep import NativeBackendError, NativeSSDeep
     with pytest.raises(NativeBackendError):
