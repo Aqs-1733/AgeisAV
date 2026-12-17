@@ -1,0 +1,1203 @@
+{
+  "schema": 1,
+  "role": "inert_control_data_not_executed",
+  "cases": [
+    {
+      "rule_id": "PMA_Feature_Lab10_DriverLoader",
+      "samples": [
+        "Lab10-01.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "C:\\Windows\\System32\\Lab10-01.sys"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateServiceA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "StartServiceA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "ControlService"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab10-01.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab10_ProcessLoader",
+      "samples": [
+        "Lab10-03.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "\\\\.\\ProcHelper"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Process Helper"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "http://www.malwareanalysisbook.com/ad.html"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateServiceA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab10-03.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab11_KeylogDll",
+      "samples": [
+        "Lab11-03.dll"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "C:\\WINDOWS\\System32\\kernel64x.dll"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "zzz69806582"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "GetAsyncKeyState"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "GetWindowTextA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "<SHIFT>"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab11-03.dll"
+    },
+    {
+      "rule_id": "PMA_Artifact_Lab12_MessageDll",
+      "samples": [
+        "Lab12-01.dll"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "Practical Malware Analysis %d"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Press OK to reboot"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "MessageBoxA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "teaching_artifact",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab12-01.dll"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab12_RemoteInjector",
+      "samples": [
+        "Lab12-01.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "Lab12-01.dll"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "explorer.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "WriteProcessMemory"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "EnumProcessModules"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "OpenProcess"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab12-01.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Hollowing_EncodedFixture",
+      "samples": [
+        "Lab03-03.exe",
+        "Lab12-02.exe",
+        "Lab17-03.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "\\svchost.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "GetThreadContext"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "SetThreadContext"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "WriteProcessMemory"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "VirtualAllocEx"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "JAAAAAAA\\AA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "encoded_sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Shared observed hollowing APIs plus a specific encoded payload marker; static sample scope",
+      "source_file": "Lab03-03.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab13_XorConfig",
+      "samples": [
+        "Lab13-01.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "KIZXORXZWVZWLZI^ZUZWBHRH"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "http://%s/%s/"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "InternetOpenUrlA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "encoded_sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed XOR-obfuscated domain marker with callback template and APIs; no payload execution",
+      "source_file": "Lab13-01.exe",
+      "ordinal_imports": [
+        {
+          "dll": "WS2_32.dll",
+          "ordinal": 57
+        }
+      ]
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab13_BitmapCipher",
+      "samples": [
+        "Lab13-02.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "temp%08x"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "BitBlt"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "GetDIBits"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateCompatibleBitmap"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "byte_assisted_feature",
+      "format": "pe",
+      "hex_anchors": [
+        "008b4db451ff15086040008d5594526a188b45e850ff150c",
+        "f0784000c1e10803ca890dec784000c1e810a3e87840006a"
+      ],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab13-02.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab13_RemoteShell",
+      "samples": [
+        "Lab13-03.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "www.practicalmalwareanalysis.com"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "ERROR: API    = %s."
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "   error code = %d."
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreatePipe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "WSASocketA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab13-03.exe"
+    },
+    {
+      "rule_id": "PMA_Artifact_Lab15_BranchPuzzle",
+      "samples": [
+        "Lab15-01.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "Son, I am disappoint."
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Good Job!"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "printf"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "teaching_artifact",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab15-01.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab15_BambooBranch",
+      "samples": [
+        "Lab15-02.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "Bamboo::"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "not enough name"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "internet unable"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "InternetReadFile"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "ShellExecuteA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab15-02.exe"
+    },
+    {
+      "rule_id": "PMA_Artifact_Lab15_ProcessViewer",
+      "samples": [
+        "Lab15-03.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "Process Viewer v1.3"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "PROCESS NAME:  %s"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateToolhelp32Snapshot (of processes)"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Process32First"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "analysis_helper",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab15-03.exe"
+    },
+    {
+      "rule_id": "PMA_Artifact_Lab16_TlsPuzzle",
+      "samples": [
+        "Lab16-02.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "You entered the correct password!"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "usage: %s <4 character password>"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Incorrect password, Try again."
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "OutputDebugStringA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "teaching_artifact",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab16-02.exe"
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab16_TimingClient",
+      "samples": [
+        "Lab16-03.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "QueryPerformanceCounter"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "WSASocketA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "cmd.exe"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "byte_assisted_feature",
+      "format": "pe",
+      "hex_anchors": [
+        "68040100008d8df8fdffff518d95f8fdffff52ff15085040",
+        "14854000c1e10803ca890d10854000c1e810a30c8540006a"
+      ],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab16-03.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_RDO_ConfigAgent",
+      "samples": [
+        "Lab05-01.dll",
+        "Lab17-02.dll"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "Encrypt Magic Number For This Remote Shell Session [0x%02x]"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Services '%s' Have Been Infected! Install Failed!"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CWaveIn::PerPareBuffer: waveInPrepareHeader error."
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Svchost"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab05-01.dll"
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab01_UPXFixture",
+      "samples": [
+        "Lab01-02.exe"
+      ],
+      "groups": [],
+      "kind": "packed_sample_fingerprint",
+      "format": "pe",
+      "hex_anchors": [
+        "efdd77ff83ec108d442400c7031030400050080840104010",
+        "11db73e431c983e803720dc1e0088a064683f0ff747489c5"
+      ],
+      "description": "Two observed packed-image byte anchors; identifies this teaching instance, not the packer as malware",
+      "source_file": "Lab01-02.exe"
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab18_UPXFixture",
+      "samples": [
+        "Lab18-01.exe"
+      ],
+      "groups": [],
+      "kind": "packed_sample_fingerprint",
+      "format": "pe",
+      "hex_anchors": [
+        "dbffffff558bec83ec088b450833c98a08c1f9028b550c8a",
+        "11db73e431c983e803720dc1e0088a064683f0ff747489c5"
+      ],
+      "description": "Two observed packed-image byte anchors; identifies this teaching instance, not the packer as malware",
+      "source_file": "Lab18-01.exe"
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab18_PECFixture",
+      "samples": [
+        "Lab18-03.exe"
+      ],
+      "groups": [],
+      "kind": "packed_sample_fingerprint",
+      "format": "pe",
+      "hex_anchors": [
+        "1157207844583381591265045a4864115b2063455cc20460",
+        "85de9040000185e2904000bb7b110000039dea904000039d"
+      ],
+      "description": "Two observed packed-image byte anchors; identifies this teaching instance, not the packer as malware",
+      "source_file": "Lab18-03.exe"
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab18_ASPFixture",
+      "samples": [
+        "Lab18-04.exe"
+      ],
+      "groups": [],
+      "kind": "packed_sample_fingerprint",
+      "format": "pe",
+      "hex_anchors": [
+        "3057c73ecc90374480034711b51d7e26d98790030248cfe8",
+        "008985260400008bf88d5d5e5350ff95490f000089854d05"
+      ],
+      "description": "Two observed packed-image byte anchors; identifies this teaching instance, not the packer as malware",
+      "source_file": "Lab18-04.exe"
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab18_NonstandardFixture",
+      "samples": [
+        "Lab18_05.exe"
+      ],
+      "groups": [],
+      "kind": "packed_sample_fingerprint",
+      "format": "mz",
+      "hex_anchors": [
+        "e2fa5d03ea4559896b08568bf72bf5f3a4ac5eb180aa3b7e",
+        "03fd50d34e917528d7bc12d79a6a0ab93632dbb85cf84923"
+      ],
+      "description": "Two observed packed-image byte anchors; identifies this teaching instance, not the packer as malware",
+      "source_file": "Lab18_05.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab19_InjectorDiagnostics",
+      "samples": [
+        "Lab19-02.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "Error injecting process"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateRemoteThread error: %08x"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "WriteProcessMemory error: %08x"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "\\http\\shell\\open\\command"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab19-02.exe"
+    },
+    {
+      "rule_id": "PMA_Artifact_Lab19_ShellcodeLauncher",
+      "samples": [
+        "shellcode_launcher.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "Creating shellcode buffer failed. Exiting"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Couldn't open shellcode-containing file %s: %08x"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "ERROR: bad args to fillPreambleBuffer"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "analysis_helper",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "shellcode_launcher.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab20_CppDownloader",
+      "samples": [
+        "Lab20-01.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "http://www.practicalmalwareanalysis.com/cpp.html"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "empdownload.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "URLDownloadToFileA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab20-01.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab20_FtpCollector",
+      "samples": [
+        "Lab20-02.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "ftp.practicalmalwarenalaysis.com"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Home ftp client"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "FtpPutFileA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "FtpSetCurrentDirectoryA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "%s-%d.doc"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab20-02.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab20_HttpClient",
+      "samples": [
+        "Lab20-03.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            ".?AUBackdoorClientParentError@@"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Error conducting machine survey"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Beacon response Error"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Error uploading file"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab20-03.exe"
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab21_MixedClient",
+      "samples": [
+        "Lab21-01.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "WSASocketA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "mscoree.dll"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "byte_assisted_feature",
+      "format": "pe",
+      "hex_anchors": [
+        "000041b80d01000048898508010000488b05b2790000c785",
+        "60488b4c2458e8e9480000488944245048837c2450007441"
+      ],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab21-01.exe"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab21_Wow64Injector",
+      "samples": [
+        "Lab21-02.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "C:\\Windows\\SysWOW64\\"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Lab21-02x.dll"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "EnumProcessModulesEx"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "WriteProcessMemory"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "IsWow64Process"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab21-02.exe"
+    },
+    {
+      "rule_id": "PMA_Artifact_Lab06_Connectivity",
+      "samples": [
+        "Lab06-01.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "Success: Internet Connection"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Error 1.1: No Internet"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "InternetGetConnectedState"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "teaching_artifact",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab06-01.exe"
+    },
+    {
+      "rule_id": "PMA_Artifact_Lab09_HelperChain",
+      "samples": [
+        "DLL1.dll",
+        "DLL2.dll",
+        "DLL3.dll"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "DLL1Print",
+            "DLL2Print",
+            "DLL3Print"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DLL 1 mystery data %d",
+            "DLL 2 mystery data %d",
+            "DLL 3 mystery data %d"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "GetCurrentProcess"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "analysis_helper",
+      "format": "pe",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "DLL1.dll"
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab09_EncodedClient",
+      "samples": [
+        "Lab09-02.exe"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "WSASocketA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "byte_assisted_feature",
+      "format": "pe",
+      "hex_anchors": [
+        "bdfcfeffff8b45080fbe141033ca8b85f8feffff888c0500",
+        "d0524000c1e10803ca890dcc524000c1e810a3c85240006a"
+      ],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab09-02.exe",
+      "ordinal_imports": [
+        {
+          "dll": "WS2_32.dll",
+          "ordinal": 52
+        }
+      ]
+    },
+    {
+      "rule_id": "PMA_Artifact_Lab11_Config",
+      "samples": [
+        "Lab11-02.ini"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "CHMMXaL@MV@SD@O@MXRHRCNNJ"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "companion_artifact",
+      "format": "blob",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab11-02.ini"
+    },
+    {
+      "rule_id": "PMA_Artifact_IDA_AntiVmHelper",
+      "samples": [
+        "findAntiVM.py"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "from idautils import *"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "GetMnem"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Number of potential Anti-VM instructions"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "SetColor"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "analysis_helper",
+      "format": "blob",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "findAntiVM.py"
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab19_EncodedShellcode",
+      "samples": [
+        "Lab19-01.bin"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "GOGBGMHJHDGJHDCOGDGPGNCPHDGIGFGMGMGDGPGEGFCPGBGOGOGPHJFPHFHDGFHCCOGFHIGFAA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "shellcode_sample_fingerprint",
+      "format": "blob",
+      "hex_anchors": [
+        "414141414141414141414141414141414141414141414141",
+        "454146484941424f4b494c454b4249494c464b434141424f"
+      ],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab19-01.bin"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab19_PrintfPdf",
+      "samples": [
+        "Lab19-03.pdf"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "/JavaScript"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "util.printf"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "%45000f"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "unescape"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "heapblock"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "%u0A0A%u0A0A"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "sample_feature",
+      "format": "pdf",
+      "hex_anchors": [],
+      "description": "Observed PDF JavaScript format-string and heap-spray constellation; no JavaScript evaluation",
+      "source_file": "Lab19-03.pdf"
+    },
+    {
+      "rule_id": "PMA_Fingerprint_Lab19_RawShellcode",
+      "samples": [
+        "Lab19-03_sc.bin"
+      ],
+      "groups": [],
+      "kind": "shellcode_sample_fingerprint",
+      "format": "blob",
+      "hex_anchors": [
+        "89e581ec7c010000e86e0100008e4e0eec72feb31683b9b5",
+        "5b4f03c7bfa517007cad9b7ddfac08da761665fa101f790a"
+      ],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab19-03_sc.bin"
+    },
+    {
+      "rule_id": "PMA_Artifact_Lab20_Config",
+      "samples": [
+        "config.dat"
+      ],
+      "groups": [],
+      "kind": "companion_artifact",
+      "format": "blob",
+      "hex_anchors": [
+        "0d0c0f087f7c79607e607e607f4e124e0d4e1e4e1e4e114e",
+        "014e3a4e362f7b4e3c4e604e2b4e364e2b4e4e4e364f7b4e"
+      ],
+      "description": "Observed textbook static feature combination",
+      "source_file": "config.dat"
+    },
+    {
+      "rule_id": "PMA_Artifact_IDA_DecodeHelper",
+      "samples": [
+        "Lab05-01.py"
+      ],
+      "groups": [
+        {
+          "tokens": [
+            "sea = ScreenEA()"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "decoded_byte = b ^ 0x55"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "PatchByte(sea+i,decoded_byte)"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "for i in range(0x00,0x50)"
+          ],
+          "minimum": 1
+        }
+      ],
+      "kind": "analysis_helper",
+      "format": "blob",
+      "hex_anchors": [],
+      "description": "Observed textbook static feature combination",
+      "source_file": "Lab05-01.py"
+    }
+  ]
+}

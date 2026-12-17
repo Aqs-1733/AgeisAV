@@ -2,3 +2,9 @@
 * -text
 # Some frozen guest Python tools intentionally retain CRLF.
 *.py whitespace=trailing-space,space-before-tab,cr-at-eol
+# Rule sources and evidence manifests also bind their original CRLF bytes.
+*.yar whitespace=trailing-space,space-before-tab,cr-at-eol
+*.json whitespace=trailing-space,space-before-tab,cr-at-eol
+*.md whitespace=trailing-space,space-before-tab,cr-at-eol
+# Preserve the validated snapshot's terminal blank line as part of its digest.
+rules/yara/course/report_validated.yar whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof

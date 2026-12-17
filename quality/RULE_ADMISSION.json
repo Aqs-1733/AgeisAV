@@ -102,72 +102,242 @@
     {
       "id": "PMA_Feature_Lab03_01",
       "profile": "report_candidates",
-      "status": "declaration_metadata_checked",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
       "source": "course:uploaded/lab3#pp.8–9, 16–19",
-      "kind": "sample_feature"
+      "kind": "sample_feature",
+      "enabled_by_default": false
     },
     {
       "id": "PMA_Feature_Lab03_02",
       "profile": "report_candidates",
-      "status": "declaration_metadata_checked",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
       "source": "course:uploaded/lab3#pp.20, 23, 27–30",
-      "kind": "sample_feature"
+      "kind": "sample_feature",
+      "enabled_by_default": false
     },
     {
       "id": "PMA_Feature_Lab07_01",
       "profile": "report_candidates",
-      "status": "declaration_metadata_checked",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
       "source": "course:uploaded/lab7#pp.12–24; Lab1 section 1.4",
-      "kind": "sample_feature"
+      "kind": "sample_feature",
+      "enabled_by_default": false
     },
     {
       "id": "PMA_Feature_Lab07_02",
       "profile": "report_candidates",
-      "status": "declaration_metadata_checked",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
       "source": "course:uploaded/lab7#section 3.3; Lab1 section 1.5",
-      "kind": "sample_feature"
+      "kind": "sample_feature",
+      "enabled_by_default": false
     },
     {
       "id": "PMA_Feature_Lab07_03_EXE",
       "profile": "report_candidates",
-      "status": "declaration_metadata_checked",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
       "source": "course:uploaded/lab7#section 3.4 Q1; Lab1 section 1.3",
-      "kind": "sample_feature"
+      "kind": "sample_feature",
+      "enabled_by_default": false
     },
     {
       "id": "PMA_Feature_Lab07_03_DLL",
       "profile": "report_candidates",
-      "status": "declaration_metadata_checked",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
       "source": "course:uploaded/lab7#section 3.4 Q2–3",
-      "kind": "sample_feature"
+      "kind": "sample_feature",
+      "enabled_by_default": false
     },
     {
       "id": "Course_Feature_Extra1",
       "profile": "report_candidates",
-      "status": "declaration_metadata_checked",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
       "source": "course:uploaded/lab1#section 2.1; Strings analysis",
-      "kind": "sample_feature"
+      "kind": "sample_feature",
+      "enabled_by_default": false
     },
     {
       "id": "Course_Feature_Extra3",
       "profile": "report_candidates",
-      "status": "declaration_metadata_checked",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
       "source": "course:uploaded/lab1#section 2.3; Strings analysis",
-      "kind": "sample_feature"
+      "kind": "sample_feature",
+      "enabled_by_default": false
     },
     {
       "id": "Course_Feature_Extra4",
       "profile": "report_candidates",
-      "status": "declaration_metadata_checked",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
       "source": "course:uploaded/lab1#section 2.4; Strings analysis",
-      "kind": "sample_feature"
+      "kind": "sample_feature",
+      "enabled_by_default": false
     },
     {
       "id": "Course_Feature_Extra5",
       "profile": "report_candidates",
-      "status": "declaration_metadata_checked",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
       "source": "course:uploaded/lab1#section 2.5; Strings analysis",
-      "kind": "sample_feature"
+      "kind": "sample_feature",
+      "enabled_by_default": false
+    },
+    {
+      "id": "Course_Script_BUG32_PolicySource",
+      "profile": "report_candidates",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
+      "source": "course:quality/rule_tests.json#BUG32 policy and runner.vbs observations",
+      "kind": "behavior_heuristic",
+      "enabled_by_default": false
+    },
+    {
+      "id": "Course_Script_BossDaMajor_Launcher",
+      "profile": "report_candidates",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
+      "source": "course:quality/rule_tests.json#BossDaMajor component observations",
+      "kind": "behavior_heuristic",
+      "enabled_by_default": false
+    },
+    {
+      "id": "Course_Script_Yhzll_RunShell",
+      "profile": "report_candidates",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
+      "source": "course:rules/yara/report_candidates/report_features.yar#Course_Feature_Extra4",
+      "kind": "behavior_heuristic",
+      "enabled_by_default": false
+    },
+    {
+      "id": "Course_Script_PowerShell_DownloadExec",
+      "profile": "report_candidates",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
+      "source": "https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/rules/avoidusinginvokeexpression",
+      "kind": "behavior_heuristic",
+      "enabled_by_default": false
+    },
+    {
+      "id": "Course_Script_VBS_DownloadExec",
+      "profile": "report_candidates",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
+      "source": "https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/savetofile-method-ado",
+      "kind": "behavior_heuristic",
+      "enabled_by_default": false
+    },
+    {
+      "id": "Course_Script_JS_DownloadExec",
+      "profile": "report_candidates",
+      "status": "inert_positive_negative_encoding_controls_passed_real_validation_pending",
+      "source": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ms757849(v=vs.85)",
+      "kind": "behavior_heuristic",
+      "enabled_by_default": false
+    },
+    {
+      "id": "PMA_Feature_Lab06_CommandPage",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab06-02.exe,Lab06-03.exe,Lab06-04.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab09_XPSService",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab09-01.exe,Lab16-01.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab09_DllJob",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab09-03.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab10_FirewallDriver",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab10-01.sys",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab10_DriverDropper",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab10-02.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab10_ProcessHelper",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab10-03.sys",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab11_GinaInstall",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab11-01.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab11_AppInitMail",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab11-02.dll",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab11_CisvcPatch",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab11-03.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab12_Keylogger",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab12-03.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab12_Updater",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab12-04.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab14_PngDownloader",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab14-01.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab14_TenfourPipe",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab14-02.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    {
+      "id": "PMA_Feature_Lab14_Autobat",
+      "profile": "course",
+      "status": "observed_textbook_and_narrow_controls_validated",
+      "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab14-03.exe",
+      "kind": "sample_feature",
+      "validation_evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
     }
   ],
   "course_sigma": [
@@ -772,5 +942,65 @@
     "upstream_project": 12
   },
   "upstream_compatibility": "Twelve upstream project rules retained from 49fb037; not admissions from the quarantined40. Course15 and report12 remain separate opt-in profiles. No new quarantine activation.",
-  "per_rule_audit_before_compatibility": "quality/evidence/admission_review/local/admission_audit.json"
+  "per_rule_audit_before_compatibility": "quality/evidence/admission_review/local/admission_audit.json",
+  "yara_candidate_expansion_20261217": {
+    "new_authored_rules": 6,
+    "refined_existing_candidates": 10,
+    "public": 246,
+    "course": 24,
+    "report_candidates": 16,
+    "candidate_default_enabled": false,
+    "real_validation": "14 rules all declared textbook targets matched; six signed related Microsoft controls negative; independent accuracy pending",
+    "controls": "quality/yara_candidate_controls.json",
+    "new_textbook_feature_rules": 14
+  },
+  "textbook_complete_20261217": {
+    "course": 67,
+    "public": 246,
+    "report_candidates": 10,
+    "promoted_report_rules": 6,
+    "additional_complete_scope_rules": 37,
+    "scope_files": 72,
+    "informational_files": 13,
+    "rule_recognition": 72,
+    "related_tests_passed": 639,
+    "independent_accuracy": null,
+    "source_controls": "quality/textbook_complete_controls.json",
+    "evidence": "artifacts/textbook-complete-20261217/all72-rule-validation-v3.json",
+    "runtime_validation": "72/72 contained product checks passed; all applicable engines completed; informational files do not independently trigger course malware alerts",
+    "scope": "Supplied BinaryCollection only; recognition of helpers/configuration is informational, not malware detection."
+  },
+  "incremental_yara_benign_gate_20261217": {
+    "candidate_rules": 2,
+    "enabled_in_default_profiles": false,
+    "known_benign_controls": 30,
+    "unique_benign_controls": 29,
+    "baseline_yara_control_alerts": 0,
+    "candidate_inert_control_false_positives": 2,
+    "admission": "blocked",
+    "independent_accuracy": null,
+    "policy": "quality/yara_iteration_policy.json",
+    "gate": "quality/yara_admission_gate.py",
+    "evidence": "artifacts/textbook-complete-20261217/benign-gate-report.json",
+    "product_benign_controls": 12,
+    "product_benign_alerts": 0,
+    "candidate_follower": "paused_after_false_positive",
+    "policy_tests_passed": 16,
+    "product_benign_controls_covered": 12,
+    "product_benign_controls_incomplete": 0,
+    "product_recheck": "Six original low-CPU timeouts resolved at 5% CPU with unchanged model policy; all 12 product controls completed without alerts"
+  },
+  "gated_archive_candidate_v2_20261217": {
+    "rule": "Archive_Feature_DualSectionLauncher",
+    "default_enabled": false,
+    "scoped_trial_version": "ac601ec55785f5ea",
+    "real_current_batch_matches": 1,
+    "benign_controls": 30,
+    "benign_alerts": 0,
+    "course_regressions_passed": 72,
+    "native_tests_passed": 21,
+    "independent_accuracy": null,
+    "progression_blocked": "Nested container index19 remains incompletely scanned",
+    "evidence": "docs/benchmarks/yara_batch_gate_v2_20261217.json"
+  }
 }

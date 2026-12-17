@@ -117,12 +117,14 @@ def classification(row, engine='product', enabled_yara_origins=None):
             return 'abstain'
         item=engines.get('yara_x',{})
         if item.get('status') not in DONE:return 'abstain'
-        return 'alert' if any(e.get('rule_origin')==origin for e in item.get('evidence',[])) else 'no_alert'
+        return 'alert' if any(e.get('rule_origin')==origin and e.get('informational') is not True
+                              for e in item.get('evidence',[])) else 'no_alert'
     if engine=='product':
         if report['verdict'] in ('malicious','suspicious'): return 'alert'
         return 'no_alert' if all(engines.get(k,{}).get('status') in DONE for k in ('sha256','yara_x')) else 'abstain'
     item=engines.get(engine,{})
     if item.get('status') not in DONE: return 'abstain'
+    if engine == 'yara_x' and item.get('informational_only') is True: return 'no_alert'
     return 'alert' if item['status']=='matched' else 'no_alert'
 
 

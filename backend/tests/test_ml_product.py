@@ -5,6 +5,36 @@ import sys
 import pytest
 
 
+def test_general_deployment_validates_assets_and_reports_missing_optional_profile(tmp_path, pe_bytes):
+    import hashlib
+    import json
+    files = {}
+    for name in ('features.py', 'pefile_warnings.txt', 'EMBER2024_PE.model'):
+        (tmp_path / name).write_bytes(b'general-deployment-fixture')
+        files[name] = hashlib.sha256(b'general-deployment-fixture').hexdigest()
+    registry = dict(schema=2, feature_dim=2568, files=files,
+                    models={'general': dict(scope=['win32', 'win64', 'dot_net'],
+                                           file='EMBER2024_PE.model', threshold=.5,
+                                           version='fixture', threshold_source='fixture')})
+    target = tmp_path / 'registry.json'
+    target.write_text(json.dumps(registry), encoding='utf-8')
+    assert MLEngine(tmp_path).ready is True
+    unavailable = MLEngine(tmp_path, profile='win64_low_fpr')
+    assert unavailable.ready is False
+    assert unavailable.scan(pe_bytes)['reason'] == 'model_profile_unavailable'
+    registry['schema'] = 1
+    target.write_text(json.dumps(registry), encoding='utf-8')
+    assert MLEngine(tmp_path).ready is False
+    registry['schema'] = 2
+    registry['models']['general']['scope'] = ['win64']
+    target.write_text(json.dumps(registry), encoding='utf-8')
+    assert MLEngine(tmp_path).ready is False
+    registry['models']['general']['scope'] = ['win32', 'win64', 'dot_net']
+    target.write_text(json.dumps(registry), encoding='utf-8')
+    (tmp_path / 'EMBER2024_PE.model').write_bytes(b'tampered')
+    assert MLEngine(tmp_path).ready is False
+
+
 def test_feature_implementation_is_bound_to_verified_registry(tmp_path):
     import hashlib
     import json

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "rule": "Archive_Feature_DualSectionLauncher",
+  "rule_version": "ac601ec55785f5ea",
+  "compiled_bundle_sha256": "c2a67de0c463750b7d789f29a25b5d7cdd062e600fe5458e6fba49b56cc34ccd",
+  "scope_indices": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "native_tests_passed": 21,
+  "known_benign_controls": 30,
+  "known_benign_self_yara_alerts": 0,
+  "course_originals_regression": {
+    "files": 72,
+    "passed": 72
+  },
+  "self_authored_matching_files": 1,
+  "matched_index": 31,
+  "independent_accuracy": null,
+  "reference_labels": "unknown",
+  "default_rule_admission": false,
+  "next_batch_allowed": false,
+  "remaining_blockers": [
+    "incomplete_file:19"
+  ],
+  "nested_index19": {
+    "catalog_status": "blocked",
+    "reason": "Nested directory exceeds verified catalog scope",
+    "children_scanned": false,
+    "parent_complete_scan": false,
+    "outer_index": 19,
+    "outer_size_bytes": 23177954,
+    "outer_full_read_crc_verified": true
+  },
+  "sample_execution": false
+}

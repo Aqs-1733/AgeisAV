@@ -1,6 +1,8 @@
 import hashlib
 import json
 import struct
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -31,6 +33,23 @@ def test_linux_backend_output_and_limit(monkeypatch):
     backend.function = lambda data, size, out: 0
     with pytest.raises(native.NativeBackendError):
         backend.hash(b'inert')
+
+
+@pytest.mark.skipif(sys.platform != 'linux', reason='Linux native containment')
+def test_linux_native_asset_is_not_loaded_outside_supervisor(tmp_path, monkeypatch):
+    from aegisav import native_ssdeep
+    data = bytearray(128)
+    data[:7] = b'\x7fELF\x02\x01\x01'
+    struct.pack_into('<HH', data, 16, 3, 62)
+    (tmp_path / 'aegisav_ssdeep.so').write_bytes(data)
+    (tmp_path / 'manifest.json').write_text(json.dumps({'schema': 1, 'abi': 1,
+        'file': 'aegisav_ssdeep.so', 'sha256': hashlib.sha256(data).hexdigest(),
+        'source_sha256': hashlib.sha256((Path(__file__).resolve().parents[2] / 'experiments/native_ssdeep.c').read_bytes()).hexdigest()}), encoding='utf-8')
+    monkeypatch.delenv('AEGISAV_SCAN_SUPERVISED', raising=False)
+    monkeypatch.setattr(native_ssdeep.ctypes, 'CDLL', lambda *a, **k: pytest.fail('Uncontained native load'))
+    provider = native_ssdeep.NativeSSDeep(tmp_path)
+    with pytest.raises(native_ssdeep.NativeBackendError):
+        provider.hash(b'inert')
 
 
 def test_explicit_native_mode_rejects_missing_bundle(tmp_path):

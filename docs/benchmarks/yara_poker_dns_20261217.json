@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "rule_id": "Archive_Feature_PokerDnsScreen",
+  "candidate_default_enabled": false,
+  "automatic_malware_verdict_allowed": false,
+  "development_original_indices": [
+    39
+  ],
+  "reference_labels": "unknown",
+  "independent_accuracy": null,
+  "batch_indices": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "self_authored_hit_files_before": 3,
+  "self_authored_hit_files_after": 4,
+  "newly_matching_files": [
+    39
+  ],
+  "batch_all_applicable_engines_complete": true,
+  "benign_yara_controls": {
+    "total_cases": 33,
+    "signed_real_pe_cases": 9,
+    "generated_cases": 24,
+    "observed_self_authored_alerts": 0,
+    "deployment_fpr_guaranteed": false
+  },
+  "product_benign_controls": 6,
+  "course_regression": 72,
+  "native_rule_and_boundary_tests": 42,
+  "rule_bundle_source_version": "14a5ac50a7bf8daf",
+  "compiled_bundle_sha256": "d35ec488766c08e64394d776e40bf52d7ab5b340ad9f3fc4e554497fc01483ad",
+  "worker_yara_artifact_version": "881ad3f4715ea6eb",
+  "report": "artifacts/yara-gated-repair-20261217-2006/v4/result.json",
+  "sample_execution": false,
+  "host_sample_extraction": false,
+  "cpu_percent_of_one_core": 10,
+  "admission": "trial_only_requires_independent_verified_positives_and_more_representative_benign_cases"
+}

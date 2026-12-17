@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "rule_id": "Archive_Feature_BuddyTransfer",
+  "candidate_default_enabled": false,
+  "automatic_malware_verdict_allowed": false,
+  "reference_labels": "unknown",
+  "independent_accuracy": null,
+  "development_indices": [
+    50
+  ],
+  "feature_confirmation_indices": [
+    52
+  ],
+  "confirmation_selection": "Distinct SHA; selected using prior auxiliary alert; no literal review before frozen rule",
+  "confirmation_is_independent_verified_malware_truth": false,
+  "batch_indices": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "self_authored_hit_files_before": 2,
+  "self_authored_hit_files_after": 4,
+  "newly_matching_files": [
+    50,
+    52
+  ],
+  "batch_all_applicable_engines_complete": true,
+  "benign_yara_controls": {
+    "total_cases": 36,
+    "signed_real_pe_cases": 12,
+    "generated_cases": 24,
+    "observed_self_authored_alerts": 0,
+    "deployment_fpr_guaranteed": false
+  },
+  "product_benign_controls": 6,
+  "course_regression": 72,
+  "native_rule_and_boundary_tests": 58,
+  "rule_bundle_source_version": "aacc77d151e77fcd",
+  "compiled_bundle_sha256": "1491cc875f5492463a1ed51dbae5f2086fcc4b8d0c66e734914e739164dad34a",
+  "worker_yara_artifact_version": "4ca5adeb1c21b0e4",
+  "rules": 317,
+  "report": "artifacts/yara-gated-repair-20261217-2006/v5c/result.json",
+  "sample_execution": false,
+  "host_sample_extraction": false,
+  "cpu_percent_of_one_core": 10,
+  "admission": "trial_only_pending_independent_verified_positives_and_representative_benign_confirmation"
+}

@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "rules": {
+    "public": 246,
+    "course_before": 10,
+    "course_after": 24,
+    "new_textbook_features": 14,
+    "report_candidates": 16,
+    "new_script_candidates": 6,
+    "candidate_default_enabled": false,
+    "course_loaded_total": 270,
+    "all_profiles_loaded_total": 286
+  },
+  "validation": {
+    "rule_controls_passed": 312,
+    "real_textbook_files": 61,
+    "real_textbook_unique_sha256": 57,
+    "old_authored_hit_files": 9,
+    "after_authored_hit_files": 26,
+    "old_authored_hit_unique_sha256": 7,
+    "after_authored_hit_unique_sha256": 23,
+    "new_rule_target_gaps": 0,
+    "signed_microsoft_control_files": 6,
+    "new_rule_control_alerts": 0,
+    "independent_accuracy": null,
+    "sample_execution": false,
+    "individual_samples_written_to_disk": false,
+    "host_sample_extraction": false
+  },
+  "scope": "Observed textbook development data; available files are not automatically the teacher-assigned roster. Unknown/teaching file labels excluded from malware accuracy. Six related Microsoft controls are not a representative FPR study.",
+  "source": {
+    "outer_rar_sha256": "f0b3c0caf187150c631101558c3a1acd150a5b8259f495aba913c38c5ab33798",
+    "inner_7z_sha256": "89dc7fd8d628ab7771a9704dda7d548ba42ef1382c5acec4a08f663fc5105f6f",
+    "sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "7zip_release": "26.06",
+    "7zip_archive_sha256": "2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e"
+  },
+  "new_rules": [
+    {
+      "id": "PMA_Feature_Lab06_CommandPage",
+      "observed_files": [
+        "Lab06-02.exe",
+        "Lab06-03.exe",
+        "Lab06-04.exe"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab09_XPSService",
+      "observed_files": [
+        "Lab16-01.exe",
+        "Lab03-04.exe",
+        "Lab09-01.exe"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab09_DllJob",
+      "observed_files": [
+        "Lab09-03.exe"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab10_FirewallDriver",
+      "observed_files": [
+        "Lab10-01.sys"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab10_DriverDropper",
+      "observed_files": [
+        "Lab10-02.exe"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab10_ProcessHelper",
+      "observed_files": [
+        "Lab10-03.sys"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab11_GinaInstall",
+      "observed_files": [
+        "Lab11-01.exe"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab11_AppInitMail",
+      "observed_files": [
+        "Lab11-02.dll"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab11_CisvcPatch",
+      "observed_files": [
+        "Lab11-03.exe"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab12_Keylogger",
+      "observed_files": [
+        "Lab12-03.exe"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab12_Updater",
+      "observed_files": [
+        "Lab12-04.exe",
+        "Lab01-04.exe"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab14_PngDownloader",
+      "observed_files": [
+        "Lab14-01.exe"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab14_TenfourPipe",
+      "observed_files": [
+        "Lab14-02.exe"
+      ]
+    },
+    {
+      "id": "PMA_Feature_Lab14_Autobat",
+      "observed_files": [
+        "Lab14-03.exe"
+      ]
+    }
+  ],
+  "artifacts": "artifacts/yara-expansion-20261217",
+  "scan_state": "paused; do not reuse a checkpoint after changing rules",
+  "deployment": {
+    "source_root": "/opt/aegisav-course-expanded-20261217",
+    "activation": "/opt/aegisav-course-expanded-20261217/scan-env.sh",
+    "bundle_sha256": "8667a8bef19d82fbaade367dbe3743a700d44777c86ddc4b7c3467bc7372b2f9",
+    "actual_loaded_rules": {
+      "public": 246,
+      "course": 24
+    },
+    "related_tests_passed": 333,
+    "related_tests_seconds": 43.2,
+    "five_engines_ready": true,
+    "contained_worker_new_rule_hit": "PMA_Feature_Lab12_Keylogger",
+    "default_compiled_profile_real_originals_rechecked": 61,
+    "archive_scan_state": "paused"
+  }
+}

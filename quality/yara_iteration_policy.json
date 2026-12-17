@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "goal": "Improve detection on independently labelled cases without introducing benign-file alerts",
+  "maximum_new_candidate_rules_per_round": 3,
+  "baseline_deployment_mutation": false,
+  "auxiliary_engine_alerts_are_ground_truth": false,
+  "whole_file_hash_or_exact_size_as_new_yara_detection": false,
+  "confirmation_sha_must_be_disjoint_from_development": true,
+  "previously_inspected_confirmation_may_be_reused_as_independent_confirmation": false,
+  "admission_requires": [
+    "real_original_feature_validation_and_required_condition_controls",
+    "independent_verified_positive_confirmation",
+    "zero_observed_false_positives_on_frozen_benign_confirmation",
+    "zero_false_positives_on_inert_near_match_controls",
+    "appropriate_real_benign_file_type_coverage",
+    "no_new_parser_timeout_or_resource_gaps",
+    "no_regression_on_previous_course_and_benign_controls"
+  ],
+  "unknown_labels_excluded_from_accuracy": true,
+  "synthetic_controls_reported_separately": true,
+  "candidate_hits_are_review_only": true,
+  "automatic_file_execution_deletion_or_quarantine": false,
+  "cpu_budget_percent_of_one_core": {
+    "baseline_plus_all_candidate_review_jobs": 10,
+    "existing_clamav_separate_budget": 10
+  },
+  "stop_when": [
+    "all_four_archives_and_final_comparisons_complete",
+    "user_cancels",
+    "isolation_or_sample_channel_cannot_be_verified"
+  ],
+  "mode": "gated_small_batches",
+  "continuous_scan_allowed": false,
+  "maximum_batch_size": 16,
+  "minimum_real_self_authored_yara_hits_before_next_batch": 1,
+  "public_clamav_model_hits_can_unlock": false,
+  "benign_false_positives_can_unlock": false,
+  "applicable_engine_failures_can_unlock": false,
+  "unresolved_items_must_be_retained": true,
+  "progression_is_not_rule_admission": true,
+  "course_positive_regression_required_before_new_rule_version": true
+}

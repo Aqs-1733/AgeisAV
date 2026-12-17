@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "mode": "gated_small_batches",
+  "old_continuous_queue": "stopped",
+  "old_checkpoint_recorded": 810,
+  "active_rule_version": "888b7b6ece88fd0d",
+  "rule_counts": {
+    "public": 246,
+    "course": 67,
+    "scoped_authored_pe_candidate": 1
+  },
+  "excluded_rule": "Feedback_Feature_PdfRedirectLinkFarm",
+  "benign_controls": 30,
+  "first_batch": {
+    "allow_next_batch": true,
+    "blockers": [],
+    "self_authored_matches": [
+      {
+        "index": 10,
+        "sha256": "1c10318505c9773da7f5596be405f00fa0668f143f108d91768b81ea5f9314c3",
+        "rule_id": "Feedback_Feature_PingPongClient"
+      }
+    ],
+    "self_authored_hit_files": 1,
+    "batch_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "rule_versions": [
+      "888b7b6ece88fd0d"
+    ],
+    "benign_controls": 30,
+    "rule_admission": "not_implied",
+    "independent_accuracy": null
+  },
+  "second_batch": {
+    "allow_next_batch": false,
+    "blockers": [
+      "incomplete_file:19",
+      "no_real_self_authored_yara_match"
+    ],
+    "self_authored_matches": [],
+    "self_authored_hit_files": 0,
+    "batch_indices": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "rule_versions": [
+      "888b7b6ece88fd0d"
+    ],
+    "benign_controls": 30,
+    "rule_admission": "not_implied",
+    "independent_accuracy": null
+  },
+  "later_batch_started": false,
+  "sample_execution": false,
+  "independent_accuracy": null
+}

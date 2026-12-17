@@ -27,6 +27,38 @@ def test_clamav_measurement_does_not_count_unavailable_as_negative(monkeypatch):
     engine.scan.assert_not_called()
 
 
+def test_engine_summary_keeps_yara_provenance_without_pattern_matches():
+    from vm.zip64_pilot import summarize_engine
+    engine = {"engine_id": "yara_x", "status": "matched", "artifact_version": "frozen",
+              "engine_version": "test", "elapsed_ms": 1, "evidence": [
+                  {"rule_id": "Course_Feature_Control", "rule_origin": "course",
+                   "rule_kind": "sample_feature", "matches": [{"pattern": "$private", "offset": 3}]},
+                  {"rule_id": "Public_Feature_Control", "rule_origin": "public",
+                   "rule_kind": "upstream_feature"}]}
+    result = summarize_engine(engine)
+    assert result['evidence'] == [
+        {"rule_id": "Course_Feature_Control", "rule_origin": "course", "rule_kind": "sample_feature"},
+        {"rule_id": "Public_Feature_Control", "rule_origin": "public", "rule_kind": "upstream_feature"}]
+
+
+def test_shared_bounded_scanner_preserves_clamav_only_mode(monkeypatch):
+    import hashlib,time
+    from threading import Event
+    from types import SimpleNamespace
+    from aegisav import scan_process
+    from vm.zip64_pilot import bounded_scanner
+    raw=b'INERT MERGE CONTROL'
+    digest=hashlib.sha256(raw).hexdigest()
+    report={'sha256':digest,'size_bytes':len(raw),'verdict':'undetermined','engines':{
+        'clamav':{'engine_id':'clamav','status':'no_match','artifact_version':'fixture',
+                  'engine_version':'fixture','elapsed_ms':1,'evidence':[]}}}
+    monkeypatch.setattr(scan_process,'ProcessScanner',lambda **_:SimpleNamespace(
+        healthy=True,scan=lambda *_:report))
+    scanner=bounded_scanner(['trusted-worker'],1,time.monotonic()+30,Event(),True,clamav_only=True)
+    result=scanner(raw,digest)
+    assert result['model'] is None and set(result['engines'])=={'clamav'}
+
+
 def test_batch_summary_separates_statuses_matches_and_verdicts():
     from vm.zip64_pilot import summarize_batch
 

@@ -70,9 +70,15 @@ def hash_scan(data: bytes, database: HashDatabase, digest: str | None = None, ss
     found = database.by_sha.get(digest)
     exact_ms = (time.perf_counter() - exact_started) * 1000
     fuzzy_started = time.perf_counter()
-    if len(data) > 16*1024**2:
+    # Larger lab inputs remain opt-in and require the integrity-checked native backend.
+    # Python SSDeep retains its existing verified 16 MiB budget.
+    from .limits import large_mode, file_limit
+    from .native_ssdeep import NativeSSDeep
+    backend=getattr(ssdeep_hash,'__self__',None)
+    fuzzy_limit=file_limit() if large_mode() and isinstance(backend,NativeSSDeep) else 16*1024**2
+    if len(data) > fuzzy_limit:
         return {"sha256": digest, "exact": {"status": "matched" if found else "no_match", "evidence": [found] if found else [], "elapsed_ms": exact_ms},
-                "fuzzy": {"status":"unavailable", "evidence":[], "hashes":{"tlsh":None,"ssdeep":None}, "elapsed_ms":0.0, "reason":"fuzzy input exceeds verified 16 MiB budget"}}
+                "fuzzy": {"status":"unavailable", "evidence":[], "hashes":{"tlsh":None,"ssdeep":None}, "elapsed_ms":0.0, "reason":f"fuzzy input exceeds verified {fuzzy_limit//1024**2} MiB budget"}}
     fuzzy = compute_fuzzy(data, ssdeep_hash)
     candidates = []
     for record in database.fuzzy_records:

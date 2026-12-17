@@ -182,6 +182,20 @@ ARM64/ARM64EC 不因 PE32+ 就套用 Win64。这是训练域的保守范围。
 
 ### 版本与特征接口
 
+仅恢复官方通用 PE 模型时，可使用 `experiments.build_general_ml_bundle` 构建 schema 2 清单。
+它固定上游特征代码与模型摘要，校验全部资产，并记录 `general` 档位及 0.5 阈值。
+原有 schema 1 清单继续支持通用与本地 Win64 两个模型。schema 2 部署选择 `win64_low_fpr`
+会返回 `model_profile_unavailable`，需要该档位时应补齐原有 Win64 资产。
+
+```powershell
+python -m experiments.build_general_ml_bundle --source <已取得的官方资产目录> --output models/ember2024
+```
+
+目标输出目录须为新目录。独立 ML Python 按固定依赖版本准备，运行前设置
+`AEGISAV_MODEL_DIR`、`AEGISAV_ML_PYTHON` 和 `AEGISAV_ML_PROFILE=general`。
+使用 `vm.archive_scan --require-ml-ready` 可在读取归档前检查模型和实际推理运行时。
+报告的 `reason` 保存缺失资产、配置档位或推理故障原因。模型恢复后重新建立扫描断点，保留旧轮报告用于对照。
+
 `experiments/build_ml_bundle.py` 仅组装已经取得并核对摘要的固定上游提取器、
 warning 清单、官方通用权重和本地 Win64 权重，不打包 PE，不使用 pickle。
 `models/ember2024/registry.json` 记录完整 SHA-256、2568 维特征、上游和数据修订、

@@ -1,0 +1,516 @@
+{
+  "schema": 1,
+  "role": "inert_fixture_controls_not_real_samples",
+  "cases": [
+    {
+      "rule_id": "PMA_Feature_Lab06_CommandPage",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "http://www.practicalmalwareanalysis.com/cc.htm"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Success: Parsed command is %c"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Internet Explorer 7.5/pma",
+            "Internet Explorer 7.50/pma%d"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab06: command-page configuration and diagnostic constellation; two User-Agent formats observed in original Lab06-02/03 and Lab06-04",
+      "samples": [
+        "Lab06-02.exe",
+        "Lab06-03.exe",
+        "Lab06-04.exe"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab09_XPSService",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "http://www.practicalmalwareanalysis.com"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "SOFTWARE\\Microsoft \\XPS"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "%SYSTEMROOT%\\system32\\"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateServiceA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab09/16: XPS service configuration; trailing and embedded spaces are significant",
+      "samples": [
+        "Lab09-01.exe",
+        "Lab16-01.exe"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab09_DllJob",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "malwareanalysisbook.com"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DLL1Print"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DLL2Print"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DLL3GetStructure"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "NetScheduleJobAdd"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab09: linked teaching DLL exports and scheduled-job API",
+      "samples": [
+        "Lab09-03.exe"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab10_FirewallDriver",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "\\Registry\\Machine\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "EnableFirewall"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "RtlWriteRegistryValue"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "RtlCreateRegistryKey"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Important System Driver"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab10: teaching firewall-policy writer; API strings alone are insufficient",
+      "samples": [
+        "Lab10-01.sys"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab10_DriverDropper",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "C:\\Windows\\System32\\Mlwx486.sys"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "KeServiceDescriptorTable"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateServiceA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "StartServiceA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab10: embedded driver and service-loader constellation",
+      "samples": [
+        "Lab10-02.exe"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab10_ProcessHelper",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "\\DosDevices\\ProcHelper"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "\\Device\\ProcHelper"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "IoGetCurrentProcess"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "IoCreateSymbolicLink"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Important Process Helper"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab10: paired device names and process-helper teaching driver markers",
+      "samples": [
+        "Lab10-03.sys"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab11_GinaInstall",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "msgina32.dll"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "msutil32.sys"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "WlxActivateUserShell"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab11: GINA payload/configuration; not a generic GINA-malware verdict",
+      "samples": [
+        "Lab11-01.exe"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab11_AppInitMail",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "AppInit_DLLs"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "spoolvxx32.dll"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "OUTLOOK.EXE"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "THEBAT.EXE"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "RCPT TO:"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab11: AppInit payload plus mail-client/protocol markers",
+      "samples": [
+        "Lab11-02.dll"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab11_CisvcPatch",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "C:\\WINDOWS\\System32\\inet_epar32.dll"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "net start cisvc"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateFileMappingA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "MapViewOfFile"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab11: specific DLL/service strings and mapped-file APIs",
+      "samples": [
+        "Lab11-03.exe"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab12_Keylogger",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "practicalmalwareanalysis.log"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "[BACKSPACE]"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "[CAPS LOCK]"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "SetWindowsHookExA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CallNextHookEx"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab12: named keylog artifact with special-key and hook markers",
+      "samples": [
+        "Lab12-03.exe"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab12_Updater",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "http://www.practicalmalwareanalysis.com/updater.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "\\system32\\wupdmgrd.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "\\system32\\wupdmgr.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "winlogon.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateRemoteThread"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab12: updater path constellation with injection API; static presence only",
+      "samples": [
+        "Lab12-04.exe"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab14_PngDownloader",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "http://www.practicalmalwareanalysis.com/%s/%c.png"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "URLDownloadToCacheFileA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "GetCurrentHwProfileA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "GetUserNameA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab14: formatted PNG callback plus profile/user and cache-download APIs",
+      "samples": [
+        "Lab14-01.exe"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab14_TenfourPipe",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "http://127.0.0.1/tenfour.html"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Internet Surf"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DisconnectNamedPipe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "WXYZlabcd3fghijko12e456789ABCDEFGHIJKL+/MNOPQRSTUVmn0pqrstuvwxyz"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab14: teaching URL, custom alphabet and named-pipe marker",
+      "samples": [
+        "Lab14-02.exe"
+      ]
+    },
+    {
+      "rule_id": "PMA_Feature_Lab14_Autobat",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "http://www.practicalmalwareanalysis.com/start.htm"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "C:\\autobat.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Accept-Encoding: gzip, deflate"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateProcessA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "Lab14: start-page/payload/HTTP header constellation",
+      "samples": [
+        "Lab14-03.exe"
+      ]
+    }
+  ]
+}

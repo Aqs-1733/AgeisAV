@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "stage": "exploratory_candidate_only",
+  "rules": 2,
+  "enabled_in_default_profiles": false,
+  "candidate_version": "20d90a6ee9993b56",
+  "cases": {
+    "development": 9,
+    "holdout": 8
+  },
+  "counts": {
+    "development": {
+      "Feedback_Feature_PingPongClient": 1,
+      "Feedback_Feature_PdfRedirectLinkFarm": 3
+    },
+    "holdout": {
+      "Feedback_Feature_PdfRedirectLinkFarm": 3
+    }
+  },
+  "signed_pe_controls": 6,
+  "signed_pe_control_hits": 0,
+  "related_tests_passed": 9,
+  "independent_accuracy": null,
+  "independent_malware_labels": false,
+  "representative_benign_pdf_validation": "pending",
+  "baseline_changed": false,
+  "source": "rules/yara/feedback_candidates",
+  "workflow": "docs/YARA_INCREMENTAL_REVIEW.md",
+  "cpu_budget": {
+    "main_percent_of_one_core": 8,
+    "candidate_percent_of_one_core": 2,
+    "clamav_existing_percent_of_one_core": 10
+  }
+}

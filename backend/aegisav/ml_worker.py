@@ -40,8 +40,9 @@ def infer(root, profile, artifact, data, health=False):
         if extractor.dim != 2568 or model.num_feature() != 2568:
             raise ValueError('Feature dimension mismatch')
         if health:
-            other=lgb.Booster(model_file=str(root/registry.manifest['models']['win64']['file']))
-            if other.num_feature()!=2568:raise ValueError('Win64 model feature dimension mismatch')
+            if 'win64' in registry.manifest['models']:
+                other=lgb.Booster(model_file=str(root/registry.manifest['models']['win64']['file']))
+                if other.num_feature()!=2568:raise ValueError('Win64 model feature dimension mismatch')
             return {'status':'ready','reason':'assets_feature_runtime_and_models_verified','feature_dim':2568}
         started = time.perf_counter()
         vector = extractor.feature_vector(data)

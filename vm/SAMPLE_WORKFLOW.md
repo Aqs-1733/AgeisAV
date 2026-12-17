@@ -1,5 +1,76 @@
 # 受控导入与结果导出
 
+## 顶层 ZIP 遍历与断点恢复
+
+新增 `vm.archive_scan` 用于已有离线 Ubuntu 实验机。它按目录顺序遍历同一个 ZIP 的全部顶层文件，
+每 16 项复用原有受限扫描通道，默认单 Worker。单文件上限 16 MiB、每块读取上限 256 MiB，
+每次命令默认最多运行 600 秒。超过限制或读取失败的项保留状态和原因。
+嵌套归档按容器字节扫描，内部文件没有逐项枚举，因此顶层遍历完成不能代表嵌套文件全部覆盖。
+
+在客体源码根目录、使用已安装依赖的 Python 执行。保留实验机现有 CPU 限额。
+如需单独限制这个命令，可在可用的用户 systemd 会话中使用以下 10% CPU 配置。
+路径替换为客体内已有文件，口令文件按原规程设置为本人所有且权限 600。
+口令文件使用单行内容，可带一个 LF 或 CRLF 行尾；口令前后空格保留。
+
+```bash
+export PYTHONPATH="$PWD/backend"
+systemd-run --user --scope -p CPUQuota=10% -p Nice=19 \
+  python -B -m vm.archive_scan /absolute/path/input.zip /absolute/path/scan.sqlite3 \
+  --password-file /absolute/path/archive-password --seconds 600
+```
+
+再次执行时加 `--resume`，只处理尚未记录的成员。首轮遍历结束后，可显式重试覆盖缺口。
+
+```bash
+python -B -m vm.archive_scan /absolute/path/input.zip /absolute/path/scan.sqlite3 \
+  --password-file /absolute/path/archive-password --resume --retry-failures \
+  --max-attempts 2 --export /absolute/path/latest-results.jsonl
+```
+
+每项尝试和最新结果在同一 SQLite 事务中提交。中断后保留已提交项，最多丢失正在处理的项。
+成功摘要跨块复用，重复记录关联到已提交的成功索引。引擎超时、错误或不可用的报告继续计入覆盖缺口，
+不会作为成功结果去重。重试默认限制为每项累计两次，历史尝试留在数据库的 `attempts` 表中。
+同一数据库拒绝并发运行，归档、源码、规则、模型资产或配置变化会拒绝复用。
+每次启动完整校验归档摘要。旧版递归扫描报告的成员标识不同，应保留旧报告并使用新的断点文件。
+
+输出中的 `traversal_complete` 表示顶层文件均有记录，`coverage_complete` 还要求这些记录没有处理缺口。
+它们描述处理覆盖，独立标签与检出效果仍需另行评估。导出文件末行应含 `export_complete=true`，
+缺少末行表示导出中断。数据库和导出只包含索引、摘要、状态及缩减报告。
+原生 ZIP 读取沿用本文件的构建与验收步骤，给命令追加 `--zip-reader-sha256` 和受信摘要即可启用。
+
+低负载检测可同时使用已验证的 YARA 编译包和显式原生 SSDeep 后端。Linux 原生候选使用
+`experiments.build_native_ssdeep --target linux-x64` 构建，保留生成的摘要、ABI、源码摘要和许可证。
+安装到客体源码根目录下的 `native/`，资产及父目录由 root 所有，组和其他用户均无写权限。
+加载要求非 root 的受监督 Worker、有限地址空间、x86-64 ELF、正确 ABI 和代码树内相同 C 源码摘要。
+
+```bash
+python -m experiments.build_native_ssdeep --compiler /usr/bin/cc --target linux-x64 --output artifacts/native-linux-new
+```
+
+模型、规则和原生资产验收通过后，在启动扫描前设置 `AEGISAV_MODEL_DIR`、`AEGISAV_ML_PYTHON`、
+`AEGISAV_ML_PROFILE=general`、`AEGISAV_SSDEEP_BACKEND=native`、`AEGISAV_YARA_BUNDLE`
+和对应的 `AEGISAV_YARA_BUNDLE_SHA256`，并使用 `--require-ml-ready`。
+`worker_stages` 记录运行时导入、扫描器建立、YARA 加载或编译耗时，其中扫描器建立时间包含 YARA。
+各引擎另有 `elapsed_ms`，ML 报告还保存特征提取和预测耗时。阶段时间可能重叠，批次吞吐使用墙钟计算。
+超时原因分别记录 `session_deadline_exceeded` 和 `worker_deadline_exceeded`，便于区分会话预算和单文件问题。
+
+当前实验机已验证的部署为 `/opt/aegisav-ml-ready-20261217`，与旧源码和旧断点分开保存。
+先载入该部署的资产配置，再使用基础扫描 Python，保持单 Worker 和 CPU 限额。
+下面只示例运行方式；归档和口令路径沿用客体内已核验的原件，断点及导出路径须新建。
+
+```bash
+source /opt/aegisav-ml-ready-20261217/scan-env.sh
+systemd-run --user --scope -p CPUQuota=10% -p Nice=19 \
+  /opt/aegisav-course/.venv/bin/python -B -m vm.archive_scan \
+  /absolute/path/input.zip /absolute/path/new-scan.sqlite3 \
+  --require-ml-ready --workers 1 --seconds 600 \
+  --password-file /absolute/path/archive-password --export /absolute/path/new-results.jsonl
+```
+
+若客体没有可用的用户 systemd 会话，按既有受控系统服务方式以实验用户运行相同命令，
+保留 `CPUQuota=10%`、`Nice=19` 和隔离检查。专用 ClamAV 服务也需保留 CPU 限额。
+部署配置不修改系统 Python；扫描器 Python 和独立 ML Python 使用不同路径。
+
 ## 适用范围与历史来源
 
 本规程保留既有静态分析通道与安全限制。2026-10-03 历史实验使用用户已有加密归档，主机未下载、解包、运行或另存其样本；归档直接进入已验证隔离的专用 VM，客户机也只做静态扫描。2026-11-25 文件整理没有重新执行这些步骤或核验现时 VM 状态。

@@ -452,5 +452,1251 @@
     "scope": "PE32 x86",
     "rule_origin": "course",
     "rule_kind": "sample_feature"
+  },
+  {
+    "rule_id": "PMA_Feature_Lab06_CommandPage",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab06: command-page configuration and diagnostic constellation",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab06-02.exe,Lab06-03.exe,Lab06-04.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab06-02.exe",
+      "Lab06-03.exe",
+      "Lab06-04.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab06-02.exe",
+      "Lab06-03.exe",
+      "Lab06-04.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab09_XPSService",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab09/16: XPS service configuration; trailing and embedded spaces are significant",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab09-01.exe,Lab16-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab09-01.exe",
+      "Lab16-01.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab16-01.exe",
+      "Lab03-04.exe",
+      "Lab09-01.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab09_DllJob",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab09: linked teaching DLL exports and scheduled-job API",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab09-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab09-03.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab09-03.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab10_FirewallDriver",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab10: teaching firewall-policy writer; API strings alone are insufficient",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab10-01.sys",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab10-01.sys"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab10-01.sys"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab10_DriverDropper",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab10: embedded driver and service-loader constellation",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab10-02.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab10-02.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab10-02.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab10_ProcessHelper",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab10: paired device names and process-helper teaching driver markers",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab10-03.sys",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab10-03.sys"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab10-03.sys"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab11_GinaInstall",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab11: GINA payload/configuration; not a generic GINA-malware verdict",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab11-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab11-01.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab11-01.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab11_AppInitMail",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab11: AppInit payload plus mail-client/protocol markers",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab11-02.dll",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab11-02.dll"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab11-02.dll"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab11_CisvcPatch",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab11: specific DLL/service strings and mapped-file APIs",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab11-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab11-03.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab11-03.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab12_Keylogger",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab12: named keylog artifact with special-key and hook markers",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab12-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab12-03.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab12-03.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab12_Updater",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab12: updater path constellation with injection API; static presence only",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab12-04.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab12-04.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab12-04.exe",
+      "Lab01-04.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab14_PngDownloader",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab14: formatted PNG callback plus profile/user and cache-download APIs",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab14-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab14-01.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab14-01.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab14_TenfourPipe",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab14: teaching URL, custom alphabet and named-pipe marker",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab14-02.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab14-02.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab14-02.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab14_Autobat",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Lab14: start-page/payload/HTTP header constellation",
+    "author": "AegisAV course integration",
+    "source": "course:provided PracticalMalwareAnalysis/BinaryCollection#Lab14-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed textbook development static matches; six related signed Microsoft controls negative; no independent accuracy claim",
+    "scope": "Observed textbook PE feature combination; no filename/size/hash identity test; not family generalization",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab14-03.exe"
+    ],
+    "source_evidence": "artifacts/yara-expansion-20261217/pma-static-features.json",
+    "source_sfx_sha256": "704138bec89cf9e7f00fbce100dbc09cf133d16dc0203806392f0e153c43c68c",
+    "limitations": "Literal static feature presence does not establish execution; obfuscation and changed configuration may evade.",
+    "validation": {
+      "original_static_targets": "passed",
+      "fixture_controls": "passed",
+      "narrow_signed_controls": "passed",
+      "independent_accuracy": false,
+      "evidence": "docs/benchmarks/course_yara_expansion_20261217.json"
+    },
+    "observed_textbook_files": [
+      "Lab14-03.exe"
+    ]
+  },
+  {
+    "rule_id": "PMA_Feature_Lab03_01",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab3#pp.8–9, 16–19",
+    "version": "1.2.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "PE candidate; sample feature, not identity",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "sample": "Lab03-01.exe",
+    "samples": [
+      "Lab03-01.exe"
+    ],
+    "source_sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb",
+    "validation": "previous 61-file static evidence plus current 72-file acceptance gate",
+    "enabled_by_default": true
+  },
+  {
+    "rule_id": "PMA_Feature_Lab03_02",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab3#pp.20, 23, 27–30",
+    "version": "1.2.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "DLL export-name strings + observed service marker; service marker presence in original file not established",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "sample": "Lab03-02.dll",
+    "samples": [
+      "Lab03-02.dll"
+    ],
+    "source_sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb",
+    "validation": "previous 61-file static evidence plus current 72-file acceptance gate",
+    "enabled_by_default": true
+  },
+  {
+    "rule_id": "PMA_Feature_Lab07_01",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab7#pp.12–24; Lab1 section 1.4",
+    "version": "1.2.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "PE candidate; sample feature, not identity",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "sample": "Lab07-01.exe",
+    "samples": [
+      "Lab07-01.exe",
+      "Lab01-02.exe (unpacked)"
+    ],
+    "source_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06",
+    "validation": "previous 61-file static evidence plus current 72-file acceptance gate",
+    "enabled_by_default": true
+  },
+  {
+    "rule_id": "PMA_Feature_Lab07_02",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab7#section 3.3; Lab1 section 1.5",
+    "version": "1.2.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed COM sample: unique URL + CoCreateInstance + OleInitialize + named SysAllocString or observed OLEAUT32 module; no claim that ordinal APIs are decoded",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "sample": "Lab07-02.exe",
+    "samples": [
+      "Lab07-02.exe",
+      "Lab01-03.exe (unpacked)"
+    ],
+    "source_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06",
+    "validation": "previous 61-file static evidence plus current 72-file acceptance gate",
+    "enabled_by_default": true
+  },
+  {
+    "rule_id": "PMA_Feature_Lab07_03_EXE",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab7#section 3.4 Q1; Lab1 section 1.3",
+    "version": "1.2.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Shared feature candidate; overlaps prior Lab01 signature; cannot distinguish identity",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "sample": "Lab07-03.exe",
+    "samples": [
+      "Lab07-03.exe",
+      "Lab01-01.exe"
+    ],
+    "source_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06",
+    "validation": "previous 61-file static evidence plus current 72-file acceptance gate",
+    "enabled_by_default": true
+  },
+  {
+    "rule_id": "PMA_Feature_Lab07_03_DLL",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab7#section 3.4 Q2–3",
+    "version": "1.2.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Shared DLL feature candidate; overlaps prior Lab01 signature; cannot distinguish identity",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "sample": "Lab07-03.dll",
+    "samples": [
+      "Lab07-03.dll",
+      "Lab01-01.dll"
+    ],
+    "source_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06",
+    "validation": "previous 61-file static evidence plus current 72-file acceptance gate",
+    "enabled_by_default": true
+  },
+  {
+    "rule_id": "PMA_Feature_Lab10_DriverLoader",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab10-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab10-01.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_Lab10_ProcessLoader",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab10-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab10-03.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_Lab11_KeylogDll",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab11-03.dll",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab11-03.dll"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Artifact_Lab12_MessageDll",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab12-01.dll",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "teaching_artifact",
+    "samples": [
+      "Lab12-01.dll"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": true
+  },
+  {
+    "rule_id": "PMA_Feature_Lab12_RemoteInjector",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab12-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab12-01.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_Hollowing_EncodedFixture",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Shared observed hollowing APIs plus a specific encoded payload marker; static sample scope",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab03-03.exe,Lab12-02.exe,Lab17-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "encoded_sample_feature",
+    "samples": [
+      "Lab03-03.exe",
+      "Lab12-02.exe",
+      "Lab17-03.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_Lab13_XorConfig",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed XOR-obfuscated domain marker with callback template and APIs; no payload execution",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab13-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "encoded_sample_feature",
+    "samples": [
+      "Lab13-01.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab13_BitmapCipher",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab13-02.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "byte_assisted_feature",
+    "samples": [
+      "Lab13-02.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_Lab13_RemoteShell",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab13-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab13-03.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Artifact_Lab15_BranchPuzzle",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab15-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "teaching_artifact",
+    "samples": [
+      "Lab15-01.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": true
+  },
+  {
+    "rule_id": "PMA_Feature_Lab15_BambooBranch",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab15-02.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab15-02.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Artifact_Lab15_ProcessViewer",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab15-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "analysis_helper",
+    "samples": [
+      "Lab15-03.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": true
+  },
+  {
+    "rule_id": "PMA_Artifact_Lab16_TlsPuzzle",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab16-02.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "teaching_artifact",
+    "samples": [
+      "Lab16-02.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": true
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab16_TimingClient",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab16-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "byte_assisted_feature",
+    "samples": [
+      "Lab16-03.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_RDO_ConfigAgent",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab05-01.dll,Lab17-02.dll",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab05-01.dll",
+      "Lab17-02.dll"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab01_UPXFixture",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Two observed packed-image byte anchors; identifies this teaching instance, not the packer as malware",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab01-02.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "packed_sample_fingerprint",
+    "samples": [
+      "Lab01-02.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab18_UPXFixture",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Two observed packed-image byte anchors; identifies this teaching instance, not the packer as malware",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab18-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "packed_sample_fingerprint",
+    "samples": [
+      "Lab18-01.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab18_PECFixture",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Two observed packed-image byte anchors; identifies this teaching instance, not the packer as malware",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab18-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "packed_sample_fingerprint",
+    "samples": [
+      "Lab18-03.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab18_ASPFixture",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Two observed packed-image byte anchors; identifies this teaching instance, not the packer as malware",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab18-04.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "packed_sample_fingerprint",
+    "samples": [
+      "Lab18-04.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab18_NonstandardFixture",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Two observed packed-image byte anchors; identifies this teaching instance, not the packer as malware",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab18_05.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "packed_sample_fingerprint",
+    "samples": [
+      "Lab18_05.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_Lab19_InjectorDiagnostics",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab19-02.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab19-02.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Artifact_Lab19_ShellcodeLauncher",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#shellcode_launcher.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "analysis_helper",
+    "samples": [
+      "shellcode_launcher.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": true
+  },
+  {
+    "rule_id": "PMA_Feature_Lab20_CppDownloader",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab20-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab20-01.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_Lab20_FtpCollector",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab20-02.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab20-02.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_Lab20_HttpClient",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab20-03.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab20-03.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab21_MixedClient",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab21-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "byte_assisted_feature",
+    "samples": [
+      "Lab21-01.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_Lab21_Wow64Injector",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab21-02.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab21-02.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Artifact_Lab06_Connectivity",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab06-01.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "teaching_artifact",
+    "samples": [
+      "Lab06-01.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": true
+  },
+  {
+    "rule_id": "PMA_Artifact_Lab09_HelperChain",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#DLL1.dll,DLL2.dll,DLL3.dll",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "analysis_helper",
+    "samples": [
+      "DLL1.dll",
+      "DLL2.dll",
+      "DLL3.dll"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": true
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab09_EncodedClient",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab09-02.exe",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "byte_assisted_feature",
+    "samples": [
+      "Lab09-02.exe"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Artifact_Lab11_Config",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab11-02.ini",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "companion_artifact",
+    "samples": [
+      "Lab11-02.ini"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": true
+  },
+  {
+    "rule_id": "PMA_Artifact_IDA_AntiVmHelper",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#findAntiVM.py",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "analysis_helper",
+    "samples": [
+      "findAntiVM.py"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": true
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab19_EncodedShellcode",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab19-01.bin",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "shellcode_sample_fingerprint",
+    "samples": [
+      "Lab19-01.bin"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Feature_Lab19_PrintfPdf",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Observed PDF JavaScript format-string and heap-spray constellation; no JavaScript evaluation",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab19-03.pdf",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab19-03.pdf"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Fingerprint_Lab19_RawShellcode",
+    "family": "PMA",
+    "feature_type": "Fingerprint",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab19-03_sc.bin",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "shellcode_sample_fingerprint",
+    "samples": [
+      "Lab19-03_sc.bin"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": false
+  },
+  {
+    "rule_id": "PMA_Artifact_Lab20_Config",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#config.dat",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "companion_artifact",
+    "samples": [
+      "config.dat"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "instance-sensitive byte anchors",
+    "informational_only": true
+  },
+  {
+    "rule_id": "PMA_Artifact_IDA_DecodeHelper",
+    "family": "PMA",
+    "feature_type": "Artifact",
+    "description": "Observed textbook static feature combination",
+    "author": "AegisAV course integration",
+    "source": "course:provided BinaryCollection#Lab05-01.py",
+    "version": "1.0.0",
+    "confidence": "observed supplied textbook originals and inert controls passed; independent generalization unmeasured",
+    "scope": "Observed teaching artefact; static literal/byte recognition only; no execution or generic-family guarantee",
+    "rule_origin": "course",
+    "rule_kind": "analysis_helper",
+    "samples": [
+      "Lab05-01.py"
+    ],
+    "source_evidence": "artifacts/textbook-complete-20261217/textbook-all72-features.json",
+    "specificity": "observed feature conjunction",
+    "informational_only": true
   }
 ]

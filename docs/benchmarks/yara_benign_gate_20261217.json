@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "controls": 30,
+  "unique_controls": 29,
+  "source_counts": {
+    "fixture": 24,
+    "benign": 6
+  },
+  "baseline_yara_alerts": 0,
+  "candidate_raw_benign_matches": 2,
+  "candidate_admission": {
+    "admit": false,
+    "blockers": [
+      "benign_control_false_positive",
+      "no_independently_verified_positive_confirmation",
+      "representative_real_benign_coverage_pending"
+    ],
+    "counts": {
+      "fixture_tn": 21,
+      "fixture_fp": 2,
+      "confirmation_tn": 6
+    },
+    "independent_accuracy": null,
+    "interpretation": "Observed zero false positives is a gate, not a guarantee for all benign files; fixture and weak-label results cannot establish independent accuracy."
+  },
+  "candidate_follower": "paused",
+  "product_benign_alerts": 0,
+  "product_malicious_verdicts": 0,
+  "policy_tests_passed": 16,
+  "independent_accuracy": null,
+  "limitations": "Six real signed PE controls and authored inert PDF/script controls only; not representative general FPR or accuracy.",
+  "sample_execution": false,
+  "automatic_malware_decision_from_candidates": false,
+  "product_controls_attempted": 12,
+  "product_control_summary": {
+    "recorded": 12,
+    "covered": 12,
+    "verified_no_alerts": 12,
+    "observed_alerts": 0,
+    "coverage_gaps": [],
+    "status": "finished"
+  },
+  "product_control_retry": "All six signed PE controls completed at 5% CPU without alerts; original timeouts preserved",
+  "policy_tests_passed_latest_pure": 7,
+  "product_controls_final": 12,
+  "baseline_yara_completed_controls": 30,
+  "final_evidence": "artifacts/textbook-complete-20261217/benign-final-review.json"
+}

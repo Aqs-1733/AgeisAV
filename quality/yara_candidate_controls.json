@@ -1,0 +1,570 @@
+{
+  "schema": 1,
+  "role": "inert_fixture_controls_not_real_samples",
+  "cases": [
+    {
+      "rule_id": "PMA_Feature_Lab03_01",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "CONNECT %s:%i HTTP/1.0"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "VideoDriver"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "vmx32to64.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "existing report-derived tokens; original bytes pending"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab03_02",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "Install"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "ServiceMain"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "UninstallService"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "installA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "uninstallA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "IPRIP"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "existing report-derived tokens; original bytes pending"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab07_01",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "Malservice"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "HGL345"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateServiceA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "InternetOpenUrlA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "existing report-derived tokens; original bytes pending"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab07_02",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "http://www.malwareanalysisbook.com/ad.html"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CoCreateInstance"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "SysAllocString",
+            "OLEAUT32.dll"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "OleInitialize"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "existing report-derived tokens; original bytes pending"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab07_03_EXE",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "WARNING_THIS_WILL_DESTROY_YOUR_MACHINE"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "kerne132.dll"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateFileMappingA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "MapViewOfFile"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CopyFileA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "existing report-derived tokens; original bytes pending"
+    },
+    {
+      "rule_id": "PMA_Feature_Lab07_03_DLL",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "SADFHUHF"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "127.26.152.13"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateProcessA"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CreateMutexA"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "existing report-derived tokens; original bytes pending"
+    },
+    {
+      "rule_id": "Course_Feature_Extra1",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "b.wnry"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "c.wnry"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "r.wnry"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "tasksche.exe",
+            "taskdl.exe",
+            "taskse.exe"
+          ],
+          "minimum": 2
+        }
+      ],
+      "basis": "existing report-derived tokens; original bytes pending"
+    },
+    {
+      "rule_id": "Course_Feature_Extra3",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "C:\\bug32\\runner.vbs"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DisableTaskMgr"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DisableRegistryTools"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Please enter the password."
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "existing report-derived tokens; original bytes pending"
+    },
+    {
+      "rule_id": "Course_Feature_Extra4",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "C:\\Windows\\System32\\Syste2.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CurrentVersion\\Run\\Syste2.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "taskkill /f /im explorer.exe"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "existing report-derived tokens; original bytes pending"
+    },
+    {
+      "rule_id": "Course_Feature_Extra5",
+      "format": "pe",
+      "groups": [
+        {
+          "tokens": [
+            "C:\\Program Files\\mrsmajor\\Launcher.vbs"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "creepysound.mp3"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DreS_X.bat"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DisableTaskMgr"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "existing report-derived tokens; original bytes pending"
+    },
+    {
+      "rule_id": "Course_Script_BUG32_PolicySource",
+      "format": "script",
+      "groups": [
+        {
+          "tokens": [
+            "WScript.Shell"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "RegWrite"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "C:\\bug32\\runner.vbs"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DisableTaskMgr"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DisableRegistryTools"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "course:quality/rule_tests.json#BUG32 policy and runner.vbs observations",
+      "limitations": "Combines scripting API, two policy keys and a specific observed component path; script contents not observed"
+    },
+    {
+      "rule_id": "Course_Script_BossDaMajor_Launcher",
+      "format": "script",
+      "groups": [
+        {
+          "tokens": [
+            "WScript.Shell"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "C:\\Program Files\\mrsmajor\\Launcher.vbs"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "creepysound.mp3"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DreS_X.bat"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "course:quality/rule_tests.json#BossDaMajor component observations",
+      "limitations": "Specific component constellation with script-shell API; source byte presence not established"
+    },
+    {
+      "rule_id": "Course_Script_Yhzll_RunShell",
+      "format": "script",
+      "groups": [
+        {
+          "tokens": [
+            "@echo off"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "reg add"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "CurrentVersion\\Run"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Syste2.exe"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "taskkill"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "explorer.exe"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "course:rules/yara/report_candidates/report_features.yar#Course_Feature_Extra4",
+      "limitations": "Batch-source combination of observed Run entry, payload marker and shell termination; arguments not correlated"
+    },
+    {
+      "rule_id": "Course_Script_PowerShell_DownloadExec",
+      "format": "script",
+      "groups": [
+        {
+          "tokens": [
+            "System.Net.WebClient",
+            "Net.WebClient"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "DownloadString"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Invoke-Expression",
+            "iex"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "https://",
+            "http://"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/rules/avoidusinginvokeexpression",
+      "limitations": "API constellation hypothesis; legitimate bootstrap scripts can match; not a course sample identity"
+    },
+    {
+      "rule_id": "Course_Script_VBS_DownloadExec",
+      "format": "script",
+      "groups": [
+        {
+          "tokens": [
+            "CreateObject"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "MSXML2.XMLHTTP",
+            "Microsoft.XMLHTTP"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "ADODB.Stream"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "SaveToFile"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "WScript.Shell"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Run"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/savetofile-method-ado",
+      "limitations": "Download/write/shell API constellation; does not prove invocation, data flow or malicious intent"
+    },
+    {
+      "rule_id": "Course_Script_JS_DownloadExec",
+      "format": "script",
+      "groups": [
+        {
+          "tokens": [
+            "ActiveXObject"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "MSXML2.XMLHTTP",
+            "Microsoft.XMLHTTP"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "ADODB.Stream"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "SaveToFile"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "WScript.Shell"
+          ],
+          "minimum": 1
+        },
+        {
+          "tokens": [
+            "Run"
+          ],
+          "minimum": 1
+        }
+      ],
+      "basis": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ms757849(v=vs.85)",
+      "limitations": "JScript ActiveX API constellation; no execution semantics or malicious-intent claim"
+    }
+  ]
+}

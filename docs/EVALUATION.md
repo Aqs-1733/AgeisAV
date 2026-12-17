@@ -1,5 +1,23 @@
 # 检测效果、数据角色与评测准入
 
+## 归档报告的标签评测
+
+`quality.evaluate_archive_report` 只读取已导出的结构化报告和显式标签清单。
+清单沿用 `evidence_audit` 的字段，根对象补充 `archive_sha256`，每个条目补充
+`archive_index`，并提供对应成员的 `sha256`、`label`、`label_basis`、`split` 和来源分组 `group`。
+归档身份或成员摘要不符、同组跨开发与确认集、标签冲突、导出中断均拒绝评测。
+
+```bash
+PYTHONPATH=backend python -m quality.evaluate_archive_report results.jsonl --labels labels.json --output evaluation.json
+```
+
+省略 `--labels` 时全部成员按未知标签、开发角色处理。工具输出去重计数、引擎状态、
+各引擎指标、融合指标、来源分组及确认集指标。未知标签从准确率分母排除，缺少适用引擎的
+未告警结果记录为弃权。数据角色与标签依据由操作者提供，真实性和独立性需要另行核实。
+`descriptive_metrics` 描述已观察文件，`confirmation_metrics` 仅包含显式确认角色。
+零分母指标使用 null，需同时查看 `labelled_coverage`、弃权数和覆盖缺口。
+
+
 ## 课件规则库复测（2026-12-17）
 
 仅在 `report_candidates` 增加 3 条 [SigmaHQ](https://github.com/SigmaHQ/sigma/tree/ddf1d4f87fd283513ac1dbf7e178c8a4064047df) 原始规则。

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "scope": "fixed observed development cohort; not entire archive",
+  "cpu": {
+    "scan_quota_percent_of_one_core": 10,
+    "scan_nice": 19,
+    "workers": 1,
+    "clamav_quota_percent_of_one_core": 10
+  },
+  "ml": {
+    "profile": "general",
+    "specialized_win64_available": false,
+    "registry_sha256": "b3fffbe357805cfef1adc91e621656dab63e19f7f1e0ee8ed5ef08a5b6ca2ac8",
+    "engine_ready_count": 5,
+    "formerly_unavailable_pe_completed": 5
+  },
+  "performance": {
+    "paired_files": 13,
+    "source_seconds": 236.703,
+    "bundle_seconds": 87.352,
+    "bundle_native_seconds": 79.601,
+    "wall_reduction_percent": 66.37,
+    "reports_equal_ignoring_timing_and_backend": true,
+    "large_file_worker_seconds": 29.198,
+    "large_file_previously_stopped_by_session_budget": true,
+    "limitations": [
+      "Single paired run, source before bundle; cache and order effects remain.",
+      "Frozen observed development cohort, no independent truth labels or accuracy claim."
+    ],
+    "archive_verification": "Selected file SHA-256 matched prior verified report; full31GB archive not rehashed for this paired benchmark; standalone archive CLI always fully hashes."
+  },
+  "coverage": {
+    "fixed_files": 14,
+    "before_gaps": 6,
+    "after_gaps": 0,
+    "after_status": {
+      "completed": 14
+    },
+    "after_verdicts": {
+      "suspicious": 13,
+      "undetermined": 1
+    },
+    "all_65536_archive_members_complete": false
+  },
+  "accuracy": {
+    "independently_labelled_files": 0,
+    "accuracy": null,
+    "precision": null,
+    "recall": null,
+    "false_positive_rate": null,
+    "label_template": "artifacts/model-restore-20261217/cohort-labels-development.json"
+  },
+  "verification": {
+    "guest_targeted_tests": {
+      "passed": 73,
+      "skipped": 3,
+      "warnings": 1,
+      "seconds": 38.4
+    },
+    "normal_entry_and_resume": "passed on 2 inert fixtures; excluded from accuracy",
+    "offline_isolation": "PASS; interfaces=lo routes=none hgfs=disabled"
+  },
+  "evidence_dir": "artifacts/model-restore-20261217",
+  "guest_activation": "/opt/aegisav-ml-ready-20261217/scan-env.sh"
+}

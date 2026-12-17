@@ -16,6 +16,7 @@ YARA_VERSION = version("yara-x")
 REQUIRED = {"rule_id", "family", "feature_type", "description", "author", "source", "version", "confidence", "scope"}
 RULE_NAME = re.compile(r"^(?:[A-Za-z][A-Za-z0-9]*)_[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9_]*$")
 DECLARATION = re.compile(r"^\s*rule\s+([A-Za-z_][A-Za-z0-9_]*)\b", re.MULTILINE)
+INFORMATIONAL_KINDS = frozenset({'analysis_helper', 'companion_artifact', 'teaching_artifact'})
 
 
 @dataclass
@@ -26,11 +27,13 @@ class YaraEngine:
     timeout_seconds: int
     source_sha256: str
 
-    def scan(self, data: bytes) -> dict:
+    def scan(self, data: bytes, *, _scanner=None) -> dict:
         started = time.perf_counter()
         evidence = []
         try:
-            scanner = yara_x.Scanner(self.rules)
+            # Only a single sequential container walk may reuse this private scanner.
+            # Ordinary/concurrent calls each retain their own instance.
+            scanner = _scanner if _scanner is not None else yara_x.Scanner(self.rules)
             scanner.set_timeout(self.timeout_seconds)
             for rule in scanner.scan(data).matching_rules:
                 meta = self.metadata[rule.identifier]
@@ -47,17 +50,21 @@ class YaraEngine:
                     "rule_kind": self.metadata[rule.identifier].get("rule_kind", "upstream_feature"),
                     "matches": matches[:limit],
                     **({"matches_truncated": True} if limit and len(matches) > limit else {}),
+                    **({'informational': True} if self.metadata[rule.identifier].get('rule_kind')
+                       in INFORMATIONAL_KINDS else {}),
                 })
             status = "matched" if evidence else "no_match"
         except yara_x.TimeoutError:
             status = "timeout"
         except yara_x.ScanError:
             status = "error"
+        informational_only = bool(evidence) and all(item.get('informational') is True for item in evidence)
         return {
             "engine_id": "yara_x", "engine_version": YARA_VERSION,
             "artifact_version": self.artifact_version, "status": status,
             "elapsed_ms": round((time.perf_counter() - started) * 1000, 3),
-            "risk_signal": "suspicious" if evidence else None, "evidence": evidence,
+            "risk_signal": "suspicious" if evidence and not informational_only else None, "evidence": evidence,
+            **({'informational_only': True} if informational_only else {}),
         }
 
 

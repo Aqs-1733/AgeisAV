@@ -1,6 +1,7 @@
 """Static scanning entry point: stdin bytes and a bounded JSON report."""
 import json
 import sys
+import time
 
 from .scan_process import MAX_REPORT, contain_worker
 
@@ -15,10 +16,15 @@ def main(*, include_other=False, scan_invalid_pe=False, defer_ml=False):
     try:
         file_format = require_static_format(data, include_other=include_other)
         # Unsupported input needs no engine imports or asset verification.
+        import_started = time.perf_counter()
         from .runtime import build_scanner
+        import_ms = (time.perf_counter() - import_started) * 1000
         scanner = build_scanner(use_yara_bundle=True, enable_ml=file_format == "pe")
         message = {'report':scanner.scan(data, include_other=include_other, scan_invalid_pe=scan_invalid_pe,
                                          defer_ml=defer_ml)}
+        message['report']['worker_stages'] = {
+            name: {'elapsed_ms': round(value, 3)} for name, value in
+            dict(runtime_import=import_ms, **scanner.setup_timings_ms).items()}
     except ValueError as error:
         message = {'invalid':str(error)[:200]}
     raw = json.dumps(message,ensure_ascii=False).encode('utf-8')

@@ -30,8 +30,39 @@ MAX_PENDING_REPORTS = 32
 READ_BUDGET = 256 * MIB
 
 
+def password_line(raw):
+    """Read a single password line, preserving spaces and an optional line ending."""
+    value = raw.removesuffix(b"\n").removesuffix(b"\r")
+    if not value or b"\n" in value or b"\r" in value:
+        raise ValueError("Password file must contain one nonempty line")
+    return value
+
+
+def retryable_row(row):
+    if row["status"] == "duplicate":
+        return False
+    if row["status"] != "completed":
+        return True
+    return any(engine["status"] not in {"matched", "no_match", "not_applicable"}
+               for engine in row["report"].get("engines", {}).values())
+
+
 def summarize_engine(engine):
     summary = {key: engine[key] for key in ("status", "artifact_version", "engine_version", "elapsed_ms")}
+    for key in ('risk_signal', 'informational_only'):
+        if key in engine:
+            summary[key] = engine[key]
+    if engine.get("reason"):
+        summary["reason"] = engine["reason"]
+    if engine.get("hashes") is not None:
+        summary["hashes"] = engine["hashes"]
+    if engine["engine_id"] == "yara_x":
+        # Rule provenance is needed to separate course-authored and public hits.
+        # Export metadata only; omit matched patterns and sample offsets.
+        summary["evidence"] = [
+            {key: item[key] for key in ("rule_id", "version", "source", "rule_origin", "rule_kind", "informational")
+             if key in item} for item in engine.get("evidence", [])
+        ]
     # Keep the resource diagnosis without exporting any signature or sample strings.
     if engine["engine_id"] == "clamav" and engine["status"] == "error":
         for item in engine["evidence"]:
@@ -217,13 +248,22 @@ def read_members(package, password, indices, prefix_screen, include_pdf, include
     for index in indices:
         member = package.infolist()[index]
         row = {"index": index, "size_bytes": member.file_size}
-        if (member.is_dir() or not member.file_size or member.file_size > MAX_MEMBER
-                or member.compress_size > 2 * MAX_MEMBER or member.file_size > remaining_bytes):
-            yield dict(row, status="size_limit"), None
+        reason = None
+        if member.is_dir() or not member.file_size:
+            reason = "empty_member"
+        elif member.file_size > MAX_MEMBER:
+            reason = "member_byte_limit"
+        elif member.compress_size > 2 * MAX_MEMBER:
+            reason = "compressed_byte_limit"
+        elif member.file_size > remaining_bytes:
+            reason = "batch_byte_budget"
+        if reason:
+            yield dict(row, status="size_limit", reason=reason), None
             continue
         if (stat.S_ISLNK(member.external_attr >> 16)
                 or member.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)):
-            yield dict(row, status="unsupported_member"), None
+            yield dict(row, status="unsupported_member", reason=(
+                "symlink_member" if stat.S_ISLNK(member.external_attr >> 16) else "unsupported_compression")), None
             continue
         remaining_bytes -= member.file_size
         started = time.perf_counter()
@@ -236,8 +276,19 @@ def read_members(package, password, indices, prefix_screen, include_pdf, include
                     data = source.read(member.file_size + 1)
             if data is not None and len(data) != member.file_size:
                 raise ValueError("Size mismatch")
-        except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error):
-            yield dict(row, status="read_error", read_seconds=time.perf_counter() - started), None
+        except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error) as error:
+            message = str(error).lower()
+            reason = "member_read_failed"
+            if isinstance(error, zlib.error):
+                reason = "zip_decompression_failed"
+            elif "password" in message or "encrypted" in message:
+                reason = "password_rejected"
+            elif "crc" in message:
+                reason = "crc_mismatch"
+            elif "size" in message:
+                reason = "zip_size_mismatch"
+            yield dict(row, status="read_error", reason=reason,
+                       read_seconds=time.perf_counter() - started), None
             continue
         row["read_seconds"] = time.perf_counter() - started
         if data is None:
@@ -257,7 +308,7 @@ def read_members(package, password, indices, prefix_screen, include_pdf, include
 
 
 def scan_sample(package, password, indices, scan, *, prefix_screen=False, include_pdf=False, include_other=False,
-                workers=1, cancel=None, reader=None):
+                workers=1, cancel=None, reader=None, lookup=None):
     if workers not in (1, 2):
         raise ValueError("Expected one or two workers")
     seen = set()
@@ -271,11 +322,14 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
             row.update(status="completed", report=report)
         else:
             row.update(status=report["status"])
+            if report.get("reason"):
+                row["reason"] = report["reason"]
         return row
 
     def finish(row):
         if row["status"] == "completed":
-            seen.add(row["sha256"])
+            if not retryable_row(row):
+                seen.add(row["sha256"])
             if row["report"].get("pe_validation") == "failed":
                 row["file_format"] = "invalid_pe"
         return row
@@ -293,6 +347,8 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
                         yield finish(pending.popleft()[1].result())
                 if data is None:
                     yield row
+                elif lookup is not None and (previous := lookup(row["sha256"])) is not None:
+                    yield dict(row, status="duplicate", duplicate_of=previous)
                 elif row["sha256"] in seen:
                     yield dict(row, status="duplicate")
                 elif pool is None:
@@ -322,11 +378,56 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
             raise
 
 
-def main():
-    from aegisav.limits import file_limit
+def bounded_scanner(command, workers, deadline, cancel, include_pdf, *, clamav_only=False):
+    """Use the same disposable workers and resource limits for pilots and full scans."""
     from aegisav.scan_process import ProcessScanner
     from aegisav.tasks import ScanStopped
 
+    def scan(data, digest):
+        if time.monotonic() >= deadline:
+            return {"status": "timed_out", "reason": "session_deadline_exceeded"}
+        memory = 2048 * MIB
+        if workers == 2:
+            available = next(line for line in Path("/proc/meminfo").read_text().splitlines()
+                             if line.startswith("MemAvailable:"))
+            if int(available.split()[1]) < 1024**2:
+                cancel.set()
+                raise RuntimeError("Guest memory reserve reached")
+            if not data.startswith(b"MZ"):
+                memory = 512 * MIB
+        runner = ProcessScanner(command=command, memory_bytes=memory)
+        try:
+            report = runner.scan(data, cancel, min(deadline, time.monotonic() + 90))
+        except ScanStopped as error:
+            reason = error.status
+            if error.status == 'timed_out':
+                reason = ("session_deadline_exceeded" if time.monotonic() >= deadline
+                          else "worker_deadline_exceeded")
+            return {"status": error.status, "reason": reason}
+        except ValueError:
+            return {"status": "invalid_input_or_configuration" if include_pdf else "invalid_pe_or_configuration"}
+        except RuntimeError:
+            if not runner.healthy:
+                raise
+            return {"status": "worker_error"}
+        if report["sha256"] != digest or report["size_bytes"] != len(data):
+            raise ValueError("Scan report identity mismatch")
+        return {
+            "verdict": report["verdict"],
+            **({"worker_stages": report["worker_stages"]} if "worker_stages" in report else {}),
+            **({"format_hint": report["format_hint"]} if "format_hint" in report else {}),
+            **({"review_signals": report["review_signals"]} if "review_signals" in report else {}),
+            **({"pe_validation": "failed"} if report.get("file_format") == "invalid_pe" else {}),
+            "engines": {name: summarize_engine(engine) for name, engine in report["engines"].items()},
+            "model": None if clamav_only else {key: report["engines"]["lightgbm"].get(key)
+                              for key in ("score", "threshold", "pe_scope", "feature_elapsed_ms", "inference_elapsed_ms")},
+        }
+
+    return scan
+
+
+def main():
+    from aegisav.limits import file_limit
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
@@ -368,7 +469,7 @@ def main():
     if args.include_other and args.prefix_screen:
         parser.error("--include-other requires full reads without --prefix-screen")
     include_pdf = args.include_pdf or args.include_other
-    if sys.platform != "linux" or os.getuid() != 1001 or file_limit() != MAX_MEMBER:
+    if sys.platform != "linux" or os.getuid() == 0 or file_limit() != MAX_MEMBER:
         parser.error("Requires the isolated VM operator and the default 16 MiB limit")
     isolation = subprocess.check_output(["/usr/local/bin/aegisav-isolation-check"], text=True).strip()
     if not isolation.startswith("AEGISAV_ISOLATION PASS "):
@@ -413,7 +514,7 @@ def main():
                         if (not stat.S_ISREG(meta.st_mode) or meta.st_uid != os.getuid()
                                 or meta.st_mode & 0o077 or not 0 < meta.st_size <= 1024):
                             raise ValueError("Password file must be private, owned and bounded")
-                        password = secret.read(1025)
+                        password = password_line(secret.read(1025))
                 else:
                     if not sys.stdin.isatty():
                         raise ValueError("ZIP password requires an interactive console or a private file")
@@ -437,40 +538,7 @@ def main():
             deadline = time.monotonic() + 600
             cancel = Event()
 
-            def scan(data, digest):
-                if time.monotonic() >= deadline:
-                    return {"status": "timed_out"}
-                memory = 2048 * MIB
-                if args.workers == 2:
-                    available = next(line for line in Path("/proc/meminfo").read_text().splitlines()
-                                     if line.startswith("MemAvailable:"))
-                    if int(available.split()[1]) < 1024**2:
-                        cancel.set()
-                        raise RuntimeError("Guest memory reserve reached")
-                    if not data.startswith(b"MZ"):
-                        memory = 512 * MIB
-                runner = ProcessScanner(command=command, memory_bytes=memory)
-                try:
-                    report = runner.scan(data, cancel, min(deadline, time.monotonic() + 90))
-                except ScanStopped as error:
-                    return {"status": error.status}
-                except ValueError:
-                    return {"status": "invalid_input_or_configuration" if include_pdf else "invalid_pe_or_configuration"}
-                except RuntimeError:
-                    if not runner.healthy:
-                        raise
-                    return {"status": "worker_error"}
-                if report["sha256"] != digest or report["size_bytes"] != len(data):
-                    raise ValueError("Scan report identity mismatch")
-                return {
-                    "verdict": report["verdict"],
-                    **({"format_hint": report["format_hint"]} if "format_hint" in report else {}),
-                    **({"review_signals": report["review_signals"]} if "review_signals" in report else {}),
-                    **({"pe_validation": "failed"} if report.get("file_format") == "invalid_pe" else {}),
-                    "engines": {name: summarize_engine(engine) for name, engine in report["engines"].items()},
-                    "model": None if args.clamav_only else {key: report["engines"]["lightgbm"].get(key)
-                              for key in ("score", "threshold", "pe_scope")},
-                }
+            scan = bounded_scanner(command, args.workers, deadline, cancel, include_pdf, clamav_only=args.clamav_only)
 
             statuses = Counter()
             results = []

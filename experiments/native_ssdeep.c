@@ -24,7 +24,7 @@ static const char alphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuv
 EXPORT uint32_t aegisav_ssdeep_abi(void) { return 1; }
 
 EXPORT int aegisav_ssdeep(const unsigned char *data, size_t length, char *out, size_t capacity) {
-    if ((!data && length) || !out || capacity < 128 || length > 16u*1024u*1024u) return -1;
+    if ((!data && length) || !out || capacity < 128 || length > 48u*1024u*1024u) return -1;
     uint32_t block = 3;
     while ((uint64_t)block * 64 < length) block *= 2;
     for (;;) {

@@ -88,6 +88,9 @@ class MLEngine:
                 raise ValueError('Registry size limit')
             self.manifest = json.loads(raw)
             self.verify_assets()
+            if profile == 'win64_low_fpr' and 'win64' not in self.manifest['models']:
+                self.health_reason = 'model_profile_unavailable'
+                return
             self.artifact_version = hashlib.sha256(raw).hexdigest() + ':' + profile
             self.ready = True
             self.health_reason = None
@@ -96,7 +99,7 @@ class MLEngine:
 
     def verify_assets(self):
         manifest = self.manifest
-        if manifest['schema'] != 1 or manifest['feature_dim'] != 2568:
+        if manifest['schema'] not in (1, 2) or manifest['feature_dim'] != 2568:
             raise ValueError('Unsupported feature schema')
         implementation = manifest.get('feature_implementation', 'upstream-v3')
         if implementation not in {'upstream-v3', 'chunked-histogram-v1'}:
@@ -105,8 +108,12 @@ class MLEngine:
             adapter = Path(__file__).with_name('ember_features.py')
             if hashlib.sha256(adapter.read_bytes()).hexdigest() != manifest['feature_adapter_sha256']:
                 raise ValueError('Feature adapter digest mismatch')
-        allowed = {'features.py', 'pefile_warnings.txt', 'EMBER2024_PE.model', 'ember2024_win64_temporal_local.model'}
-        if set(manifest['files']) != allowed or set(manifest['models']) != {'general', 'win64'}:
+        allowed = {'features.py', 'pefile_warnings.txt', 'EMBER2024_PE.model'}
+        model_names = {'general'}
+        if manifest['schema'] == 1:
+            allowed.add('ember2024_win64_temporal_local.model')
+            model_names.add('win64')
+        if set(manifest['files']) != allowed or set(manifest['models']) != model_names:
             raise ValueError('Model registry asset boundary')
         for name, digest in manifest['files'].items():
             path = self.root / name
@@ -114,6 +121,8 @@ class MLEngine:
                 raise ValueError('Model asset digest mismatch')
         for name, scope, filename in [('general', ['win32', 'win64', 'dot_net'], 'EMBER2024_PE.model'),
                                       ('win64', ['win64'], 'ember2024_win64_temporal_local.model')]:
+            if name not in model_names:
+                continue
             entry = manifest['models'][name]
             if entry['scope'] != scope or entry['file'] != filename or not 0 < entry['threshold'] < 1:
                 raise ValueError('Unsupported model applicability or threshold')
@@ -153,13 +162,14 @@ class MLEngine:
         return {'engine_id': 'lightgbm', 'engine_version': 'LightGBM/4.6.0 EMBER2024/v3',
                 'artifact_version': self.artifact_version, 'status': status,
                 'elapsed_ms': round((time.perf_counter() - started) * 1000, 3),
-                'evidence': [reason], 'risk_signal': 'suspicious' if status == 'matched' else None,
+                'evidence': [reason], 'reason': reason,
+                'risk_signal': 'suspicious' if status == 'matched' else None,
                 'score': None, 'threshold': None, 'profile': self.profile, **fields}
 
     def scan(self, data):
         started = time.perf_counter()
         if not self.ready:
-            return self._result('unavailable', started, 'model_registry_unavailable')
+            return self._result('unavailable', started, self.health_reason or 'model_registry_unavailable')
         if len(data) > 64 * 1024**2:
             return self._result('error', started, 'input_size_limit')
         try:

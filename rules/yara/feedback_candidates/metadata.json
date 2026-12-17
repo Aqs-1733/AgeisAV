@@ -1,0 +1,37 @@
+[
+  {
+    "rule_id": "Feedback_Feature_PdfRedirectLinkFarm",
+    "family": "Feedback",
+    "feature_type": "Feature",
+    "description": "PDF link farm with eight URI annotations, a redirect query and two upload-path patterns",
+    "author": "AegisAV course integration",
+    "source": "feedback:Malware2023/round-001/development PDF indices 0,7,11",
+    "version": "1.0.0",
+    "confidence": "Matches two authored inert training PDFs; review pattern only; automatic malware admission blocked",
+    "scope": "Raw PDF static link pattern; not proof of exploitation, execution or a malware family",
+    "rule_origin": "feedback_candidate",
+    "rule_kind": "heuristic",
+    "enabled_by_default": false,
+    "reference_label": "unverified_auxiliary_alert",
+    "admission_status": "blocked_benign_control_false_positive",
+    "known_benign_control_matches": 2,
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "rule_id": "Feedback_Feature_PingPongClient",
+    "family": "Feedback",
+    "feature_type": "Feature",
+    "description": "Observed project artifact with networking and delayed self-delete feature conjunction",
+    "author": "AegisAV course integration",
+    "source": "feedback:Malware2023/round-001/development PE index 10",
+    "version": "1.0.0",
+    "confidence": "one development original; independent positives and benign validation pending",
+    "scope": "Debug-path-sensitive static project recognition; not a generic backdoor or family verdict",
+    "rule_origin": "feedback_candidate",
+    "rule_kind": "heuristic",
+    "enabled_by_default": false,
+    "reference_label": "unverified_auxiliary_alert",
+    "admission_status": "awaiting_independent_positive_and_representative_benign_confirmation",
+    "automatic_malware_verdict_allowed": false
+  }
+]

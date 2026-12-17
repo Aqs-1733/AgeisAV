@@ -43,12 +43,12 @@ def matches(engine, data):
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 313
+    assert len(engine.metadata) == 370
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")
     previous = load_yara_engine(YARA, YARA / "metadata.json", extra_dirs=yara_dirs(YARA, "report_candidates"))
-    assert len(previous.metadata) == 289
+    assert len(previous.metadata) == 346
     assert not set(previous.metadata).intersection(CASES)
     assert engine.source_sha256 != previous.source_sha256
 
