@@ -58,6 +58,8 @@ export function ReportDetail() {
           <div className="hash"><span className="card-sub" style={{ margin: 0 }}>SHA-256</span><code translate="no">{report.sha256}</code><button className="btn btn-ghost btn-icon" aria-label="复制 SHA-256" onClick={async () => { try { await navigator.clipboard.writeText(report.sha256); setNotice('SHA-256 已复制'); } catch { setNotice('剪贴板不可用，请手动复制。'); } }}><Copy/></button></div>
           {report.file_format === 'other' && report.format_hint &&
             <p className="notice">格式提示 · {report.format_hint.toUpperCase()}（仅根据文件结构识别，不参与恶意判定）</p>}
+          {report.review_signals?.includes('pdf_prominent_external_link') &&
+            <p className="notice">此 PDF 含大面积外部链接，目标主机与后续多份文档链接不同。请核实来源后再点击。此提示不参与恶意判定。</p>}
           {report.review_signals?.includes('prefilled_email_password_post_absolute_url') &&
             <p className="notice">此 HTML 表单已预填邮箱，并要求输入密码。请核实页面来源和提交地址。该提示不参与恶意判定。</p>}
           {report.review_signals?.includes('encoded_inline_script_eval') &&

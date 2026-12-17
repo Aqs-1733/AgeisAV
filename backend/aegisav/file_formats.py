@@ -35,6 +35,43 @@ def binary_layout_hint(data: bytes) -> str | None:
     return zip_layout_hint(data)
 
 
+def pdf_prominent_link(data: bytes) -> bool:
+    """Review a large external click area followed by many small PDF links."""
+    if len(data) > 1024**2 or not PDF_HEADER.match(data) or b"/Rect" not in data:
+        return False
+    from urllib.parse import urlsplit
+
+    rects = re.finditer(rb"/Rect\s{0,16}\[([+\d.\s-]{7,120})\]", data)
+    hosts = set()
+    schemes = set()
+    count = 0
+    for count, rect in enumerate(rects, 1):
+        if count > 128:
+            return False
+        # Don't join an unrelated rectangle to a link in the next annotation.
+        tail = data[rect.end():rect.end() + 2304]
+        link = re.search(rb"/URI\s{0,16}\((https?://[^()\s]{1,2048})\)", tail, re.I)
+        if not link or link.start() > 256 or any(token in tail[:link.start()] for token in (b"/Rect", b"endobj", b">>")):
+            return False
+        try:
+            x, y, u, v = map(float, rect[1].split())
+            url = urlsplit(link[1].decode("ascii"))
+            if not url.hostname:
+                return False
+        except ValueError:
+            return False
+        if count == 1:
+            if abs(u-x) < 240 or abs(v-y) < 100 or not url.query or url.path.lower().endswith(".pdf"):
+                return False
+            target = url.hostname
+        else:
+            if not 0 < abs(v-y) <= 30 or not url.path.lower().endswith(".pdf") or url.query:
+                return False
+            hosts.add(url.hostname)
+            schemes.add(url.scheme)
+    return count >= 12 and len(hosts) >= 8 and len(schemes) == 2 and target not in hosts
+
+
 def zip_layout_hint(data: bytes) -> str | None:
     """Read bounded classic ZIP directory metadata only. Never use as a verdict."""
     if not data.startswith(b"PK\x03\x04"):
