@@ -335,6 +335,11 @@ def main():
     parser.add_argument("--indices-file", type=Path, action="append",
                         help="Replay a saved header. Repeat for up to four disjoint batches of the same archive")
     parser.add_argument("--password-file", type=Path)
+    strategy = parser.add_mutually_exclusive_group()
+    strategy.add_argument("--defer-ml", action="store_true",
+                          help="Offline triage: skip ML only on a ClamAV alert within 350 ms")
+    strategy.add_argument("--clamav-only", action="store_true",
+                          help="Offline timing control: only the local clamd engine, no PE validation or model")
     parser.add_argument("--zip-reader-sha256", help="Enable the locally built, digest-pinned libaegis_zip.so")
     verification = parser.add_mutually_exclusive_group()
     verification.add_argument("--record-sparse-pin", action="store_true",
@@ -379,8 +384,10 @@ def main():
     archive = args.archive.expanduser()
     command = [
         sys.executable, '-B', '-c', 'from aegisav.scan_worker import main; '
-        f'main(include_other={args.include_other}, scan_invalid_pe={args.scan_invalid_pe})',
-    ] if args.include_other or args.scan_invalid_pe else None
+        f'main(include_other={args.include_other}, scan_invalid_pe={args.scan_invalid_pe}, defer_ml={args.defer_ml})',
+    ] if args.include_other or args.scan_invalid_pe or args.defer_ml else None
+    if args.clamav_only:
+        command = [sys.executable, '-B', str(Path(__file__).with_name('clamav_baseline.py'))]
 
     # Extent seeks share the file descriptor with ZipFile. Avoid stale read-ahead.
     with archive.open("rb", buffering=0 if args.sparse_pin is not None else -1) as source:
@@ -461,7 +468,7 @@ def main():
                     **({"review_signals": report["review_signals"]} if "review_signals" in report else {}),
                     **({"pe_validation": "failed"} if report.get("file_format") == "invalid_pe" else {}),
                     "engines": {name: summarize_engine(engine) for name, engine in report["engines"].items()},
-                    "model": {key: report["engines"]["lightgbm"].get(key)
+                    "model": None if args.clamav_only else {key: report["engines"]["lightgbm"].get(key)
                               for key in ("score", "threshold", "pe_scope")},
                 }
 
@@ -481,6 +488,8 @@ def main():
                         "seed": None if expected_archive is not None else seed,
                         "sample_indices": indices, "prefix_screen": args.prefix_screen,
                         "include_pdf": include_pdf, "include_other": args.include_other, "workers": args.workers,
+                        **({"defer_ml": True} if args.defer_ml else {}),
+                        **({"clamav_only": True} if args.clamav_only else {}),
                         **({"scan_invalid_pe": True} if args.scan_invalid_pe else {})})
                 started = time.perf_counter()
                 with closing(scan_sample(package, password, indices, scan, prefix_screen=args.prefix_screen,

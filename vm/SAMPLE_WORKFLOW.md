@@ -137,6 +137,11 @@ pin=$(python -c 'import json; print(json.load(open("trusted-header.json"))["spar
 PYTHONPATH=backend python -B -m vm.zip64_pilot projection.zip repeat.jsonl --indices-file trusted-header.json --sparse-pin "$pin" --include-other --scan-invalid-pe --workers 2
 ```
 
+配对时每次使用新的输出文件和相同索引。原命令执行完整融合。追加 `--defer-ml` 可测高告警批次的
+延后模型候选，追加 `--clamav-only` 可测仅调用回环 clamd 的对照，两者互斥。单引擎模式按文件前缀选取，
+不验证 PE 结构，只统计 ClamAV，需用已验证的同批成员对齐。对照进程需要同目录的 `clamav_baseline.py`。
+统计时单列 `skipped`、引擎失败和未判定，不得将省去模型的报告视为五引擎全量证据。
+
 复测依据文件系统的 `SEEK_DATA` 跳过空洞，重新检查文件长度、非零 1 MiB 块的位置与摘要，以及绑定的原完整摘要。
 `archive_verification=sparse_v1` 表示本次按块复核，`archive_sha256` 沿用首次完整验证的身份。
 不要从待检归档或不可信来源接受校验值。校验失败时先检查文件和清单，禁止自动重建基准。文件系统不支持该接口时使用默认完整校验。

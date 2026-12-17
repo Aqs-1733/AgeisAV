@@ -3,7 +3,7 @@ import hashlib
 import json
 import time
 from collections import OrderedDict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from importlib.metadata import version
 from threading import Lock
 
@@ -53,7 +53,8 @@ class StaticScanner:
                 getattr(self.ml_engine, "artifact_version", None),
                 getattr(self.ssdeep_backend, "engine_version", None))
 
-    def scan(self, data: bytes, *, include_other: bool = False, scan_invalid_pe: bool = False) -> dict:
+    def scan(self, data: bytes, *, include_other: bool = False, scan_invalid_pe: bool = False,
+             defer_ml: bool = False) -> dict:
         file_format = require_static_format(data, include_other=include_other)
         is_pe = file_format == "pe"
         if is_pe:
@@ -74,7 +75,7 @@ class StaticScanner:
         hash_ms = (time.perf_counter() - started) * 1000
 
         # The cache key includes every artifact version, so a rule/model change never reuses old reports.
-        key = (digest, self._artifacts())
+        key = (digest, self._artifacts(), defer_ml)
         # A miss cannot reuse stale evidence, so only probe the ML assets when a cached report could be returned.
         if clamav_ready and key in self.cache and (not is_pe or probe(self.ml_engine)):
             with self.cache_lock:
@@ -90,13 +91,17 @@ class StaticScanner:
         if self.ssdeep_backend is not None:
             hash_args += (self.ssdeep_backend.hash,)
         configured = [("yara_x", self.yara_engine), ("clamav", self.clamav_engine)]
-        if is_pe and self.ml_engine is not None:
+        use_ml = is_pe and self.ml_engine is not None
+        if use_ml:
             configured.append(("lightgbm", self.ml_engine))
 
         with ThreadPoolExecutor(max_workers=3) as pool:
             futures = {name: pool.submit(self._run_engine, name, engine, data)
                        for name, engine in configured
-                       if engine is not None and (name != "clamav" or clamav_ready)}
+                       if engine is not None and (name != "clamav" or clamav_ready)
+                       and not (defer_ml and name == "lightgbm")}
+            if defer_ml and use_ml:
+                futures["lightgbm"] = pool.submit(self._deferred_ml, futures.get("clamav"), data)
             # Overlap hashing on the calling thread with independent engine work.
             hashes = hash_scan(*hash_args)
             exact, fuzzy = hashes["exact"], hashes["fuzzy"]
@@ -149,6 +154,15 @@ class StaticScanner:
                 if len(self.cache) > self.cache_capacity:
                     self.cache.popitem(last=False)
         return report
+
+    def _deferred_ml(self, clamav, data):
+        # Offline triage only. A missing, late or inconclusive response must still run ML.
+        if clamav is not None and wait([clamav], timeout=0.35).done:
+            result = clamav.result()
+            if result["status"] == "matched" and result["risk_signal"] == "suspicious":
+                return engine_result("lightgbm", "skipped", engine_version="not_run",
+                                     reason="clamav_already_alerted")
+        return self._run_engine("lightgbm", self.ml_engine, data)
 
     @staticmethod
     def _verdict(engines, exact):

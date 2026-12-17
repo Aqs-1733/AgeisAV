@@ -8,6 +8,52 @@ from aegisav.yara_engine import load_yara_engine
 from test_yara_rules import make_rules
 
 
+@pytest.mark.parametrize("status,signal", [
+    ("matched", "suspicious"), ("matched", None), ("no_match", None), ("error", None),
+    ("unavailable", None), ("timeout", None),
+])
+def test_offline_ml_deferral_requires_confirmed_clamav_alert(pe_bytes, status, signal):
+    from unittest.mock import Mock
+    from aegisav.scanner import engine_result
+    clam, ml = Mock(artifact_version="fixture"), Mock(artifact_version="fixture")
+    clam.probe.return_value = status != "unavailable"
+    clam.scan.return_value = engine_result("clamav", status, engine_version="1", risk_signal=signal)
+    ml.scan.return_value = engine_result("lightgbm", "matched", engine_version="1", risk_signal="suspicious")
+    scanner = StaticScanner(HashDatabase.from_records([]), clamav_engine=clam, ml_engine=ml)
+    report = scanner.scan(pe_bytes, defer_ml=True)
+    assert report["verdict"] == "suspicious"
+    if signal:
+        ml.scan.assert_not_called()
+        assert report["engines"]["lightgbm"]["status"] == "skipped"
+        assert "lightgbm" in report["fusion"]["abstained_engines"]
+    else:
+        ml.scan.assert_called_once_with(pe_bytes)
+    full = scanner.scan(pe_bytes)
+    assert full["engines"]["lightgbm"]["status"] == "matched"
+
+
+def test_slow_clamav_does_not_block_ml_until_completion(pe_bytes):
+    from threading import Event
+    from aegisav.scanner import engine_result
+    ml_started = Event()
+
+    class SlowClam:
+        def scan(self, data):
+            if not ml_started.wait(3):
+                raise RuntimeError("ML never started")
+            return engine_result("clamav", "matched", engine_version="1", risk_signal="suspicious")
+
+    class Model:
+        def scan(self, data):
+            ml_started.set()
+            return engine_result("lightgbm", "no_match", engine_version="1")
+
+    scanner = StaticScanner(HashDatabase.from_records([]), clamav_engine=SlowClam(), ml_engine=Model())
+    report = scanner.scan(pe_bytes, defer_ml=True)
+    assert report["engines"]["clamav"]["status"] == "matched"
+    assert report["engines"]["lightgbm"]["status"] == "no_match"
+
+
 def test_pdf_uses_generic_engines_and_can_cache_without_probing_pe_model():
     class GenericEngine:
         def __init__(self, name):

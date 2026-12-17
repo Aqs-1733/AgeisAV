@@ -11,6 +11,22 @@ import pytest
 from vm.zip64_pilot import archive_unchanged, inspect_archive, read_sample_batches, read_sample_selection, scan_sample
 
 
+def test_clamav_measurement_does_not_count_unavailable_as_negative(monkeypatch):
+    from unittest.mock import Mock
+    from aegisav import clamav_engine
+    from vm import clamav_baseline
+    import io
+
+    engine = Mock()
+    engine.probe.return_value = False
+    monkeypatch.setattr(clamav_baseline, "contain_worker", lambda: None)
+    monkeypatch.setattr(clamav_baseline.sys, "stdin", Mock(buffer=io.BytesIO(b"inert")))
+    monkeypatch.setattr(clamav_engine, "ClamAVEngine", lambda: engine)
+    with pytest.raises(RuntimeError, match="missing clamd"):
+        clamav_baseline.main()
+    engine.scan.assert_not_called()
+
+
 def test_batch_summary_separates_statuses_matches_and_verdicts():
     from vm.zip64_pilot import summarize_batch
 

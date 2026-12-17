@@ -17,8 +17,10 @@ $env:PYTHONPATH='backend'
 .venv\Scripts\python -m experiments.behavior_public_replay artifacts/bits-report --log bitsadmin --profile report_candidates
 ```
 
-静态规则在离线 VM 受限 Worker 中单独评测。沿用 12、15、16 日三批共 320 个摘要互异的开发文件，
-按归档成员核对原始摘要。271 项原融合告警，49 项未判定。下表耗时仅计 YARA-X 扫描，剔除编译、进程启动及归档读取。
+静态规则在离线 VM 受限 Worker 中单独评测。逐项核验 cycle75、cycle60、fresh50 三批
+（128、128、64 项）的归档成员摘要，320 个摘要互异。原融合告警 276 项，其中 ClamAV 单独 157 项、
+模型单独 18 项、两者共同 101 项，剩余 44 项未判定。下文 PDF 分析的第三批使用 12 日 fallback，
+两组有 256 项重叠。下表耗时仅计 YARA-X 扫描，剔除编译、进程启动及归档读取。
 
 | 规则来源 | 命中文件 | 原未判定中新增 | P50 / P95 毫秒 |
 | --- | ---: | ---: | ---: |
@@ -29,7 +31,10 @@ $env:PYTHONPATH='backend'
 后组从 gen、crime、mal 前缀按文件名筛选 16 个文件，排除无法单独编译的 gen_susp_obfuscation.yar。
 6,244 份去重脚本及页面对照中后组无命中。另对 [Latest-YARA-Rules](https://github.com/GithubInfosec/latest-yara-rules/tree/b021553eb080f99ad455048960b5c93b6ea0eabc)
 做编译兼容性检查，11 个 .yar 文件中 9 个可组合编译为 39 条，CrowdStrike 和 DarkGate 未通过单文件编译。
-该组没有扫描实测。以上第三方 YARA 包均未启用，未上传规则或样本。
+后续将这 39 条规则在相同三批上独立运行，320 项均完成，32 项命中，其中 9 项原未判定。
+全部命中集中在 Medusa_Malware 和 MuddyWater_BugSleep_Backdoor 两条规则。按文件摘要重验的 449 份本机软件对照中，
+两条规则分别命中 47 和 1 份，无重叠。剔除后其余 37 条在两组均无命中。9 项不能视作确认新增检出。
+以上第三方 YARA 包均未启用，未上传规则或样本。融合与单引擎计时另见[配对结果](PERFORMANCE.md#融合扫描与-clamav-单引擎对照2026-12-17)。
 
 ## 自研扫描调度与 Linux 进程退出通知（2026-12-16）
 
