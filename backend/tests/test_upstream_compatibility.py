@@ -9,14 +9,36 @@ from aegisav.behavior import analyze, evaluate_rule, load_rules, rule_event_ids
 ROOT=Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize('profile,count', [('public',14),('course',29),('report_candidates',41)])
+@pytest.mark.parametrize('event_id,fields,field,negative', [
+    (1, dict(Image=r'C:\Windows\System32\bitsadmin.exe', CommandLine='fixture /transfer example'),
+     'CommandLine', 'fixture /list'),
+    (11, dict(Image=r'C:\Apps\outlook.exe', TargetFilename=r'C:\Temp\fixture.docm'),
+     'TargetFilename', r'C:\Temp\fixture.docx'),
+    (13, dict(TargetObject=r'HKU\Fixture\Software\Microsoft\Windows Script\Settings\AmsiEnable',
+              Details='DWORD (0x00000000)'), 'Details', 'DWORD (0x00000001)'),
+])
+def test_sigma_candidate_evidence_and_controls(event_id, fields, field, negative):
+    events = [dict(event_id=event_id, provider='Microsoft-Windows-Sysmon', fields=value)
+              for value in (fields, {**fields, field: negative},
+                            {k: v for k, v in fields.items() if k != field})]
+    data = json.dumps({'events': events}).encode()
+    report = analyze(data, rule_profile='report_candidates')
+    hit, = [r for r in report['matches'] if r['origin'] == 'upstream' and
+            r['rule_origin'] == 'report_candidates']
+    assert hit['event_ids'] == ['e0']
+    assert hit['event_statuses'] == {'matched': 1, 'no_match': 1, 'field_incompatible': 1}
+    assert hit['license'] == 'DRL-1.1' and hit['author'] and 'github.com/SigmaHQ/sigma/' in hit['source']
+    assert all(r['rule_id'] != hit['rule_id'] for r in analyze(data, rule_profile='course')['rules'])
+
+
+@pytest.mark.parametrize('profile,count', [('public',14),('course',29),('report_candidates',44)])
 def test_profiles_retain_upstream_project_and_local_provenance(profile,count):
     rules=load_rules(rule_profile=profile)
     assert len(rules)==count==len({r['id'] for r in rules})
     assert sum(r['origin']=='project' for r in rules)==12
     assert sum(r['rule_origin']=='public' for r in rules)==14
     assert sum(r['rule_origin']=='course' for r in rules)==(15 if profile!='public' else 0)
-    assert sum(r['rule_origin']=='report_candidates' for r in rules)==(12 if profile=='report_candidates' else 0)
+    assert sum(r['rule_origin']=='report_candidates' for r in rules)==(15 if profile=='report_candidates' else 0)
 
 
 @pytest.mark.parametrize('profile', ['public','course','report_candidates'])
@@ -59,7 +81,7 @@ def test_bad_logsource_is_reported_without_crashing(source):
     assert report['status']=='incomplete' and report['rules'][0]['applicable_event_ids']==[]
 
 
-@pytest.mark.parametrize('profile,count', [('public',14),('course',29),('report_candidates',41)])
+@pytest.mark.parametrize('profile,count', [('public',14),('course',29),('report_candidates',44)])
 def test_api_worker_profile_keeps_both_generations_and_persistence(tmp_path,profile,count):
     from fastapi.testclient import TestClient
     from aegisav.api import create_app

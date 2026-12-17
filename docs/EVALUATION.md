@@ -1,5 +1,36 @@
 # 检测效果、数据角色与评测准入
 
+## 课件规则库复测（2026-12-17）
+
+仅在 `report_candidates` 增加 3 条 [SigmaHQ](https://github.com/SigmaHQ/sigma/tree/ddf1d4f87fd283513ac1dbf7e178c8a4064047df) 原始规则。
+保留作者、上游链接、文件摘要和 [DRL 1.1](../rules/sigma/LICENSE.Detection.Rules.md)。三条均通过合成命中、
+相邻阴性、缺字段弃权对照。Office 宏文件下载和 AMSI 注册表设置目前只有合成证据。
+
+用 [OTRF 采集日志](https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host)
+比较课程档和报告候选档。424 条记录中保留 336 条 Sysmon，归一化摘要一致，解析错误为零。
+课程档未命中，报告候选仅新增的 BITS 下载规则命中 e32。事件 9、10、18 不支持，报告保留 incomplete。
+这是行为复现，合法应用也可使用 BITS 下载，无法据此确认文件恶意。复现时选用新的输出目录。
+
+```powershell
+$env:PYTHONPATH='backend'
+.venv\Scripts\python -m experiments.behavior_public_replay artifacts/bits-course --log bitsadmin --profile course
+.venv\Scripts\python -m experiments.behavior_public_replay artifacts/bits-report --log bitsadmin --profile report_candidates
+```
+
+静态规则在离线 VM 受限 Worker 中单独评测。沿用 12、15、16 日三批共 320 个摘要互异的开发文件，
+按归档成员核对原始摘要。271 项原融合告警，49 项未判定。下表耗时仅计 YARA-X 扫描，剔除编译、进程启动及归档读取。
+
+| 规则来源 | 命中文件 | 原未判定中新增 | P50 / P95 毫秒 |
+| --- | ---: | ---: | ---: |
+| [Yara-Rules](https://github.com/Yara-Rules/rules/tree/0f93570194a80d2f2032869055808b0ddcdfb360) 已筛选文件 | 27 | 0 | 2.37 / 11.17 |
+| [Neo23x0 signature-base](https://github.com/Neo23x0/signature-base/tree/a64d7083c60480dac8771b5b8ed3f156c193d93c) 文档和脚本等 28 条规则 | 0 | 0 | 0.20 / 4.73 |
+
+两组均无超时或失败。前组全为已有告警的 PE，其中 20 项触发 suspicious_packer_section，壳特征不能确认恶意。
+后组从 gen、crime、mal 前缀按文件名筛选 16 个文件，排除无法单独编译的 gen_susp_obfuscation.yar。
+6,244 份去重脚本及页面对照中后组无命中。另对 [Latest-YARA-Rules](https://github.com/GithubInfosec/latest-yara-rules/tree/b021553eb080f99ad455048960b5c93b6ea0eabc)
+做编译兼容性检查，11 个 .yar 文件中 9 个可组合编译为 39 条，CrowdStrike 和 DarkGate 未通过单文件编译。
+该组没有扫描实测。以上第三方 YARA 包均未启用，未上传规则或样本。
+
 ## 自研扫描调度与 Linux 进程退出通知（2026-12-16）
 
 基线 dfbac12。先派发 YARA-X、ClamAV 和适用的 ML，再在调用线程计算模糊哈希，线程池上限从

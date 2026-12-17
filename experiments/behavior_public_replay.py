@@ -10,21 +10,27 @@ import urllib.request
 import zipfile
 
 from aegisav.scan_process import ProcessScanner
+from aegisav.course_profiles import PROFILES
 
 REVISION='d9d40ef123d2c87d5d3df28c96bcab4f0faccc87'
-PATH='datasets/atomic/windows/discovery/host/cmd_discover_iexplorer_version_registry.zip'
-SOURCE=f'https://github.com/OTRF/Security-Datasets/blob/{REVISION}/{PATH}'
+LOGS = {
+    'registry': 'datasets/atomic/windows/discovery/host/cmd_discover_iexplorer_version_registry.zip',
+    'bitsadmin': 'datasets/atomic/windows/defense_evasion/host/cmd_bitsadmin_download_psh_script.zip',
+}
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
+    parser.add_argument('--log', choices=LOGS, default='registry')
+    parser.add_argument('--profile', choices=PROFILES, default='public')
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     output=args.output.resolve()
     if not output.is_relative_to(root/'artifacts') or output.exists():
         parser.error('Use a fresh private directory under artifacts')
-    url=f'https://raw.githubusercontent.com/OTRF/Security-Datasets/{REVISION}/{PATH}'
+    path = LOGS[args.log]
+    url=f'https://raw.githubusercontent.com/OTRF/Security-Datasets/{REVISION}/{path}'
     with urllib.request.urlopen(url,timeout=30) as response:
         raw=response.read(128*1024+1)
     if len(raw)>128*1024: raise ValueError('Public log archive limit exceeded')
@@ -43,12 +49,13 @@ def main():
             timestamp=row.get('TimeCreated'),record_id=str(row['EventRecordID']) if row.get('EventRecordID') else None,
             fields={key:str(value) for key,value in row.items() if key not in excluded}))
     normalized=(json.dumps({'events':records},ensure_ascii=False)+'\n').encode()
-    runner=ProcessScanner(command=[__import__('sys').executable,'-m','aegisav.behavior_worker'],memory_bytes=256*1024**2)
+    runner=ProcessScanner(command=[__import__('sys').executable,'-m','aegisav.behavior_worker',args.profile],memory_bytes=256*1024**2)
     start=time.monotonic(); report=runner.scan(normalized,threading.Event(),start+20)
     output.mkdir(parents=True)
     (output/'normalized.json').write_bytes(normalized)
     (output/'report.json').write_bytes((json.dumps(report,ensure_ascii=False,indent=2)+'\n').encode())
-    summary=dict(source=SOURCE,revision=REVISION,license='MIT',
+    summary=dict(source=f'https://github.com/OTRF/Security-Datasets/blob/{REVISION}/{path}',
+        rule_profile=args.profile,revision=REVISION,license='MIT',
         license_source=f'https://github.com/OTRF/Security-Datasets/blob/{REVISION}/LICENSE',
         archive_sha256=hashlib.sha256(raw).hexdigest(),member_sha256=hashlib.sha256(original).hexdigest(),
         normalized_sha256=hashlib.sha256(normalized).hexdigest(),raw_events=len(rows),sysmon_events=len(records),

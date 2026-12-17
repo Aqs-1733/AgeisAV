@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "report-candidate-1.1.0",
+  "version": "report-candidate-1.2.0",
   "license": "course-authored; private course use",
   "rules": [
     {
@@ -151,6 +151,33 @@
       "version": "1.0.0",
       "license": "course-authored; private course use",
       "evidence_level": "historical_screenshot_identity"
+    },
+    {
+      "file": "proc_creation_win_bitsadmin_download.yml",
+      "sha256": "26747eb1e298fb9243b12057545424ea3a51733c1dc9dc03dcbb2e32339e70bc",
+      "source": "https://github.com/SigmaHQ/sigma/blob/ddf1d4f87fd283513ac1dbf7e178c8a4064047df/rules/windows/process_creation/proc_creation_win_bitsadmin_download.yml",
+      "origin": "upstream",
+      "license": "DRL-1.1",
+      "kind": "upstream_behavior",
+      "validation": "synthetic controls and OTRF bitsadmin Sysmon replay d9d40ef1; report_candidate"
+    },
+    {
+      "file": "file_event_win_office_macro_files_downloaded.yml",
+      "sha256": "51e427a9c78b91506f789b74f7978f8c5862395f1f691907b27e940d4cb819a8",
+      "source": "https://github.com/SigmaHQ/sigma/blob/ddf1d4f87fd283513ac1dbf7e178c8a4064047df/rules/windows/file/file_event/file_event_win_office_macro_files_downloaded.yml",
+      "origin": "upstream",
+      "license": "DRL-1.1",
+      "kind": "upstream_behavior",
+      "validation": "synthetic_only; report_candidate"
+    },
+    {
+      "file": "registry_set_amsi_disable.yml",
+      "sha256": "7021dcca0aa24dede1e2f4600e033174c6845463b826c5ea4f9a65bdc6edf02e",
+      "source": "https://github.com/SigmaHQ/sigma/blob/ddf1d4f87fd283513ac1dbf7e178c8a4064047df/rules/windows/registry/registry_set/registry_set_amsi_disable.yml",
+      "origin": "upstream",
+      "license": "DRL-1.1",
+      "kind": "upstream_behavior",
+      "validation": "synthetic_only; report_candidate"
     }
   ]
 }

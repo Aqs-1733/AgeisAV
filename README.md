@@ -1,4 +1,6 @@
-## 当前核对：2026-12-16 开发候选
+## 当前核对：2026-12-17 开发候选
+
+Sigma 在公共、课程、报告候选三档分别为 14、29、44 条。报告候选新增 3 条 SigmaHQ 规则，已在公开 Sysmon 日志上复现 BITS 下载事件。[规则来源与复测](docs/EVALUATION.md#课件规则库复测2026-12-17)。隔离 Ubuntu 可显式选择[原生 SSDeep](docs/PERFORMANCE.md#隔离-ubuntu-的原生-ssdeep-候选2026-12-16)。
 
 课程档新增 23 条自编 BinaryCollection 特征规则。默认公共档仍为 246 条 YARA，`course` 为 279 条，`report_candidates` 为 289 条。教材开发集的 40 个可解析 PE 在报告档自编特征规则合集中均有命中。[复测范围、误报对照与耗时](docs/COURSE_GUIDE.md)
 
