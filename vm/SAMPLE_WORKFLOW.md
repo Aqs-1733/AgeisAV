@@ -138,7 +138,9 @@ PYTHONPATH=backend python -B -m vm.zip64_pilot projection.zip repeat.jsonl --ind
 ```
 
 配对时每次使用新的输出文件和相同索引。原命令执行完整融合。追加 `--defer-ml` 可测高告警批次的
-延后模型候选，追加 `--clamav-only` 可测仅调用回环 clamd 的对照，两者互斥。单引擎模式按文件前缀选取，
+延后模型候选。`--adaptive-ml` 默认并行，当本次最近至多 4 份 PE 报告中至少 2 份 ClamAV 命中时，
+才对小于 1 MiB 的 MZ 输入启用最多 350 ms 的等待，逐项记录 `report.defer_ml`。需固定处理顺序。
+两种候选与仅调用回环 clamd 的 `--clamav-only` 三选一。单引擎模式按文件前缀选取，
 不验证 PE 结构，只统计 ClamAV，需用已验证的同批成员对齐。对照进程需要同目录的 `clamav_baseline.py`。
 统计时单列 `skipped`、引擎失败和未判定，不得将省去模型的报告视为五引擎全量证据。
 

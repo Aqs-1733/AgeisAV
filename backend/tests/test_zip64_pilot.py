@@ -11,6 +11,25 @@ import pytest
 from vm.zip64_pilot import archive_unchanged, inspect_archive, read_sample_batches, read_sample_selection, scan_sample
 
 
+def test_adaptive_ml_uses_recent_pe_alerts_only():
+    from vm.zip64_pilot import AdaptiveDeferral
+
+    policy = AdaptiveDeferral()
+    hit = {"engines": {"clamav": {"status": "matched"}}}
+    assert not policy.should_defer(b"MZ")
+    policy.observe(hit)
+    for kind in ("pdf", "invalid_pe", "other"):
+        policy.observe(dict(hit, file_format=kind))
+    assert not policy.should_defer(b"MZ")
+    policy.observe(hit)
+    assert policy.should_defer(b"MZ")
+    assert not policy.should_defer(b"%PDF")
+    assert not policy.should_defer(b"MZ" + bytes(1024**2 - 2))
+    for status in ("unavailable", "error", "no_match"):
+        policy.observe({"engines": {"clamav": {"status": status}}})
+    assert not policy.should_defer(b"MZ")
+
+
 def test_clamav_measurement_does_not_count_unavailable_as_negative(monkeypatch):
     from unittest.mock import Mock
     from aegisav import clamav_engine

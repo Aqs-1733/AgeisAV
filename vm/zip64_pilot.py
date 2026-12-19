@@ -322,6 +322,19 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
             raise
 
 
+class AdaptiveDeferral:
+    """Per invocation. scan_sample never runs two PE workers at once."""
+    def __init__(self):
+        self.recent = deque(maxlen=4)
+
+    def should_defer(self, data):
+        return data.startswith(b"MZ") and len(data) < MIB and sum(self.recent) >= 2
+
+    def observe(self, report):
+        if report.get("file_format", "pe") == "pe":
+            self.recent.append(report["engines"]["clamav"]["status"] == "matched")
+
+
 def main():
     from aegisav.limits import file_limit
     from aegisav.scan_process import ProcessScanner
@@ -338,6 +351,8 @@ def main():
     strategy = parser.add_mutually_exclusive_group()
     strategy.add_argument("--defer-ml", action="store_true",
                           help="Offline triage: skip ML only on a ClamAV alert within 350 ms")
+    strategy.add_argument("--adaptive-ml", action="store_true",
+                          help="Defer ML below 1 MiB after two ClamAV hits in the last four PE scans")
     strategy.add_argument("--clamav-only", action="store_true",
                           help="Offline timing control: only the local clamd engine, no PE validation or model")
     parser.add_argument("--zip-reader-sha256", help="Enable the locally built, digest-pinned libaegis_zip.so")
@@ -382,12 +397,15 @@ def main():
             from zip_reader import load_reader
         reader = load_reader(args.zip_reader_sha256)
     archive = args.archive.expanduser()
-    command = [
-        sys.executable, '-B', '-c', 'from aegisav.scan_worker import main; '
-        f'main(include_other={args.include_other}, scan_invalid_pe={args.scan_invalid_pe}, defer_ml={args.defer_ml})',
-    ] if args.include_other or args.scan_invalid_pe or args.defer_ml else None
-    if args.clamav_only:
-        command = [sys.executable, '-B', str(Path(__file__).with_name('clamav_baseline.py'))]
+    adaptive = AdaptiveDeferral() if args.adaptive_ml else None
+
+    def worker_command(defer):
+        if args.clamav_only:
+            return [sys.executable, '-B', str(Path(__file__).with_name('clamav_baseline.py'))]
+        if args.include_other or args.scan_invalid_pe or defer:
+            return [sys.executable, '-B', '-c', 'from aegisav.scan_worker import main; '
+                    f'main(include_other={args.include_other}, scan_invalid_pe={args.scan_invalid_pe}, defer_ml={defer})']
+        return None
 
     # Extent seeks share the file descriptor with ZipFile. Avoid stale read-ahead.
     with archive.open("rb", buffering=0 if args.sparse_pin is not None else -1) as source:
@@ -449,7 +467,8 @@ def main():
                         raise RuntimeError("Guest memory reserve reached")
                     if not data.startswith(b"MZ"):
                         memory = 512 * MIB
-                runner = ProcessScanner(command=command, memory_bytes=memory)
+                defer = args.defer_ml or (adaptive is not None and adaptive.should_defer(data))
+                runner = ProcessScanner(command=worker_command(defer), memory_bytes=memory)
                 try:
                     report = runner.scan(data, cancel, min(deadline, time.monotonic() + 90))
                 except ScanStopped as error:
@@ -462,8 +481,11 @@ def main():
                     return {"status": "worker_error"}
                 if report["sha256"] != digest or report["size_bytes"] != len(data):
                     raise ValueError("Scan report identity mismatch")
+                if adaptive is not None:
+                    adaptive.observe(report)
                 return {
                     "verdict": report["verdict"],
+                    **({"defer_ml": defer} if adaptive is not None else {}),
                     **({"format_hint": report["format_hint"]} if "format_hint" in report else {}),
                     **({"review_signals": report["review_signals"]} if "review_signals" in report else {}),
                     **({"pe_validation": "failed"} if report.get("file_format") == "invalid_pe" else {}),
@@ -489,6 +511,7 @@ def main():
                         "sample_indices": indices, "prefix_screen": args.prefix_screen,
                         "include_pdf": include_pdf, "include_other": args.include_other, "workers": args.workers,
                         **({"defer_ml": True} if args.defer_ml else {}),
+                        **({"adaptive_ml": True} if args.adaptive_ml else {}),
                         **({"clamav_only": True} if args.clamav_only else {}),
                         **({"scan_invalid_pe": True} if args.scan_invalid_pe else {})})
                 started = time.perf_counter()

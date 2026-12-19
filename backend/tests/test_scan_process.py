@@ -21,11 +21,20 @@ def runner(code):
 def test_binary_layout_hints_do_not_decide_verdict(monkeypatch):
     dex = b"dex\n035\0" + bytes(24) + struct.pack("<3I", 112, 112, 0x12345678) + bytes(68)
     gz = gzip.compress(b"harmless", mtime=0)
+    elf32 = b"\x7fELF\x01\x02\x01" + bytes(13) + struct.pack(">I16xH10x", 1, 52)
+    elf64 = b"\x7fELF\x02\x01\x01" + bytes(13) + struct.pack("<I28xH10x", 1, 64)
+    lnk = bytes.fromhex("4c000000 01140200 0000 0000 c000 000000000046") + bytes(56)
+    rar4 = b"Rar!\x1a\x07\x00" + struct.pack("<2xB2xH6x", 0x73, 13)
+    rar5 = b"Rar!\x1a\x07\x01\x00" + bytes(4) + b"\x03\x01\x00\x00"
+    for invalid in (elf32[:40] + bytes(12), elf64[:-1], lnk[:-1] + b"x", rar4[:-1], rar5[:-1],
+                    rar5[:12] + b"\x83" + rar5[13:]):
+        assert binary_layout_hint(invalid) is None
     for invalid in (dex[:-1], dex + b"x", dex.replace(b"035", b"abc"), gz[:19], gz[:3] + b"\xe0" + gz[4:]):
         assert binary_layout_hint(invalid) is None
     monkeypatch.setenv("AEGISAV_INCLUDE_OTHER", "1")
     scanner = ProcessScanner.for_static_service()
-    for data, kind in ((dex, "dex"), (gz, "gzip")):
+    for data, kind in ((dex, "dex"), (gz, "gzip"), (elf32, "elf"), (elf64, "elf"),
+                       (lnk, "lnk"), (rar4, "rar"), (rar5, "rar")):
         report = scanner.scan(data, threading.Event(), time.monotonic() + 15)
         assert report["format_hint"] == kind
         assert report["verdict"] == "undetermined"
