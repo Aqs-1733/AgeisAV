@@ -17,6 +17,7 @@ def main(*, include_other=False, scan_invalid_pe=False, defer_ml=False):
         # Unsupported input needs no engine imports or asset verification.
         from .runtime import build_scanner
         scanner = build_scanner(use_yara_bundle=True, enable_ml=file_format == "pe")
+        scanner.cache_capacity = 0  # This worker returns exactly one report.
         message = {'report':scanner.scan(data, include_other=include_other, scan_invalid_pe=scan_invalid_pe,
                                          defer_ml=defer_ml)}
     except ValueError as error:

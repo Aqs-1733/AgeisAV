@@ -1,4 +1,6 @@
-## 当前核对：2026-12-17 开发候选
+## 当前源码进展
+
+一次性 PE 扫描进程现在并行启动模型和 ClamAV 探测。Windows 的 8 个系统文件配对中，ClamAV 不可用时累计耗时缩短 12.8%，健康时缩短 4.0%，两种场景均无非计时报告差异。见[测量范围与局限](docs/PERFORMANCE.md)。离线自适应延后模型仍需显式开启。通用扫描增加 ELF、LNK 和 RAR 格式提示，不参与恶意判定。已有便携 ZIP 未更新。
 
 Sigma 在公共、课程、报告候选三档分别为 14、29、44 条。报告候选新增 3 条 SigmaHQ 规则，已在公开 Sysmon 日志上复现 BITS 下载事件。[规则来源与复测](docs/EVALUATION.md#课件规则库复测2026-12-17)。隔离 Ubuntu 可显式选择[原生 SSDeep](docs/PERFORMANCE.md#隔离-ubuntu-的原生-ssdeep-候选2026-12-16)。
 
