@@ -1,4 +1,5 @@
 import hashlib
+import threading
 
 import pytest
 
@@ -290,6 +291,33 @@ def test_clamav_signature_update_invalidates_cached_result(pe_bytes):
     assert result["cached"] is False
     assert result["verdict"] == "suspicious"
     assert clam.calls == 2
+
+
+def test_disposable_pe_overlaps_model_with_clamav_probe(pe_bytes):
+    started = threading.Event()
+    probed = threading.Event()
+
+    class Model:
+        def scan(self, data):
+            started.set()
+            assert probed.wait(2)
+            return {"status": "no_match", "risk_signal": None}
+
+    class Clam:
+        def probe(self):
+            assert started.wait(2)
+            probed.set()
+            return True
+
+        def scan(self, data):
+            return {"status": "no_match", "risk_signal": None}
+
+    scanner = StaticScanner(HashDatabase.from_records([]), clamav_engine=Clam(),
+                            ml_engine=Model(), cache_capacity=0)
+    report = scanner.scan(pe_bytes)
+    assert report["engines"]["lightgbm"]["status"] == "no_match"
+    assert report["engines"]["clamav"]["status"] == "no_match"
+    assert not scanner.cache
 
 
 def test_failed_clamav_probe_abstains_without_streaming_and_retries_next_scan(pe_bytes):

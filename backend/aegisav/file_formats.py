@@ -33,6 +33,23 @@ def binary_layout_hint(data: bytes) -> str | None:
     if len(data) >= 512 and data.startswith(bytes.fromhex("d0cf11e0a1b11ae1")):
         if data[28:30] == b"\xfe\xff" and data[30:32] in (b"\x09\x00", b"\x0c\x00"):
             return "ole"
+    if len(data) >= 52 and data.startswith(b"\x7fELF") and data[4] in (1, 2) and data[5] in (1, 2):
+        order = "little" if data[5] == 1 else "big"
+        offset, size = (40, 52) if data[4] == 1 else (52, 64)
+        if (len(data) >= size and data[6] == 1 and int.from_bytes(data[20:24], order) == 1
+                and int.from_bytes(data[offset:offset+2], order) == size):
+            return "elf"
+    # ShellLinkHeader size, LinkCLSID and all three reserved fields.
+    if (len(data) >= 76 and data.startswith(bytes.fromhex("4c000000 01140200 0000 0000 c000 000000000046"))
+            and data[66:76] == bytes(10)):
+        return "lnk"
+    if len(data) >= 20 and data.startswith(b"Rar!\x1a\x07\x00") and data[9] == 0x73:
+        if 13 <= int.from_bytes(data[12:14], "little") <= len(data) - 7:
+            return "rar"
+    # RAR5 main header with a single-byte size field only.
+    if (len(data) >= 16 and data.startswith(b"Rar!\x1a\x07\x01\x00")
+            and 3 <= data[12] < 128 and data[13] == 1 and 13 + data[12] <= len(data)):
+        return "rar"
     if len(data) >= 112 and re.match(rb"dex\n[0-9]{3}\x00", data):
         if struct.unpack_from("<3I", data, 32) == (len(data), 112, 0x12345678):
             return "dex"

@@ -1,5 +1,15 @@
 # 检测效果、数据角色与评测准入
 
+## 非 PE 结构识别复测（2026-12-19）
+
+隔离 Ubuntu 中复用 12 月 11–16 日七组开发记录，按 SHA-256 校验去重后对 55 个 other 文件配对。
+只在受限进程比对格式函数，不解包内部内容。首次探针缺少输出，55 项均失败，修复并用无害输入验证后
+全量重测成功。结构提示从 11 增至 15，原有 6 APK、3 DEX、2 GZIP 均保留，40 项仍无提示。
+新增 2 个 [ELF](https://www.sco.com/developers/gabi/latest/ch4.eheader.html) 在既有融合报告中已告警，
+1 个 [LNK](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-shllink/c3376b21-0931-45e4-b2fc-a48ac0e60d15)
+和 1 个 [RAR](https://www.rarlab.com/technote.htm) 仍未判定。只核对部分头字段，RAR5 仅覆盖单字节头长度的主头。
+提示不参与评分，本次未重跑完整融合，不能计为新增检出。
+
 ## 归档报告的标签评测
 
 `quality.evaluate_archive_report` 只读取已导出的结构化报告和显式标签清单。
@@ -16,7 +26,6 @@ PYTHONPATH=backend python -m quality.evaluate_archive_report results.jsonl --lab
 未告警结果记录为弃权。数据角色与标签依据由操作者提供，真实性和独立性需要另行核实。
 `descriptive_metrics` 描述已观察文件，`confirmation_metrics` 仅包含显式确认角色。
 零分母指标使用 null，需同时查看 `labelled_coverage`、弃权数和覆盖缺口。
-
 
 ## 课件规则库复测（2026-12-17）
 

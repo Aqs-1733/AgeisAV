@@ -11,6 +11,25 @@ import pytest
 from vm.zip64_pilot import archive_unchanged, inspect_archive, read_sample_batches, read_sample_selection, scan_sample
 
 
+def test_adaptive_ml_uses_recent_pe_alerts_only():
+    from vm.zip64_pilot import AdaptiveDeferral
+
+    policy = AdaptiveDeferral()
+    hit = {"engines": {"clamav": {"status": "matched"}}}
+    assert not policy.should_defer(b"MZ")
+    policy.observe(hit)
+    for kind in ("pdf", "invalid_pe", "other"):
+        policy.observe(dict(hit, file_format=kind))
+    assert not policy.should_defer(b"MZ")
+    policy.observe(hit)
+    assert policy.should_defer(b"MZ")
+    assert not policy.should_defer(b"%PDF")
+    assert not policy.should_defer(b"MZ" + bytes(1024**2 - 2))
+    for status in ("unavailable", "error", "no_match"):
+        policy.observe({"engines": {"clamav": {"status": status}}})
+    assert not policy.should_defer(b"MZ")
+
+
 def test_clamav_measurement_does_not_count_unavailable_as_negative(monkeypatch):
     from unittest.mock import Mock
     from aegisav import clamav_engine
@@ -57,6 +76,37 @@ def test_shared_bounded_scanner_preserves_clamav_only_mode(monkeypatch):
     scanner=bounded_scanner(['trusted-worker'],1,time.monotonic()+30,Event(),True,clamav_only=True)
     result=scanner(raw,digest)
     assert result['model'] is None and set(result['engines'])=={'clamav'}
+
+
+def test_shared_scanner_keeps_adaptive_policy_and_stage_timings(monkeypatch):
+    import time
+    from types import SimpleNamespace
+    from aegisav import scan_process
+    from vm.zip64_pilot import AdaptiveDeferral, bounded_scanner
+
+    data = b'MZ INERT ADAPTIVE MERGE CONTROL'
+    digest = hashlib.sha256(data).hexdigest()
+    selected = []
+    report = {'sha256': digest, 'size_bytes': len(data), 'verdict': 'suspicious',
+              'worker_stages': {'scanner_build_ms': 2},
+              'engines': {name: {'engine_id': name, 'status': status, 'artifact_version': 'fixture',
+                                'engine_version': 'fixture', 'elapsed_ms': 1,
+                                'feature_elapsed_ms': 3, 'inference_elapsed_ms': 4}
+                          for name, status in [('clamav', 'matched'), ('lightgbm', 'no_match')]}}
+    def runner(**kwargs):
+        assert kwargs['command'] == ['trusted-worker', selected[-1]]
+        return SimpleNamespace(healthy=True, scan=lambda *_: report)
+    monkeypatch.setattr(scan_process, 'ProcessScanner', runner)
+    def command(defer):
+        selected.append(defer)
+        return ['trusted-worker', defer]
+    scan = bounded_scanner(None, 1, time.monotonic() + 30, Event(), True,
+                           command_factory=command, adaptive=AdaptiveDeferral())
+    rows = [scan(data, digest) for _ in range(3)]
+    assert selected == [False, False, True]
+    assert [row['defer_ml'] for row in rows] == selected
+    assert all(row['worker_stages'] == report['worker_stages'] for row in rows)
+    assert all(row['model']['feature_elapsed_ms'] == 3 and row['model']['inference_elapsed_ms'] == 4 for row in rows)
 
 
 def test_batch_summary_separates_statuses_matches_and_verdicts():

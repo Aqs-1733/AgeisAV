@@ -67,7 +67,11 @@ class StaticScanner:
                 # when PE validation failed. Never send these bytes to ML.
                 file_format, is_pe = "invalid_pe", False
         started = time.perf_counter()
-        clamav_ready = self.clamav_engine is None or probe(self.clamav_engine)
+        # Disposable PE workers can start ML before waiting for the daemon.
+        # Cached scans need the signature version before lookup. Deferred ML
+        # must still start its timer after the probe.
+        overlap = is_pe and not self.cache_capacity and not defer_ml and self.ml_engine is not None
+        clamav_ready = overlap or probe(self.clamav_engine)
         clamav_probe_ms = (time.perf_counter() - started) * 1000
 
         started = time.perf_counter()
@@ -77,7 +81,7 @@ class StaticScanner:
         # The cache key includes every artifact version, so a rule/model change never reuses old reports.
         key = (digest, self._artifacts(), defer_ml)
         # A miss cannot reuse stale evidence, so only probe the ML assets when a cached report could be returned.
-        if clamav_ready and key in self.cache and (not is_pe or probe(self.ml_engine)):
+        if self.cache_capacity and clamav_ready and key in self.cache and (not is_pe or probe(self.ml_engine)):
             with self.cache_lock:
                 cached = self.cache.get(key)
                 if cached is not None:
@@ -96,10 +100,17 @@ class StaticScanner:
             configured.append(("lightgbm", self.ml_engine))
 
         with ThreadPoolExecutor(max_workers=3) as pool:
+            if overlap:
+                ml_future = pool.submit(self._run_engine, "lightgbm", self.ml_engine, data)
+                started = time.perf_counter()
+                clamav_ready = probe(self.clamav_engine)
+                clamav_probe_ms = (time.perf_counter() - started) * 1000
             futures = {name: pool.submit(self._run_engine, name, engine, data)
                        for name, engine in configured
                        if engine is not None and (name != "clamav" or clamav_ready)
-                       and not (defer_ml and name == "lightgbm")}
+                       and not ((defer_ml or overlap) and name == "lightgbm")}
+            if overlap:
+                futures["lightgbm"] = ml_future
             if defer_ml and use_ml:
                 futures["lightgbm"] = pool.submit(self._deferred_ml, futures.get("clamav"), data)
             # Overlap hashing on the calling thread with independent engine work.
@@ -154,7 +165,7 @@ class StaticScanner:
                                                   if item["status"] not in {"matched", "no_match", "not_applicable"}],
                             "ml_score_calibrated_probability": False,
                             "deployment_fpr_guaranteed": False}
-        if clamav_ready and all(item["status"] in CACHEABLE
+        if self.cache_capacity and clamav_ready and all(item["status"] in CACHEABLE
                                 for name, item in engines.items() if is_pe or name != "lightgbm"):
             with self.cache_lock:
                 self.cache[key] = copy.deepcopy(report)
