@@ -1,0 +1,27 @@
+title: AegisAV Textbook Sysmon - fake_kernel_dll_created
+id: fe1ae229-46cb-563c-88d8-786103f2b64f
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-465
+- course:provided_textbook#pdf-page-513
+logsource:
+  product: windows
+  service: sysmon
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith: \Windows\System32\kerne132.dll
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab01-01.exe
+  - Lab07-03.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

@@ -8,7 +8,7 @@ from threading import Event
 import time
 
 from .behavior import MAX_BYTES
-from .course_profiles import PROFILES
+from .course_profiles import SIGMA_PROFILES
 from .scan_process import ProcessScanner
 from .tasks import ScanStopped
 
@@ -17,7 +17,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input',type=Path)
     parser.add_argument('--output',type=Path,required=True,help='New private report path outside source checkout')
-    parser.add_argument("--profile", choices=PROFILES, default="public")
+    parser.add_argument("--profile", choices=SIGMA_PROFILES, default="public")
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[2]
     output=args.output.resolve()

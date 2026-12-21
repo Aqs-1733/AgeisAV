@@ -1,0 +1,50 @@
+title: AegisAV Static Features - Course_Feature_Extra1
+id: 0a0fcaf5-e1e7-5191-9ed7-258bd86d6a07
+status: experimental
+description: Non-hash static feature recognition from independently extracted literals, byte anchors and file structure.
+  Requires AegisAV static_file events; does not establish observed runtime behavior or a malware family.
+author: AegisAV course integration
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Course_Feature_Extra1
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  select_Pattern_s1:
+    Pattern_s1: present
+  select_Pattern_s2:
+    Pattern_s2: present
+  select_Pattern_s3:
+    Pattern_s3: present
+  select_Pattern_s4:
+    Pattern_s4: present
+  select_Pattern_s5:
+    Pattern_s5: present
+  select_Pattern_s6:
+    Pattern_s6: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Guard_4
+    and select_Guard_5 and ((select_Pattern_s1 and select_Pattern_s2 and select_Pattern_s3) and ((select_Pattern_s4
+    and select_Pattern_s5) or (select_Pattern_s4 and select_Pattern_s6) or (select_Pattern_s5 and select_Pattern_s6))))
+falsepositives:
+- Authorized teaching fixtures, security research and programs with the same feature combination
+level: medium
+x_aegisav:
+  feature_set: Course_Feature_Extra1
+  yara_source: rules/yara/report_candidates/report_features.yar
+  rule_kind: sample_feature
+  sample_execution: false
+  validation: unvalidated_on_real_samples
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false

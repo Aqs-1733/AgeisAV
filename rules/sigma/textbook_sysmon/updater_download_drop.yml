@@ -1,0 +1,28 @@
+title: AegisAV Textbook Sysmon - updater_download_drop
+id: 04a3a625-614c-55e6-95c4-c98431e8187c
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-469
+- course:provided_textbook#pdf-page-588
+- course:provided_textbook#pdf-page-591
+logsource:
+  product: windows
+  service: sysmon
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith: \System32\wupdmgrd.exe
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab01-04.exe
+  - Lab12-04.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

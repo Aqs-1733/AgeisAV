@@ -1,0 +1,44 @@
+title: AegisAV Textbook Runtime - Lab05-01.dll
+id: 27a6d9e3-d06e-58f3-9b6d-893a689b79ca
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. The anti-VM branch can terminate before the payload; absence of payload calls is not a clean
+  verdict.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-482
+- course:provided_textbook#pdf-page-483
+- course:provided_textbook#pdf-page-659
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|dns_query|'
+    - '|process_create|'
+  selection_arguments:
+    Arguments|contains|all:
+    - cmd.exe
+  selection_argument_variant:
+    Arguments|contains:
+    - pics.practicalmalwareanalysis.com
+    - practicalmalwareanalysis.com
+  condition: selection_apis and selection_arguments and selection_argument_variant
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab05-01.dll
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 482
+  - 483
+  - 659
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

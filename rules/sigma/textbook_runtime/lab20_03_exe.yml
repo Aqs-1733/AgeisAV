@@ -1,0 +1,43 @@
+title: AegisAV Textbook Runtime - Lab20-03.exe
+id: 17fc2eb7-9f22-51de-a237-86bfcddfa73a
+status: experimental
+description: 'Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-704
+- course:provided_textbook#pdf-page-707
+- course:provided_textbook#pdf-page-710
+- course:provided_textbook#pdf-page-711
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|file_open|'
+    - '|socket_connect|'
+    - '|socket_send|'
+    - '|socket_recv|'
+  selection_arguments:
+    Arguments|contains|all:
+    - config.dat
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab20-03.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 704
+  - 707
+  - 710
+  - 711
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

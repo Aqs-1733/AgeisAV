@@ -1,0 +1,30 @@
+title: AegisAV Textbook Sysmon - appinit_mail_module
+id: 31dbb770-fea9-58a2-a631-57f61f568540
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-560
+- course:provided_textbook#pdf-page-561
+logsource:
+  product: windows
+  service: sysmon
+  category: image_load
+detection:
+  selection:
+    Image|endswith:
+    - \OUTLOOK.EXE
+    - \MSIMN.EXE
+    - \THEBAT.EXE
+    ImageLoaded|endswith: \spoolvxx32.dll
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab11-02.dll
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

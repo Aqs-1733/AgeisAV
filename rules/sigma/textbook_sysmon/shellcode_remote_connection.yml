@@ -1,0 +1,29 @@
+title: AegisAV Textbook Sysmon - shellcode_remote_connection
+id: 40f19a80-0863-507b-9f2e-c075d9e2e2e1
+status: experimental
+description: Reference-derived non-hash behavioral indicator. Laboratory address and port only; controlled teaching
+  traffic can legitimately match.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-686
+- course:provided_textbook#pdf-page-689
+logsource:
+  product: windows
+  service: sysmon
+  category: network_connection
+detection:
+  selection:
+    DestinationIp: 192.168.200.2
+    DestinationPort: '13330'
+    Initiated: 'true'
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab19-02.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

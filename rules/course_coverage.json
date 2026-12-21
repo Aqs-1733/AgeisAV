@@ -1,0 +1,2031 @@
+{
+  "schema": 1,
+  "scope": "Previously inventoried supplied BinaryCollection (72 files) plus five course extras; all external variants are not assumed identical.",
+  "independent_accuracy_claim": false,
+  "real_sample_execution_performed": false,
+  "real_sample_testing_performed": false,
+  "static_sigma_is_runtime_evidence": false,
+  "summary": {
+    "textbook_files": 72,
+    "textbook_nonhash_yara_mapped": 72,
+    "textbook_static_sigma_mapped": 72,
+    "textbook_runtime_sigma_mapped": 72,
+    "textbook_sysmon_sigma_mapped": 37
+  },
+  "samples": [
+    {
+      "sample": "Lab10-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab10_DriverLoader"
+      ],
+      "static_sigma": [
+        "pma_feature_lab10_driverloader.yml"
+      ],
+      "runtime_sigma": [
+        "lab10_01_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "lab10_driver_load.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab10-01.sys",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab10_FirewallDriver"
+      ],
+      "static_sigma": [
+        "pma_feature_lab10_firewalldriver.yml"
+      ],
+      "runtime_sigma": [
+        "lab10_01_sys.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "lab10_driver_load.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "kernel_registry_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab10-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab10_DriverDropper"
+      ],
+      "static_sigma": [
+        "pma_feature_lab10_driverdropper.yml"
+      ],
+      "runtime_sigma": [
+        "lab10_02_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "lab10_rootkit_driver.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab10-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab07_02",
+        "PMA_Feature_Lab10_ProcessLoader"
+      ],
+      "static_sigma": [
+        "pma_feature_lab07_02.yml",
+        "pma_feature_lab10_processloader.yml"
+      ],
+      "runtime_sigma": [
+        "lab10_03_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab10-03.sys",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab10_ProcessHelper"
+      ],
+      "static_sigma": [
+        "pma_feature_lab10_processhelper.yml"
+      ],
+      "runtime_sigma": [
+        "lab10_03_sys.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "kernel_driver_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab11-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab11_GinaInstall"
+      ],
+      "static_sigma": [
+        "pma_feature_lab11_ginainstall.yml"
+      ],
+      "runtime_sigma": [
+        "lab11_01_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "gina_hijack.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "gina_credential_file.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab11-02.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab11_AppInitMail"
+      ],
+      "static_sigma": [
+        "pma_feature_lab11_appinitmail.yml"
+      ],
+      "runtime_sigma": [
+        "lab11_02_dll.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "appinit_mail_hook.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "appinit_mail_module.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab11-02.ini",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab11_Config"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab11_config.yml"
+      ],
+      "runtime_sigma": [
+        "lab11_02_ini.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab11-03.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab11_KeylogDll"
+      ],
+      "static_sigma": [
+        "pma_feature_lab11_keylogdll.yml"
+      ],
+      "runtime_sigma": [
+        "lab11_03_dll.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "cisvc_keylog_output.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab11-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab11_CisvcPatch"
+      ],
+      "static_sigma": [
+        "pma_feature_lab11_cisvcpatch.yml"
+      ],
+      "runtime_sigma": [
+        "lab11_03_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "cisvc_keylog_drop.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab12-01.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab12_MessageDll"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab12_messagedll.yml"
+      ],
+      "runtime_sigma": [
+        "lab12_01_dll.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_gui_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab12-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab12_RemoteInjector"
+      ],
+      "static_sigma": [
+        "pma_feature_lab12_remoteinjector.yml"
+      ],
+      "runtime_sigma": [
+        "lab12_01_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "explorer_remote_thread.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab12-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Hollowing_EncodedFixture"
+      ],
+      "static_sigma": [
+        "pma_feature_hollowing_encodedfixture.yml"
+      ],
+      "runtime_sigma": [
+        "lab12_02_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "pma_keylog_file.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "svchost_image_replaced.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab12-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab12_Keylogger"
+      ],
+      "static_sigma": [
+        "pma_feature_lab12_keylogger.yml"
+      ],
+      "runtime_sigma": [
+        "lab12_03_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "pma_keylog_file.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab12-04.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab01_04",
+        "PMA_Feature_Lab12_Updater"
+      ],
+      "static_sigma": [
+        "pma_feature_lab01_04.yml",
+        "pma_feature_lab12_updater.yml"
+      ],
+      "runtime_sigma": [
+        "lab12_04_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "updater_download_drop.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab13-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab13_XorConfig"
+      ],
+      "static_sigma": [
+        "pma_feature_lab13_xorconfig.yml"
+      ],
+      "runtime_sigma": [
+        "lab13_01_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab13-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Fingerprint_Lab13_BitmapCipher"
+      ],
+      "static_sigma": [
+        "pma_fingerprint_lab13_bitmapcipher.yml"
+      ],
+      "runtime_sigma": [
+        "lab13_02_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab13-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab13_RemoteShell"
+      ],
+      "static_sigma": [
+        "pma_feature_lab13_remoteshell.yml"
+      ],
+      "runtime_sigma": [
+        "lab13_03_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab14-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab14_PngDownloader"
+      ],
+      "static_sigma": [
+        "pma_feature_lab14_pngdownloader.yml"
+      ],
+      "runtime_sigma": [
+        "lab14_01_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab14-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab14_TenfourPipe"
+      ],
+      "static_sigma": [
+        "pma_feature_lab14_tenfourpipe.yml"
+      ],
+      "runtime_sigma": [
+        "lab14_02_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab14-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab14_Autobat"
+      ],
+      "static_sigma": [
+        "pma_feature_lab14_autobat.yml"
+      ],
+      "runtime_sigma": [
+        "lab14_03_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "autobat_write.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab15-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab15_BranchPuzzle"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab15_branchpuzzle.yml"
+      ],
+      "runtime_sigma": [
+        "lab15_01_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab15-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab15_BambooBranch"
+      ],
+      "static_sigma": [
+        "pma_feature_lab15_bamboobranch.yml"
+      ],
+      "runtime_sigma": [
+        "lab15_02_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab15-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload_hidden_downloader",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab15_ProcessViewer",
+        "PMA_Feature_Lab15_HiddenDownloader"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab15_processviewer.yml",
+        "pma_feature_lab15_hiddendownloader.yml"
+      ],
+      "runtime_sigma": [
+        "lab15_03_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab16-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab09_XPSService"
+      ],
+      "static_sigma": [
+        "pma_feature_lab09_xpsservice.yml"
+      ],
+      "runtime_sigma": [
+        "lab16_01_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "xps_configuration.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab16-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab16_TlsPuzzle"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab16_tlspuzzle.yml"
+      ],
+      "runtime_sigma": [
+        "lab16_02_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab16-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Fingerprint_Lab16_TimingClient"
+      ],
+      "static_sigma": [
+        "pma_fingerprint_lab16_timingclient.yml"
+      ],
+      "runtime_sigma": [
+        "lab16_03_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "findAntiVM.py",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_IDA_AntiVmHelper"
+      ],
+      "static_sigma": [
+        "pma_artifact_ida_antivmhelper.yml"
+      ],
+      "runtime_sigma": [
+        "findantivm_py.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "ida_python_function_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab17-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab07_01"
+      ],
+      "static_sigma": [
+        "pma_feature_lab07_01.yml"
+      ],
+      "runtime_sigma": [
+        "lab17_01_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "malservice_imagepath.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab17-02.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_RDO_ConfigAgent"
+      ],
+      "static_sigma": [
+        "pma_feature_rdo_configagent.yml"
+      ],
+      "runtime_sigma": [
+        "lab17_02_dll.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "rdo_dns.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab17-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Hollowing_EncodedFixture"
+      ],
+      "static_sigma": [
+        "pma_feature_hollowing_encodedfixture.yml"
+      ],
+      "runtime_sigma": [
+        "lab17_03_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "pma_keylog_file.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "svchost_image_replaced.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab18-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Fingerprint_Lab18_UPXFixture"
+      ],
+      "static_sigma": [
+        "pma_fingerprint_lab18_upxfixture.yml"
+      ],
+      "runtime_sigma": [
+        "lab18_01_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab18-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab01_03_FSG"
+      ],
+      "static_sigma": [
+        "pma_feature_lab01_03_fsg.yml"
+      ],
+      "runtime_sigma": [
+        "lab18_02_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "api_and_com_navigation_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab18-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Fingerprint_Lab18_PECFixture"
+      ],
+      "static_sigma": [
+        "pma_fingerprint_lab18_pecfixture.yml"
+      ],
+      "runtime_sigma": [
+        "lab18_03_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab18-04.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Fingerprint_Lab18_ASPFixture"
+      ],
+      "static_sigma": [
+        "pma_fingerprint_lab18_aspfixture.yml"
+      ],
+      "runtime_sigma": [
+        "lab18_04_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "xps_configuration.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab18_05.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Fingerprint_Lab18_NonstandardFixture"
+      ],
+      "static_sigma": [
+        "pma_fingerprint_lab18_nonstandardfixture.yml"
+      ],
+      "runtime_sigma": [
+        "lab18_05_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "malservice_imagepath.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab19-01.bin",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Fingerprint_Lab19_EncodedShellcode"
+      ],
+      "static_sigma": [
+        "pma_fingerprint_lab19_encodedshellcode.yml"
+      ],
+      "runtime_sigma": [
+        "lab19_01_bin.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab19-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab19_InjectorDiagnostics"
+      ],
+      "static_sigma": [
+        "pma_feature_lab19_injectordiagnostics.yml"
+      ],
+      "runtime_sigma": [
+        "lab19_02_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "shellcode_remote_connection.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab19-03.pdf",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab19_PrintfPdf"
+      ],
+      "static_sigma": [
+        "pma_feature_lab19_printfpdf.yml"
+      ],
+      "runtime_sigma": [
+        "lab19_03_pdf.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab19-03_sc.bin",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Fingerprint_Lab19_RawShellcode"
+      ],
+      "static_sigma": [
+        "pma_fingerprint_lab19_rawshellcode.yml"
+      ],
+      "runtime_sigma": [
+        "lab19_03_sc_bin.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "shellcode_launcher.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab19_ShellcodeLauncher"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab19_shellcodelauncher.yml"
+      ],
+      "runtime_sigma": [
+        "shellcode_launcher_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab01-01.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab01_01_DLL",
+        "PMA_Feature_Lab07_03_DLL"
+      ],
+      "static_sigma": [
+        "pma_feature_lab01_01_dll.yml",
+        "pma_feature_lab07_03_dll.yml"
+      ],
+      "runtime_sigma": [
+        "lab01_01_dll.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "fake_kernel_dll_loaded.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab01-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab01_01_EXE",
+        "PMA_Feature_Lab07_03_EXE"
+      ],
+      "static_sigma": [
+        "pma_feature_lab01_01_exe.yml",
+        "pma_feature_lab07_03_exe.yml"
+      ],
+      "runtime_sigma": [
+        "lab01_01_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "report_candidates",
+          "file": "lab07_03_file.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "fake_kernel_dll_created.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab01-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab01_02_UPX",
+        "PMA_Fingerprint_Lab01_UPXFixture"
+      ],
+      "static_sigma": [
+        "pma_feature_lab01_02_upx.yml",
+        "pma_fingerprint_lab01_upxfixture.yml"
+      ],
+      "runtime_sigma": [
+        "lab01_02_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "malservice_imagepath.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab01-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab01_03_FSG"
+      ],
+      "static_sigma": [
+        "pma_feature_lab01_03_fsg.yml"
+      ],
+      "runtime_sigma": [
+        "lab01_03_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "api_and_com_navigation_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab01-04.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab01_04",
+        "PMA_Feature_Lab12_Updater"
+      ],
+      "static_sigma": [
+        "pma_feature_lab01_04.yml",
+        "pma_feature_lab12_updater.yml"
+      ],
+      "runtime_sigma": [
+        "lab01_04_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "updater_download_drop.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "config.dat",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab20_Config"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab20_config.yml"
+      ],
+      "runtime_sigma": [
+        "config_dat.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab20-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab20_CppDownloader"
+      ],
+      "static_sigma": [
+        "pma_feature_lab20_cppdownloader.yml"
+      ],
+      "runtime_sigma": [
+        "lab20_01_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab20-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab20_FtpCollector"
+      ],
+      "static_sigma": [
+        "pma_feature_lab20_ftpcollector.yml"
+      ],
+      "runtime_sigma": [
+        "lab20_02_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab20-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab20_HttpClient"
+      ],
+      "static_sigma": [
+        "pma_feature_lab20_httpclient.yml"
+      ],
+      "runtime_sigma": [
+        "lab20_03_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab21-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Fingerprint_Lab21_MixedClient"
+      ],
+      "static_sigma": [
+        "pma_fingerprint_lab21_mixedclient.yml"
+      ],
+      "runtime_sigma": [
+        "lab21_01_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab21-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab12_MessageDll",
+        "PMA_Feature_Lab21_Wow64Injector"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab12_messagedll.yml",
+        "pma_feature_lab21_wow64injector.yml"
+      ],
+      "runtime_sigma": [
+        "lab21_02_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "explorer_remote_thread.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab03-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab03_01"
+      ],
+      "static_sigma": [
+        "pma_feature_lab03_01.yml"
+      ],
+      "runtime_sigma": [
+        "lab03_01_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "report_candidates",
+          "file": "lab03_01_file.yml"
+        },
+        {
+          "directory": "report_candidates",
+          "file": "lab03_01_run.yml"
+        },
+        {
+          "directory": "report_candidates",
+          "file": "lab03_01_dns.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab03-02.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab03_02"
+      ],
+      "static_sigma": [
+        "pma_feature_lab03_02.yml"
+      ],
+      "runtime_sigma": [
+        "lab03_02_dll.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "report_candidates",
+          "file": "lab03_02_service.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab03-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Hollowing_EncodedFixture"
+      ],
+      "static_sigma": [
+        "pma_feature_hollowing_encodedfixture.yml"
+      ],
+      "runtime_sigma": [
+        "lab03_03_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "report_candidates",
+          "file": "lab03_03_child.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "pma_keylog_file.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "svchost_image_replaced.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab03-04.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab09_XPSService"
+      ],
+      "static_sigma": [
+        "pma_feature_lab09_xpsservice.yml"
+      ],
+      "runtime_sigma": [
+        "lab03_04_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "report_candidates",
+          "file": "lab03_04_delete_intent.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "xps_configuration.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab05-01.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_RDO_ConfigAgent"
+      ],
+      "static_sigma": [
+        "pma_feature_rdo_configagent.yml"
+      ],
+      "runtime_sigma": [
+        "lab05_01_dll.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "rdo_dns.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab05-01.py",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_IDA_DecodeHelper"
+      ],
+      "static_sigma": [
+        "pma_artifact_ida_decodehelper.yml"
+      ],
+      "runtime_sigma": [
+        "lab05_01_py.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "ida_python_function_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab06-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab06_Connectivity"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab06_connectivity.yml"
+      ],
+      "runtime_sigma": [
+        "lab06_01_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab06-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab06_Connectivity",
+        "PMA_Feature_Lab06_CommandPage"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab06_connectivity.yml",
+        "pma_feature_lab06_commandpage.yml"
+      ],
+      "runtime_sigma": [
+        "lab06_02_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab06-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab06_Connectivity",
+        "PMA_Feature_Lab06_CommandPage"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab06_connectivity.yml",
+        "pma_feature_lab06_commandpage.yml"
+      ],
+      "runtime_sigma": [
+        "lab06_03_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "cc_run_value.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab06-04.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab06_Connectivity",
+        "PMA_Feature_Lab06_CommandPage"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab06_connectivity.yml",
+        "pma_feature_lab06_commandpage.yml"
+      ],
+      "runtime_sigma": [
+        "lab06_04_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "cc_run_value.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab07-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab07_02"
+      ],
+      "static_sigma": [
+        "pma_feature_lab07_02.yml"
+      ],
+      "runtime_sigma": [
+        "lab07_02_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "api_and_com_navigation_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab07-03.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab01_01_DLL",
+        "PMA_Feature_Lab07_03_DLL"
+      ],
+      "static_sigma": [
+        "pma_feature_lab01_01_dll.yml",
+        "pma_feature_lab07_03_dll.yml"
+      ],
+      "runtime_sigma": [
+        "lab07_03_dll.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "fake_kernel_dll_loaded.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab07-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab01_01_EXE",
+        "PMA_Feature_Lab07_03_EXE"
+      ],
+      "static_sigma": [
+        "pma_feature_lab01_01_exe.yml",
+        "pma_feature_lab07_03_exe.yml"
+      ],
+      "runtime_sigma": [
+        "lab07_03_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "report_candidates",
+          "file": "lab07_03_file.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "fake_kernel_dll_created.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab07_01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab07_01"
+      ],
+      "static_sigma": [
+        "pma_feature_lab07_01.yml"
+      ],
+      "runtime_sigma": [
+        "lab07_01_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "malservice_imagepath.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "DLL1.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab09_HelperChain"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab09_helperchain.yml"
+      ],
+      "runtime_sigma": [
+        "dll1_dll.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "DLL2.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab09_HelperChain"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab09_helperchain.yml"
+      ],
+      "runtime_sigma": [
+        "dll2_dll.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "DLL3.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "nonhash_yara": [
+        "PMA_Artifact_Lab09_HelperChain"
+      ],
+      "static_sigma": [
+        "pma_artifact_lab09_helperchain.yml"
+      ],
+      "runtime_sigma": [
+        "dll3_dll.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "lab09_dll3_load.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "teaching_dll_export_call_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab09-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab09_XPSService"
+      ],
+      "static_sigma": [
+        "pma_feature_lab09_xpsservice.yml"
+      ],
+      "runtime_sigma": [
+        "lab09_01_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "xps_configuration.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab09-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Fingerprint_Lab09_EncodedClient"
+      ],
+      "static_sigma": [
+        "pma_fingerprint_lab09_encodedclient.yml"
+      ],
+      "runtime_sigma": [
+        "lab09_02_exe.yml"
+      ],
+      "sysmon_sigma": [],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "Lab09-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "nonhash_yara": [
+        "PMA_Feature_Lab09_DllJob"
+      ],
+      "static_sigma": [
+        "pma_feature_lab09_dlljob.yml"
+      ],
+      "runtime_sigma": [
+        "lab09_03_exe.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "textbook_sysmon",
+          "file": "lab09_dll3_load.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "1-WannaCrypt0r",
+      "scope_group": "five_extra",
+      "role": "course_extra_sample",
+      "nonhash_yara": [
+        "Course_Feature_Extra1"
+      ],
+      "static_sigma": [
+        "course_feature_extra1.yml"
+      ],
+      "runtime_sigma": [],
+      "sysmon_sigma": [
+        {
+          "directory": "course",
+          "file": "file_event_wannacryptor_components.yml"
+        }
+      ],
+      "required_runtime_sensors": [],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "2-hrtg",
+      "scope_group": "five_extra",
+      "role": "course_extra_sample",
+      "nonhash_yara": [
+        "Course_Feature_Extra2_Hrtg"
+      ],
+      "static_sigma": [
+        "course_feature_extra2_hrtg.yml"
+      ],
+      "runtime_sigma": [
+        "2_hrtg.yml"
+      ],
+      "sysmon_sigma": [
+        {
+          "directory": "course",
+          "file": "registry_set_shared_restrictive_policies.yml"
+        },
+        {
+          "directory": "course",
+          "file": "proc_creation_shared_forced_taskkill.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "hrtg_system32_ownership_attempt.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "hrtg_system32_acl_attempt.yml"
+        },
+        {
+          "directory": "textbook_sysmon",
+          "file": "hrtg_system32_delete_attempt.yml"
+        }
+      ],
+      "required_runtime_sensors": [
+        "user_mode_api_trace"
+      ],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "3-BUG32",
+      "scope_group": "five_extra",
+      "role": "course_extra_sample",
+      "nonhash_yara": [
+        "Course_Feature_Extra3"
+      ],
+      "static_sigma": [
+        "course_feature_extra3.yml"
+      ],
+      "runtime_sigma": [],
+      "sysmon_sigma": [
+        {
+          "directory": "course",
+          "file": "file_event_bug32_components.yml"
+        },
+        {
+          "directory": "course",
+          "file": "registry_set_bug32_winlogon_shell.yml"
+        },
+        {
+          "directory": "course",
+          "file": "registry_set_shared_restrictive_policies.yml"
+        },
+        {
+          "directory": "course",
+          "file": "proc_creation_shared_forced_taskkill.yml"
+        },
+        {
+          "directory": "course",
+          "file": "proc_creation_bug32_bossdamajor_scripts.yml"
+        }
+      ],
+      "required_runtime_sensors": [],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "4-yhzll",
+      "scope_group": "five_extra",
+      "role": "course_extra_sample",
+      "nonhash_yara": [
+        "Course_Feature_Extra4"
+      ],
+      "static_sigma": [
+        "course_feature_extra4.yml"
+      ],
+      "runtime_sigma": [],
+      "sysmon_sigma": [
+        {
+          "directory": "course",
+          "file": "file_event_yhzll_syste2.yml"
+        },
+        {
+          "directory": "course",
+          "file": "registry_set_yhzll_syste2_run.yml"
+        },
+        {
+          "directory": "course",
+          "file": "proc_creation_shared_forced_taskkill.yml"
+        }
+      ],
+      "required_runtime_sensors": [],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    },
+    {
+      "sample": "5-BossDaMajor",
+      "scope_group": "five_extra",
+      "role": "course_extra_sample",
+      "nonhash_yara": [
+        "Course_Feature_Extra5"
+      ],
+      "static_sigma": [
+        "course_feature_extra5.yml"
+      ],
+      "runtime_sigma": [],
+      "sysmon_sigma": [
+        {
+          "directory": "course",
+          "file": "file_event_bossdamajor_components.yml"
+        },
+        {
+          "directory": "course",
+          "file": "registry_set_bossdamajor_winlogon_shell.yml"
+        },
+        {
+          "directory": "course",
+          "file": "registry_set_shared_restrictive_policies.yml"
+        },
+        {
+          "directory": "course",
+          "file": "proc_creation_shared_forced_taskkill.yml"
+        },
+        {
+          "directory": "course",
+          "file": "proc_creation_bug32_bossdamajor_scripts.yml"
+        }
+      ],
+      "required_runtime_sensors": [],
+      "real_sample_validation": "deferred_by_user",
+      "reference_based_behavior_rule_only": true,
+      "nonhash_gap": [],
+      "runtime_gap": []
+    }
+  ]
+}

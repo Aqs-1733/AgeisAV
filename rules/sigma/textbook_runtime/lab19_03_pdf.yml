@@ -1,0 +1,49 @@
+title: AegisAV Textbook Runtime - Lab19-03.pdf
+id: f3e8a97f-700a-5134-b362-786e16aa0e9b
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Embedded shellcode drops and starts a bundled executable and document. Requires reader/harness
+  API trace; not PDF text parsing.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-690
+- course:provided_textbook#pdf-page-691
+- course:provided_textbook#pdf-page-695
+- course:provided_textbook#pdf-page-697
+- course:provided_textbook#pdf-page-698
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|gettemppatha|'
+    - '|setcurrentdirectorya|'
+    - '|file_open|'
+    - '|file_write|'
+    - '|process_create|'
+    - '|shellexecutea|'
+  selection_argument_variant:
+    Arguments|contains:
+    - .exe
+    - .pdf
+  condition: selection_apis and selection_argument_variant
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab19-03.pdf
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 690
+  - 691
+  - 695
+  - 697
+  - 698
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

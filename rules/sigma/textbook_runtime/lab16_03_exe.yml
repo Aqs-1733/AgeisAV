@@ -1,0 +1,40 @@
+title: AegisAV Textbook Runtime - Lab16-03.exe
+id: e8e08d66-da5b-52ae-9364-543af26b4a38
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Timing checks can suppress the shell branch; incomplete trace does not prove absence.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-651
+- course:provided_textbook#pdf-page-652
+- course:provided_textbook#pdf-page-653
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|queryperformancecounter|'
+    - '|socket_connect|'
+    - '|process_create|'
+  selection_arguments:
+    Arguments|contains|all:
+    - cmd
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab16-03.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 651
+  - 652
+  - 653
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

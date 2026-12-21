@@ -1,0 +1,40 @@
+title: AegisAV Textbook Runtime - Lab16-02.exe
+id: 19ef756c-42c4-5230-b495-717bc25a111d
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Anti-debug teaching puzzle. Termination and branch behavior vary; no malware classification
+  from debugger detection alone.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-647
+- course:provided_textbook#pdf-page-648
+- course:provided_textbook#pdf-page-649
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|window_find|'
+    - '|debug_output|'
+  selection_arguments:
+    Arguments|contains|all:
+    - OLLYDBG
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: informational
+x_aegisav:
+  samples:
+  - Lab16-02.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 647
+  - 648
+  - 649
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

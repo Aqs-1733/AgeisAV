@@ -1,0 +1,30 @@
+title: AegisAV Textbook Sysmon - rdo_dns
+id: ffc230a7-af38-5fa9-9daf-959d739f067b
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-482
+- course:provided_textbook#pdf-page-483
+logsource:
+  product: windows
+  service: sysmon
+  category: dns_query
+detection:
+  selection:
+    Image|endswith:
+    - \rundll32.exe
+    - \svchost.exe
+    QueryName: pics.practicalmalwareanalysis.com
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab05-01.dll
+  - Lab17-02.dll
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

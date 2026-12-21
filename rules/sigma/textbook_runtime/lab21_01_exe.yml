@@ -1,0 +1,40 @@
+title: AegisAV Textbook Runtime - Lab21-01.exe
+id: 9cef61cd-9e83-541d-a092-c4adb0bb0c48
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Documented jzm.exe launch-name gate can suppress payload. Detection does not use the submitted
+  filename.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-712
+- course:provided_textbook#pdf-page-714
+- course:provided_textbook#pdf-page-715
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|socket_connect|'
+    - '|process_create|'
+  selection_arguments:
+    Arguments|contains|all:
+    - cmd
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab21-01.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 712
+  - 714
+  - 715
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

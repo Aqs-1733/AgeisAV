@@ -182,5 +182,41 @@
     "basis": "project-authored combination from reported behavior or documented API roles; not copied upstream rule",
     "limitations": "JScript ActiveX API constellation; no execution semantics or malicious-intent claim",
     "enabled_by_default": false
+  },
+  {
+    "rule_id": "PMA_Feature_Lab15_HiddenDownloader",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Hidden downloader behind a teaching process viewer; UI recognition alone does not establish safety",
+    "author": "AegisAV course integration",
+    "source": "course:provided_textbook#pdf-pages-639-640",
+    "version": "1.0.0",
+    "confidence": "reference-derived candidate; actual original-byte and representative benign validation pending",
+    "scope": "Textbook Lab15-03 PE constellation, not all process viewers",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "Lab15-03.exe"
+    ],
+    "enabled_by_default": false
+  },
+  {
+    "rule_id": "Course_Feature_Extra2_Hrtg",
+    "family": "Course",
+    "feature_type": "Feature",
+    "description": "Report-derived GUI project identity, author URL, destructive-command cluster and registry API; non-hash candidate",
+    "author": "AegisAV course integration",
+    "source": "course:user_sigma_report#pdf-pages-6,35-37",
+    "version": "1.0.0",
+    "confidence": "report screenshot based; original bytes and representative benign validation pending",
+    "scope": "2-hrtg project feature recognition; approximately 39.84 MiB original requires the existing large-file mode",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "samples": [
+      "2-hrtg"
+    ],
+    "enabled_by_default": false,
+    "required_large_file_mode": true,
+    "original_sample_validation": "pending"
   }
 ]

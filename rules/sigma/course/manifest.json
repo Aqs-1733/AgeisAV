@@ -155,10 +155,12 @@
       "kind": "shared_behavior",
       "samples": [
         "3-BUG32",
-        "5-BossDaMajor"
+        "5-BossDaMajor",
+        "2-hrtg"
       ],
       "license": "course-authored; redistribution license not declared",
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "additional_evidence": "course:user_sigma_report#pdf-pages-60-63; shared activity in the reported session, no exclusive sample attribution"
     },
     {
       "file": "proc_creation_shared_forced_taskkill.yml",
@@ -169,10 +171,12 @@
       "samples": [
         "3-BUG32",
         "4-yhzll",
-        "5-BossDaMajor"
+        "5-BossDaMajor",
+        "2-hrtg"
       ],
       "license": "course-authored; redistribution license not declared",
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "additional_evidence": "course:user_sigma_report#pdf-pages-60-63; shared activity in the reported session, no exclusive sample attribution"
     },
     {
       "file": "proc_creation_bug32_bossdamajor_scripts.yml",

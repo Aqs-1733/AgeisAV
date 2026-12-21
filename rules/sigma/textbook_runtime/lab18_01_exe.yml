@@ -1,0 +1,37 @@
+title: AegisAV Textbook Runtime - Lab18-01.exe
+id: 539b4a46-85f5-58c6-a805-a5ab5eb2e785
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. The reference identifies the unpacked payload as Lab14-01, not the service-creation sample.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-671
+- course:provided_textbook#pdf-page-672
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|http_fetch|'
+  selection_arguments:
+    Arguments|contains|all:
+    - practicalmalwareanalysis.com/
+    - .png
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab18-01.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 671
+  - 672
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

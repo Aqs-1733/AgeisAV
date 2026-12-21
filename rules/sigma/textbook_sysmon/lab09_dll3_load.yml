@@ -1,0 +1,28 @@
+title: AegisAV Textbook Sysmon - lab09_dll3_load
+id: 092f3f45-806e-5e3b-99f2-56ddb9ebd33f
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-532
+- course:provided_textbook#pdf-page-533
+logsource:
+  product: windows
+  service: sysmon
+  category: image_load
+detection:
+  selection:
+    Image|endswith: \Lab09-03.exe
+    ImageLoaded|endswith: \DLL3.dll
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab09-03.exe
+  - DLL3.dll
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

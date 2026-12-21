@@ -1,0 +1,41 @@
+title: AegisAV Static Features - PMA_Artifact_IDA_AntiVmHelper
+id: b17378b9-bf0a-5c55-8789-f6d9dfa38942
+status: experimental
+description: Non-hash static feature recognition from independently extracted literals, byte anchors and file structure.
+  Requires AegisAV static_file events; does not establish observed runtime behavior or a malware family.
+author: AegisAV course integration
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: PMA_Artifact_IDA_AntiVmHelper
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Pattern_g0_0:
+    Pattern_g0_0: present
+  select_Pattern_g1_0:
+    Pattern_g1_0: present
+  select_Pattern_g2_0:
+    Pattern_g2_0: present
+  select_Pattern_g3_0:
+    Pattern_g3_0: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Pattern_g0_0
+    and select_Pattern_g1_0 and select_Pattern_g2_0 and select_Pattern_g3_0)
+falsepositives:
+- Authorized teaching fixtures, security research and programs with the same feature combination
+level: informational
+x_aegisav:
+  feature_set: PMA_Artifact_IDA_AntiVmHelper
+  yara_source: rules/yara/course/textbook_complete.yar
+  rule_kind: analysis_helper
+  sample_execution: false
+  validation: unvalidated_on_real_samples
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false

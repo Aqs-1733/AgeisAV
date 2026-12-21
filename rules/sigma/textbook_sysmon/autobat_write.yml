@@ -1,0 +1,26 @@
+title: AegisAV Textbook Sysmon - autobat_write
+id: ac4269c5-cb3f-5fd3-a2e6-50e5dcb1a1c4
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-627
+- course:provided_textbook#pdf-page-628
+logsource:
+  product: windows
+  service: sysmon
+  category: file_event
+detection:
+  selection:
+    TargetFilename: C:\autobat.exe
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab14-03.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

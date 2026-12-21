@@ -1,0 +1,34 @@
+title: AegisAV Textbook Runtime - findAntiVM.py
+id: 7746222c-95f9-5327-9228-37f9185eb126
+status: experimental
+description: 'Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-656
+- course:provided_textbook#pdf-page-657
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|ida_mnemonic|'
+    - '|ida_set_color|'
+  condition: selection_apis
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: informational
+x_aegisav:
+  samples:
+  - findAntiVM.py
+  required_sensor: ida_python_function_trace
+  reference_pages:
+  - 656
+  - 657
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

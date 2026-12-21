@@ -1,6 +1,6 @@
 """Bounded offline Sysmon evidence. Log text is data, never executable input."""
 from collections import Counter
-from .course_profiles import extra_dirs, profile
+from .course_profiles import sigma_dirs, sigma_profile
 from datetime import datetime, timezone
 import fnmatch
 import hashlib
@@ -14,7 +14,9 @@ from . import rule_cache
 MAX_BYTES = 4*1024**2
 MAX_EVENTS = 1000
 RULE_ROOT = Path(__file__).resolve().parents[2]/'rules/sigma'
-RULE_EVENTS = {'process_creation': 1, 'image_load': 7, 'file_event': 11, 'registry_set': 13, 'dns_query': 22}
+RULE_EVENTS = {'process_creation': 1, 'network_connection': 3, 'driver_load': 6, 'image_load': 7,
+               'create_remote_thread': 8, 'process_access': 10, 'file_event': 11, 'registry_set': 13,
+               'pipe_created': 17, 'dns_query': 22, 'process_tampering': 25}
 
 def event_for_rule(rule):
     source = rule.get('logsource', {})
@@ -25,13 +27,17 @@ def event_for_rule(rule):
     category=source.get('category')
     return RULE_EVENTS.get(category) if isinstance(category,str) else None
 
-KINDS = {1:'process_create', 3:'network', 5:'process_end', 7:'image_load', 11:'file', 12:'registry',
-         13:'registry', 14:'registry', 22:'dns', 23:'file', 26:'file', 255:'sensor_error'}
+KINDS = {1:'process_create', 3:'network', 5:'process_end', 6:'driver_load', 7:'image_load', 8:'remote_thread',
+         10:'process_access', 11:'file', 12:'registry', 13:'registry', 14:'registry', 17:'pipe',
+         22:'dns', 23:'file', 25:'process_tampering', 26:'file', 255:'sensor_error'}
 REQUIRED = {1:['ProcessGuid','ProcessId','Image','CommandLine'], 3:['ProcessGuid','ProcessId','DestinationIp'],
             5:['ProcessGuid','ProcessId'], 7:['ProcessGuid','Image','ImageLoaded','Hashes'], 11:['ProcessGuid','TargetFilename'],
             12:['ProcessGuid','TargetObject'], 13:['ProcessGuid','TargetObject'],
             14:['ProcessGuid','TargetObject'], 22:['ProcessGuid','QueryName'],
-            23:['ProcessGuid','TargetFilename'], 26:['ProcessGuid','TargetFilename']}
+            23:['ProcessGuid','TargetFilename'], 26:['ProcessGuid','TargetFilename'],
+            6:['ImageLoaded'], 8:['SourceProcessGuid','SourceImage','TargetImage'],
+            10:['SourceProcessGuid','SourceImage','TargetImage','GrantedAccess'],
+            17:['ProcessGuid','Image','PipeName'], 25:['ProcessGuid','Image','Type']}
 SIGMA_EVENT_IDS = {category: (identity,) for category, identity in RULE_EVENTS.items()}
 
 
@@ -46,7 +52,7 @@ def timestamp(value):
 
 
 def load_rules(root=RULE_ROOT, rule_profile="public"):
-    rules = [r for directory in (root, *extra_dirs(root, rule_profile)) for r in _load_directory(directory)]
+    rules = [r for directory in (root, *sigma_dirs(root, rule_profile)) for r in _load_directory(directory)]
     ids = [r["id"] for r in rules]
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate Sigma rule ID")
@@ -310,7 +316,7 @@ def correlate(events):
 
 
 def analyze(data, rules=None, rule_profile="public"):
-    selected_profile = profile(rule_profile)
+    selected_profile = sigma_profile(rule_profile)
     rows, source_format = parse(data)
     events=[]; errors=[]; normalized_bytes=0
     for index,row in enumerate(rows):

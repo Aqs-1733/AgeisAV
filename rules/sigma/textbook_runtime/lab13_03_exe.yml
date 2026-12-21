@@ -1,0 +1,41 @@
+title: AegisAV Textbook Runtime - Lab13-03.exe
+id: 829312c8-a5f3-5a33-8ffc-85fba416cc9d
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Networked pipe-backed command shell; command arguments and APIs must be present in the same
+  process trace.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-607
+- course:provided_textbook#pdf-page-608
+- course:provided_textbook#pdf-page-609
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|pipe_create|'
+    - '|socket_connect|'
+    - '|process_create|'
+  selection_arguments:
+    Arguments|contains|all:
+    - cmd
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab13-03.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 607
+  - 608
+  - 609
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

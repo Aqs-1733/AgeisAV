@@ -1,0 +1,1167 @@
+{
+  "schema": 1,
+  "version": "textbook-runtime-sigma-v1",
+  "license": "project authored; private course use",
+  "sample_execution": false,
+  "rules": [
+    {
+      "file": "lab01_01_exe.yml",
+      "sha256": "e0c977bbaf881fcbda307e74beef9242330f532285a2bf1abc5b05d411665344",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab01-01.exe"
+      ],
+      "reference_pages": [
+        465,
+        466,
+        513
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab07_03_exe.yml",
+      "sha256": "b10d2c98915d91c4a9fade3c0d5f9a135b89debfd76bf29b618fca8aee8ba609",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab07-03.exe"
+      ],
+      "reference_pages": [
+        465,
+        466,
+        513
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab01_01_dll.yml",
+      "sha256": "b35e3814b828ef6019dc511812423d5ed6ea74c0933f55d095b346d37ff08122",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab01-01.dll"
+      ],
+      "reference_pages": [
+        465,
+        514,
+        515
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab07_03_dll.yml",
+      "sha256": "8aa19b0d5513165239fc94b344a50ae71e4f02b175e1aae2553b3bf034186c11",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab07-03.dll"
+      ],
+      "reference_pages": [
+        465,
+        514,
+        515
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab01_02_exe.yml",
+      "sha256": "f9840ad0f4aec40dc052b8916a27b8074cca0b509b1c1b77c9bf0f49ac3dfa57",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab01-02.exe"
+      ],
+      "reference_pages": [
+        467,
+        508,
+        656
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab07_01_exe.yml",
+      "sha256": "6c70ee1468303f222a24561eb86c13dc3fea7091dd1d045fe538019e5b075b17",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab07_01.exe"
+      ],
+      "reference_pages": [
+        467,
+        508,
+        656
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab17_01_exe.yml",
+      "sha256": "5af3a73e385936cc9a216f1eb7b61ea8d4e1e5ac47c57f7cc3d8b3668110aea7",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab17-01.exe"
+      ],
+      "reference_pages": [
+        467,
+        508,
+        656
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab01_03_exe.yml",
+      "sha256": "4f52b686116964bd718c4d1e6348eb2c2e9b59da4c040ed8cf6e995297533a28",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab01-03.exe"
+      ],
+      "reference_pages": [
+        468,
+        510,
+        672
+      ],
+      "required_sensor": "api_and_com_navigation_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab07_02_exe.yml",
+      "sha256": "aa0f287f228e09a6b9f67305535e9a38468e8e0bc18625c4b0fee8d51ddc846e",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab07-02.exe"
+      ],
+      "reference_pages": [
+        468,
+        510,
+        672
+      ],
+      "required_sensor": "api_and_com_navigation_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab18_02_exe.yml",
+      "sha256": "590f2e9782ed516ecc2c0843c5ede54d8ddddb397562377fef89974beabb1562",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab18-02.exe"
+      ],
+      "reference_pages": [
+        468,
+        510,
+        672
+      ],
+      "required_sensor": "api_and_com_navigation_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab01_04_exe.yml",
+      "sha256": "136c29c81cbad0893054bf039e2e46bf4db797d988a47999de41ba5089288036",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab01-04.exe"
+      ],
+      "reference_pages": [
+        469,
+        588,
+        591
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab12_04_exe.yml",
+      "sha256": "dec7bbeec05197bbd95c2d0dc8771611a3e51eca134e29f9ea477a3acd3177be",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab12-04.exe"
+      ],
+      "reference_pages": [
+        469,
+        588,
+        591
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab03_01_exe.yml",
+      "sha256": "c6fe4d7212d329f259d83cc825916a741ca194fc8a134f81be5ce38920ba0ab8",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab03-01.exe"
+      ],
+      "reference_pages": [
+        470,
+        471,
+        473
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab03_02_dll.yml",
+      "sha256": "6f42d455eb62c6057d2d4e9c1e9cf38ccc99bda5bb876c059abae0d3afa9c7cd",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab03-02.dll"
+      ],
+      "reference_pages": [
+        473,
+        474,
+        477
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab03_03_exe.yml",
+      "sha256": "bf3dc96c7383d16c3a1ff6f368bf0e759178a9d2795ccedbd7515dc269b04caf",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab03-03.exe"
+      ],
+      "reference_pages": [
+        478,
+        578,
+        579,
+        664
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab12_02_exe.yml",
+      "sha256": "73d9740b8263cd69c7f311581a36cda2754a96e7ddfa7797af7c145fdcb109da",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab12-02.exe"
+      ],
+      "reference_pages": [
+        478,
+        578,
+        579,
+        664
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab17_03_exe.yml",
+      "sha256": "88d0a5b6adb90c7a1f6bf94be5432e4b733eb49e204d83d8decf0066dda14787",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab17-03.exe"
+      ],
+      "reference_pages": [
+        478,
+        578,
+        579,
+        664
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab03_04_exe.yml",
+      "sha256": "c6acfe3318da2b24c609ebe13cd832c64e3e636a5d8ea54cad7b5bfe1839103b",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab03-04.exe"
+      ],
+      "reference_pages": [
+        480,
+        481
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab05_01_dll.yml",
+      "sha256": "33794ebbc64c46c74bddee7ee5adf32e2e605d77375508c433998cb60f2f45f3",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab05-01.dll"
+      ],
+      "reference_pages": [
+        482,
+        483,
+        659
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab17_02_dll.yml",
+      "sha256": "e49757ddf920e1e8fb82307bd738e1ba64fca64c3b91b82bd7c7b0f2a81cca73",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab17-02.dll"
+      ],
+      "reference_pages": [
+        482,
+        483,
+        659
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab05_01_py.yml",
+      "sha256": "1e022dbbb3359e7502aa9af469e8b52ff0880459e47677c30d5c5d50c6f0ddd6",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab05-01.py"
+      ],
+      "reference_pages": [
+        488
+      ],
+      "required_sensor": "ida_python_function_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab06_01_exe.yml",
+      "sha256": "4e0fec2fa9b399983cdd65b8e75773635002ca02b91418997e2dedae3a26d5f4",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab06-01.exe"
+      ],
+      "reference_pages": [
+        489,
+        490
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab06_02_exe.yml",
+      "sha256": "3a378cd513bc9850ce04a3c118a0962739b783174b1ad5dfd048678b970894b2",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab06-02.exe"
+      ],
+      "reference_pages": [
+        491,
+        495,
+        501
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab06_03_exe.yml",
+      "sha256": "822a2692c5c0df3237bcdae6d2e394e23d7c44f7bb42d67d413afc8d67b1df0e",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab06-03.exe"
+      ],
+      "reference_pages": [
+        491,
+        495,
+        501
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab06_04_exe.yml",
+      "sha256": "3bf62e1828576dcb889c622b5dab166690fdead7c474d2b47fa9dd5f2ed94811",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab06-04.exe"
+      ],
+      "reference_pages": [
+        491,
+        495,
+        501
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab09_01_exe.yml",
+      "sha256": "5c730944f9d3017338eb03164a812a595589383c080147cd73d4236c653d8abf",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab09-01.exe"
+      ],
+      "reference_pages": [
+        523,
+        524,
+        641,
+        642
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab16_01_exe.yml",
+      "sha256": "cec214c683db2c7217d0464a2c3a411acb96757bc2621ff8161235cd8b38c4ee",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab16-01.exe"
+      ],
+      "reference_pages": [
+        523,
+        524,
+        641,
+        642
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab09_02_exe.yml",
+      "sha256": "a25cb10202fba9da9880a1a8b1e8095b0166654cd2c800d56028adfc77da788b",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab09-02.exe"
+      ],
+      "reference_pages": [
+        527,
+        530,
+        531
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab09_03_exe.yml",
+      "sha256": "572964d6db058825759d69eccf9243dd6c4ab38900e85f560d5a8ea0826f9675",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab09-03.exe"
+      ],
+      "reference_pages": [
+        532,
+        533,
+        535
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "dll1_dll.yml",
+      "sha256": "da4a75a3c9bf4bdd3f1365b086c0cbdb59a27aa11a32764014e74748affef4a2",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "DLL1.dll"
+      ],
+      "reference_pages": [
+        532,
+        534
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "dll2_dll.yml",
+      "sha256": "1364e30ef2c062a99521586688f40e2f97868a5d81e1372f0cef9302158cbfc6",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "DLL2.dll"
+      ],
+      "reference_pages": [
+        532,
+        534
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "dll3_dll.yml",
+      "sha256": "120d43f0527eb124f4a4a52167e7d5e92e9c5e9121b0588cb40ba4d72e215f9c",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "DLL3.dll"
+      ],
+      "reference_pages": [
+        532,
+        534
+      ],
+      "required_sensor": "teaching_dll_export_call_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab10_01_exe.yml",
+      "sha256": "64d22f7f6ed7c478a6d506d2cf68a2ed6de7a08c495f483506fe499e750508cb",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab10-01.exe"
+      ],
+      "reference_pages": [
+        536,
+        537
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab10_01_sys.yml",
+      "sha256": "a50db3b3075220643faf23cf31a06a90d9b6b2ca1e716a61754cb2e3613d87f4",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab10-01.sys"
+      ],
+      "reference_pages": [
+        536,
+        537,
+        540
+      ],
+      "required_sensor": "kernel_registry_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab10_02_exe.yml",
+      "sha256": "d91051fe80bc2a490a3ea5951266f13988926d46bbf0abb2f4203a63ba86ce82",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab10-02.exe"
+      ],
+      "reference_pages": [
+        541,
+        542
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab10_03_exe.yml",
+      "sha256": "28582840f2bb1fbcca2e0dfc94af323d0eddb89c3e65c9f02bed27aacd07e858",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab10-03.exe"
+      ],
+      "reference_pages": [
+        547,
+        548,
+        549
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab10_03_sys.yml",
+      "sha256": "3ca7b2a820e91f5d6a2dbac4d71c11ee38e8c07c54e6b80a9875e95938d686de",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab10-03.sys"
+      ],
+      "reference_pages": [
+        547,
+        548
+      ],
+      "required_sensor": "kernel_driver_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab11_01_exe.yml",
+      "sha256": "219c2121e1a6d03f97f00540272abbb8895fb5d38bbe21f983a47e7c1a40ee51",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab11-01.exe"
+      ],
+      "reference_pages": [
+        551,
+        552,
+        553
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab11_02_dll.yml",
+      "sha256": "e14fc909b56d24c9c859f4ae3547ee08be6dd79e50652b95fc420af5470ff8de",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab11-02.dll"
+      ],
+      "reference_pages": [
+        557,
+        558,
+        559
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab11_02_ini.yml",
+      "sha256": "bccef232daa227dfd7bea0700428af7b334e786ffb683547dfc831295adca532",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab11-02.ini"
+      ],
+      "reference_pages": [
+        558,
+        559
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab11_03_exe.yml",
+      "sha256": "337c68c0f533997067054a575641109b7049fb54191430c26024a0cd316cdab3",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab11-03.exe"
+      ],
+      "reference_pages": [
+        568,
+        569,
+        570
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab11_03_dll.yml",
+      "sha256": "326142ead1163cb4785c0605370616decfb22cdc63a93e99088d50d65d8aa833",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab11-03.dll"
+      ],
+      "reference_pages": [
+        568,
+        571,
+        572
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab12_01_exe.yml",
+      "sha256": "861d80b2830e420c2a80f2bc775c4bcd2ab9bd66923ac0c11cf3b79a20e854bd",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab12-01.exe"
+      ],
+      "reference_pages": [
+        573,
+        574,
+        575
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab12_01_dll.yml",
+      "sha256": "618e78eaf6a7220bb64ebd3b50f78c0dd2d5e9d8c35c8544e00c804f0acd3b7e",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab12-01.dll"
+      ],
+      "reference_pages": [
+        573,
+        574,
+        577
+      ],
+      "required_sensor": "user_mode_gui_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab12_03_exe.yml",
+      "sha256": "ae2059c7a0b055669f0078ef5c534629bdbae5923a2d271c9d4f5a4ee216590f",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab12-03.exe"
+      ],
+      "reference_pages": [
+        585,
+        586,
+        587
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab13_01_exe.yml",
+      "sha256": "141062b1548cfa7617eb1639fdd3167e8871b7566c70b63d6579246e65e53f6e",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab13-01.exe"
+      ],
+      "reference_pages": [
+        595,
+        596,
+        597
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab13_02_exe.yml",
+      "sha256": "3dacb009ced088577d10a69e229d907bbf0f4e90e63a08a9f402772f9d5aed7a",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab13-02.exe"
+      ],
+      "reference_pages": [
+        600,
+        601,
+        602
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab13_03_exe.yml",
+      "sha256": "781094e33ffb85a1521538af99f07bc02277145bdbf49f4ca445fe91a9529c8c",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab13-03.exe"
+      ],
+      "reference_pages": [
+        607,
+        608,
+        609
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab14_01_exe.yml",
+      "sha256": "e1aef410f61b30b81ef3592b8a563c5af0b328e7072b185c31ce638541443e34",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab14-01.exe"
+      ],
+      "reference_pages": [
+        613,
+        614
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab14_02_exe.yml",
+      "sha256": "64473d59398b9f1e7bcfc7a7347b7ee11a05679e93da66cec511fa8ada53270a",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab14-02.exe"
+      ],
+      "reference_pages": [
+        616,
+        617,
+        618
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab14_03_exe.yml",
+      "sha256": "35380b00e325783ccbe86d41e86aa0ee1cec78d2e5f33ceed5db07a10a84d563",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab14-03.exe"
+      ],
+      "reference_pages": [
+        625,
+        626,
+        627,
+        628
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab15_01_exe.yml",
+      "sha256": "b85c9a809b1fb38b1d0f0ec04bd18778ac6fc476236476e09309ad4483ee5372",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab15-01.exe"
+      ],
+      "reference_pages": [
+        631,
+        632
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab15_02_exe.yml",
+      "sha256": "ed53657878efdf6e81e8659c379e559612754f5eb040b20138f099a2e8ff96d7",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab15-02.exe"
+      ],
+      "reference_pages": [
+        634,
+        635,
+        636
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab15_03_exe.yml",
+      "sha256": "8d978a5ecf7671c1df4d4fc867e173e88fc1ed0cafe7be9d7a75e30aa50c7a07",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab15-03.exe"
+      ],
+      "reference_pages": [
+        639,
+        640
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab16_02_exe.yml",
+      "sha256": "106481e206789e7e1f2b8569f7fbb38c1ee12d0634f84754523a8d3bb056fffb",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab16-02.exe"
+      ],
+      "reference_pages": [
+        647,
+        648,
+        649
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab16_03_exe.yml",
+      "sha256": "0225c0a1d5e5b3eceedff09563a1f54e1ba8d662700016a2fa31758f94e4dee4",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab16-03.exe"
+      ],
+      "reference_pages": [
+        651,
+        652,
+        653
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "findantivm_py.yml",
+      "sha256": "9a2fdf1f95d68b1f78f93a4297be9f8a71be0087e28c0e08078ebb7fe83a1465",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "findAntiVM.py"
+      ],
+      "reference_pages": [
+        656,
+        657
+      ],
+      "required_sensor": "ida_python_function_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab18_01_exe.yml",
+      "sha256": "1aeb615028631a4b9f122e794752f60c35748ed512fc329f2e0efafc5d527e03",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab18-01.exe"
+      ],
+      "reference_pages": [
+        671,
+        672
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab18_03_exe.yml",
+      "sha256": "a50946c91f147730f32f5d2c9537064014174566bfaf7c36e7016267a1a48798",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab18-03.exe"
+      ],
+      "reference_pages": [
+        676
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab18_04_exe.yml",
+      "sha256": "03b0b70ca7d89fcf52d8177ffe03ed024d194b7cc79c2667e7bfbfa321acc052",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab18-04.exe"
+      ],
+      "reference_pages": [
+        678
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab18_05_exe.yml",
+      "sha256": "d7b278a31f4244b9588472ba03bbb253a6f9852574dfa15a2bf1d177b0186491",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab18_05.exe"
+      ],
+      "reference_pages": [
+        678,
+        680
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab19_01_bin.yml",
+      "sha256": "e883e5d1ecb4c21427674767a50a4c6a096a6cec3731620519985f89bc529aa3",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab19-01.bin"
+      ],
+      "reference_pages": [
+        682,
+        684,
+        685
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab19_02_exe.yml",
+      "sha256": "0547e7348c4e7d7f25dc747b6cb740c22ae1ff9cc5149682625d5c24766f374e",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab19-02.exe"
+      ],
+      "reference_pages": [
+        685,
+        686,
+        687
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab19_03_pdf.yml",
+      "sha256": "d0a89aa9949bdb466186d4c455b91d49b4a763188bc7bf2ff65878246282868c",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab19-03.pdf"
+      ],
+      "reference_pages": [
+        690,
+        691,
+        695,
+        697,
+        698
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab19_03_sc_bin.yml",
+      "sha256": "39a6854e1565141ec1abe23e2cde09fc9b07697ff0b658d4b09f561d60b31aed",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab19-03_sc.bin"
+      ],
+      "reference_pages": [
+        690,
+        691,
+        695,
+        697,
+        698
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "shellcode_launcher_exe.yml",
+      "sha256": "34d4c59f836657cc5af77e26f31b6ac32fc1a6a1d6d6b5129051f74a4ac169f1",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "shellcode_launcher.exe"
+      ],
+      "reference_pages": [
+        681,
+        682
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab20_01_exe.yml",
+      "sha256": "fa11705f1b4f0160be7c3899c733634392fd53cbe36355fad1cd1537aaf71357",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab20-01.exe"
+      ],
+      "reference_pages": [
+        699
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab20_02_exe.yml",
+      "sha256": "cbcc7e252b897fa29b80321419ff58ae114fcf11e4b96e982263cb13260962a1",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab20-02.exe"
+      ],
+      "reference_pages": [
+        700,
+        701,
+        702,
+        703
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab20_03_exe.yml",
+      "sha256": "01a9109396fb9fbc9c5a2376c61cc743647dd38aa94008fa8a2a5a07c524f44c",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab20-03.exe"
+      ],
+      "reference_pages": [
+        704,
+        707,
+        710,
+        711
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "config_dat.yml",
+      "sha256": "104719facd3432b54182785afbab6dcb44f9b3225dd3f9f62ee9dc49aa3377de",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "config.dat"
+      ],
+      "reference_pages": [
+        707
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab21_01_exe.yml",
+      "sha256": "2181a659f6941a329b23972046ab721d6c7e3dd24e59674607cfccce404cb4f0",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab21-01.exe"
+      ],
+      "reference_pages": [
+        712,
+        714,
+        715
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab21_02_exe.yml",
+      "sha256": "2200b694d638e7977305e7b558dab9480c79abca843f5f1b5f43029e75f9894e",
+      "source": "course:provided_textbook",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab21-02.exe"
+      ],
+      "reference_pages": [
+        716,
+        717,
+        718,
+        719,
+        720
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "2_hrtg.yml",
+      "sha256": "78c500df72a802ddf6e91f48802fe36df533fe58b38d72d062e5dac67b448f28",
+      "source": "course:user_sigma_report",
+      "kind": "behavior_candidate",
+      "samples": [
+        "2-hrtg"
+      ],
+      "reference_pages": [
+        35,
+        36,
+        37,
+        60,
+        61,
+        63
+      ],
+      "required_sensor": "user_mode_api_trace",
+      "validation": "unvalidated_on_real_sample_telemetry"
+    }
+  ]
+}

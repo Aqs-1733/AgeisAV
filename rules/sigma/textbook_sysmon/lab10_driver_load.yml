@@ -1,0 +1,27 @@
+title: AegisAV Textbook Sysmon - lab10_driver_load
+id: b9ccd9b2-3a20-5963-a099-3c6db7850174
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-536
+- course:provided_textbook#pdf-page-540
+logsource:
+  product: windows
+  service: sysmon
+  category: driver_load
+detection:
+  selection:
+    ImageLoaded|endswith: \System32\Lab10-01.sys
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab10-01.exe
+  - Lab10-01.sys
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

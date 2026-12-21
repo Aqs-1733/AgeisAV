@@ -1,0 +1,39 @@
+title: AegisAV Textbook Runtime - Lab11-01.exe
+id: d3dbcc8b-ee7c-50e0-a813-7407e7bdf05d
+status: experimental
+description: 'Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-551
+- course:provided_textbook#pdf-page-552
+- course:provided_textbook#pdf-page-553
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|registry_set|'
+  selection_arguments:
+    Arguments|contains|all:
+    - GinaDLL
+    - msgina32.dll
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab11-01.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 551
+  - 552
+  - 553
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

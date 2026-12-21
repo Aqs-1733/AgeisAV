@@ -1,0 +1,41 @@
+title: AegisAV Textbook Runtime - Lab03-01.exe
+id: 2bbd7b14-e387-52ec-842e-6d64e3a86139
+status: experimental
+description: 'Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-470
+- course:provided_textbook#pdf-page-471
+- course:provided_textbook#pdf-page-473
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|mutex_create|'
+    - '|registry_set|'
+  selection_arguments:
+    Arguments|contains|all:
+    - WinVMX32
+    - VideoDriver
+    - vmx32to64.exe
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab03-01.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 470
+  - 471
+  - 473
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

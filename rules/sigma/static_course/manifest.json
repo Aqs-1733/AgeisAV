@@ -1,0 +1,980 @@
+{
+  "schema": 1,
+  "version": "static-course-sigma-v1",
+  "license": "project authored; private course use",
+  "logsource": {
+    "product": "aegisav",
+    "category": "static_file"
+  },
+  "sample_execution": false,
+  "rules": [
+    {
+      "file": "pma_feature_booknetwork.yml",
+      "sha256": "6df30258a2095ffeb68c90aac762cbeec652b6eb8dc6c2ba8021995f84feca05",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_BookNetwork",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_bookservice.yml",
+      "sha256": "2e7b0a6043b3e3f400009663ef24bf4d29dcfd6574b48378e96cf3af125b79c0",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_BookService",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_bookshell.yml",
+      "sha256": "315052f4ecd2832808653abd084527e292849779da12807603bb1003df1722b6",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_BookShell",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_bookautomation.yml",
+      "sha256": "9a7578114d18e026ff44165d1d3e7632d0ad68a7a714840da98cde2ee14b97a6",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_BookAutomation",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_bookconnection.yml",
+      "sha256": "8f9c1bfb4e249b52fe75bbef9952209a1dd115dbd3448a9a0f0a0794367b7b98",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_BookConnection",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_resourceprocess.yml",
+      "sha256": "7f459a786f961d47c64239a93af9c06492bc372f79a1a2977b7a3e82f7f231ac",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_ResourceProcess",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_driverresource.yml",
+      "sha256": "3f5d98a0486bc8f03303f19287e64f24489e5ef3bf7d9450f9c4de9ce73e12de",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_DriverResource",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_driverservice.yml",
+      "sha256": "103b48c0069f6f9c8c0a40f971f33303e86fc95485220c7ae82ffd82f612b485",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_DriverService",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_drivermodule.yml",
+      "sha256": "e342ffcf7fcae9d623b8bd2df8c32213a9a44fcd833694e31cb0adac907d1548",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_DriverModule",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_winlogonresource.yml",
+      "sha256": "e41c627d7c2b40a85765d51ebd548635c26cea6987982f10849678a2600e71b0",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_WinlogonResource",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_mailclients.yml",
+      "sha256": "c2ed6718c18cd001485742de232d487cce655e91e29864f2b9ee913439bf9677",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_MailClients",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_keywindow.yml",
+      "sha256": "ee337db8e06fe81cd354fbe50798bc27c4fe1ff769cf2df8ecb44cdb26593c30",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_KeyWindow",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_mappedservice.yml",
+      "sha256": "8959d2ce5abd6348dd7caa6bc387e0f471ad4ede1557b773607c422bb9d20078",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_MappedService",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_dialogthread.yml",
+      "sha256": "4d9b35cd9c285652567b0ef39321994f90f36064ef96f740f69325765bd8f6a8",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_DialogThread",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_remotelibrary.yml",
+      "sha256": "93b56ce649b2db5bf8aa62690a5bb09f49a106464e1a55d34512de2b9f552cf5",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_RemoteLibrary",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_hooklog.yml",
+      "sha256": "d05962f60d8c053094ce5c4090414cf24f539342e2f8f2a036cb04f6b099782a",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_HookLog",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_remoteupdate.yml",
+      "sha256": "53ff00584811470d9740fce2730d0cdaeda7828de843889a2fbcf2514d37f128",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_RemoteUpdate",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_resourceweb.yml",
+      "sha256": "f071cdf0e4ae99de0caf7c0b48b8d9e889246bdc2642d04a8de9b21b0854b0b6",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_ResourceWeb",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_socketchild.yml",
+      "sha256": "f8098b329e9c6275f41d3bc85a89be9d3f1c10ce9e3f9d0fcd80c8862c893865",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_SocketChild",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_bitmapcapture.yml",
+      "sha256": "b0ba39cc8c3221daaeffa0226e16d98ce08f4f0a2426ae1bd476d821e2a9fd6c",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_BitmapCapture",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_mysteryloader.yml",
+      "sha256": "346bcc26189dd82528fbc3707a1782beeda74acdb8caccb173962e9e14c58237",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_MysteryLoader",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_mysterylibrary.yml",
+      "sha256": "9e5aaca9e7061738b639dc2752e8b6b903ab3f647cde2984dae786cf7fdd9373",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_MysteryLibrary",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_servicelibrary.yml",
+      "sha256": "c7c31eaf42e546fe2735318248a85c37190c65f5b4fb517b9492cfaedbf284d6",
+      "source": "rules/yara/course/binarycollection.yar",
+      "kind": "static_feature",
+      "samples": [],
+      "feature_set": "PMA_Feature_ServiceLibrary",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab01_01_dll.yml",
+      "sha256": "b192ee44d1ecdaf15046ecdfc108d356ecb91cc068edcf41a9d6468a290b783c",
+      "source": "rules/yara/course/lab01.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab01-01.dll"
+      ],
+      "feature_set": "PMA_Feature_Lab01_01_DLL",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab01_01_exe.yml",
+      "sha256": "4f765490dbfad731b66ee8e8cb3a9069869df29ca15f03b3f2a2f037bb9bd630",
+      "source": "rules/yara/course/lab01.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab01-01.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab01_01_EXE",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab01_02_upx.yml",
+      "sha256": "8dafa6b16dd0acbdc16ee81bf4aa595346831fab5a73c9cd5c7088c2da22bb00",
+      "source": "rules/yara/course/lab01.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab01-02.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab01_02_UPX",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab01_03_fsg.yml",
+      "sha256": "2f6b5f00e9d43fe852371dffa64014fde09c49a2c221f6cee5fc362fee83f651",
+      "source": "rules/yara/course/lab01.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab01-03.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab01_03_FSG",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab01_04.yml",
+      "sha256": "f32a4d861f672a4ff3ef2c05ef4588eecfa9f8b3336f2f7c018d33d39f587c72",
+      "source": "rules/yara/course/lab01.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab01-04.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab01_04",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab03_01.yml",
+      "sha256": "7a9afb550840b7b7cdae4555a0689c7cf4c2d1fbb8f5ebb4c22d530316cdf2eb",
+      "source": "rules/yara/course/report_validated.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab03-01.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab03_01",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab03_02.yml",
+      "sha256": "cb270bffb68cdb41b9ad62d9a3452928405fff453bdbc1b345bbfb07b319a293",
+      "source": "rules/yara/course/report_validated.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab03-02.dll"
+      ],
+      "feature_set": "PMA_Feature_Lab03_02",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab07_01.yml",
+      "sha256": "c45a902de3c9ff7c09a318422ff0d97b0810e4588cbc04ac63d9031c83247ae3",
+      "source": "rules/yara/course/report_validated.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab07-01.exe",
+        "Lab01-02.exe (unpacked)"
+      ],
+      "feature_set": "PMA_Feature_Lab07_01",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab07_02.yml",
+      "sha256": "846148b0c136af8c4c0eb6460035c71e0aaa56a0fb2df14a131904325d6ea7bb",
+      "source": "rules/yara/course/report_validated.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab07-02.exe",
+        "Lab01-03.exe (unpacked)"
+      ],
+      "feature_set": "PMA_Feature_Lab07_02",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab07_03_dll.yml",
+      "sha256": "5e7377f06da1f646e907ef3f5d7047b8a267cfff79f8c0fd54d27c0d3016b238",
+      "source": "rules/yara/course/report_validated.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab07-03.dll",
+        "Lab01-01.dll"
+      ],
+      "feature_set": "PMA_Feature_Lab07_03_DLL",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab07_03_exe.yml",
+      "sha256": "073069a7a5e6f98eaf303f2402ac341a6e10da378f57e1898ad695f9ee37ef10",
+      "source": "rules/yara/course/report_validated.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab07-03.exe",
+        "Lab01-01.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab07_03_EXE",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab10_driverloader.yml",
+      "sha256": "44b7a6bea03f06785b651d457bd09d952f9ee67ef8d6002696b1a6f542275904",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab10-01.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab10_DriverLoader",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab10_processloader.yml",
+      "sha256": "c7fdc6e849333dc5ea9ea6603be6deba456d910d102e5b41fe80eefe986ba596",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab10-03.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab10_ProcessLoader",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab11_keylogdll.yml",
+      "sha256": "ac6db91ba7a2a5c14c8e8a05a551446470bc2cecbec6fda2b15c92145e30c9d6",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab11-03.dll"
+      ],
+      "feature_set": "PMA_Feature_Lab11_KeylogDll",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_lab12_messagedll.yml",
+      "sha256": "ab61ab9e9ba415e42d1c4d9392f35855fa4f202f367cbb7d86178568c1f5cf6b",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab12-01.dll"
+      ],
+      "feature_set": "PMA_Artifact_Lab12_MessageDll",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab12_remoteinjector.yml",
+      "sha256": "2e1f338fbf23ff65982b254f5cb587257780d975ff0770de142baa4a8ceedee1",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab12-01.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab12_RemoteInjector",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_hollowing_encodedfixture.yml",
+      "sha256": "af1d490c268ab498bd6da8a6f1d29c462c20ccf4f7612e355f77c19b1bbb1507",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab03-03.exe",
+        "Lab12-02.exe",
+        "Lab17-03.exe"
+      ],
+      "feature_set": "PMA_Feature_Hollowing_EncodedFixture",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab13_xorconfig.yml",
+      "sha256": "631211976a30e38a7a5cdaffcb17884d23f778186cbfffdff7afe6ea6f0fbd11",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab13-01.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab13_XorConfig",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab13_bitmapcipher.yml",
+      "sha256": "b94c56a5e1eca2b02f9f4743749d0354fbb54292977595c4507771f809bad69e",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab13-02.exe"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab13_BitmapCipher",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab13_remoteshell.yml",
+      "sha256": "51b256d16e5537ca45b5d993436dd0c6432fb63f383d65bf3cdb0f6c188d2084",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab13-03.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab13_RemoteShell",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_lab15_branchpuzzle.yml",
+      "sha256": "b0f57a23b45ebdd0d8016e3d848cdb6a34614dee627a2ea961b311ebdbbee01a",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab15-01.exe"
+      ],
+      "feature_set": "PMA_Artifact_Lab15_BranchPuzzle",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab15_bamboobranch.yml",
+      "sha256": "1a48dea06452bba7c3b810f4ecbb3dbb6011d9319f493b1e349446843e7e77d5",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab15-02.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab15_BambooBranch",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_lab15_processviewer.yml",
+      "sha256": "d2d29f5eb1fafb9a9edd479bec4cada631624baeeb1b487af1b2610f94323c91",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab15-03.exe"
+      ],
+      "feature_set": "PMA_Artifact_Lab15_ProcessViewer",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_lab16_tlspuzzle.yml",
+      "sha256": "ca29597b8306e3a3cdfba0771769d03bf57b35165923412cee717613144e9462",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab16-02.exe"
+      ],
+      "feature_set": "PMA_Artifact_Lab16_TlsPuzzle",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab16_timingclient.yml",
+      "sha256": "5ecb9f60b140bf166657f9eb1fd70c983626ac889c855b7cd491f6c90d0cbdf8",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab16-03.exe"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab16_TimingClient",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_rdo_configagent.yml",
+      "sha256": "59044ad5280e9d446030a69eee78c9f2835e28be62df29cdaf932393d999e4f8",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab05-01.dll",
+        "Lab17-02.dll"
+      ],
+      "feature_set": "PMA_Feature_RDO_ConfigAgent",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab01_upxfixture.yml",
+      "sha256": "cb8f1a90e055f3cb353c76f85d7390776165cb49d35996d04ddde5fa9dde7d64",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab01-02.exe"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab01_UPXFixture",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab18_upxfixture.yml",
+      "sha256": "6e3115f28a8c2f7fd089115ea0b734d7618a5471ac508ad5efddf08eb0cfca3d",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab18-01.exe"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab18_UPXFixture",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab18_pecfixture.yml",
+      "sha256": "c9e00102bf890b30080f407fc8454db0a58993edf818e367a3b6fe4bfb59b09c",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab18-03.exe"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab18_PECFixture",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab18_aspfixture.yml",
+      "sha256": "275df34bff332dc2fa6d09ad4abc1090b57f75fff5186994e7255d3f41c3e722",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab18-04.exe"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab18_ASPFixture",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab18_nonstandardfixture.yml",
+      "sha256": "01e2528c3d6bb356a12a5cddefd0838e6655af58ca0589bd939d73d3924855bb",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab18_05.exe"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab18_NonstandardFixture",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab19_injectordiagnostics.yml",
+      "sha256": "547d95dc74671f2e7c8a763fb78ce229c0f9a92980b9246152b1d75960242322",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab19-02.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab19_InjectorDiagnostics",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_lab19_shellcodelauncher.yml",
+      "sha256": "5e3cfe1ac8233d93d4237b967bc07e4b7b4cfeeabb2964f13dea60f850824dab",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "shellcode_launcher.exe"
+      ],
+      "feature_set": "PMA_Artifact_Lab19_ShellcodeLauncher",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab20_cppdownloader.yml",
+      "sha256": "e3f007b4df5d7ebe26506fc7a409577d23313327c2b7750f9349205fa3a3290a",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab20-01.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab20_CppDownloader",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab20_ftpcollector.yml",
+      "sha256": "b3254dbdb4450bee4237cbd725b21084de6bf87ad935f83d3b09d7170dc17317",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab20-02.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab20_FtpCollector",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab20_httpclient.yml",
+      "sha256": "8ef42f0c8f251b44f068115ddf1eb3b270d7acbdd3dcf382f85b2a09f59b827d",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab20-03.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab20_HttpClient",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab21_mixedclient.yml",
+      "sha256": "e75fb8d72ae3b64c5f47bdb942302a5fec72cd3a44cd26a8b9a5782611ad6446",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab21-01.exe"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab21_MixedClient",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab21_wow64injector.yml",
+      "sha256": "43197bcf6389ac1daf4e507938db0e9d9c185506038231fba470becf7d41823c",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab21-02.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab21_Wow64Injector",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_lab06_connectivity.yml",
+      "sha256": "d5f6f0ed7313764146b8f15e79a3fa84d61c203d2dde1b1dd15daf0dbfaf0888",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab06-01.exe"
+      ],
+      "feature_set": "PMA_Artifact_Lab06_Connectivity",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_lab09_helperchain.yml",
+      "sha256": "81d1ac2ccd8d4ca7d3018f322d9020caa39c4c9b6027b39ee7387e06cb33258b",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "DLL1.dll",
+        "DLL2.dll",
+        "DLL3.dll"
+      ],
+      "feature_set": "PMA_Artifact_Lab09_HelperChain",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab09_encodedclient.yml",
+      "sha256": "07c463c38afb5e7d33780ccb7a4e914e60f3e89d87ca2d53d664d36fa3b2b082",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab09-02.exe"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab09_EncodedClient",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_lab11_config.yml",
+      "sha256": "5cd8a3068618489637450452bc6bfd751f07b804c6279031d1892d11890bbb94",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab11-02.ini"
+      ],
+      "feature_set": "PMA_Artifact_Lab11_Config",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_ida_antivmhelper.yml",
+      "sha256": "fcdce9a85179197b16c28aa600c960de3b7dc10222a2a49e4e54f6dafef4480b",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "findAntiVM.py"
+      ],
+      "feature_set": "PMA_Artifact_IDA_AntiVmHelper",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab19_encodedshellcode.yml",
+      "sha256": "1c1736c5c0a45cad909d61a64ae1cbcb5b5ff8ff78dd73ac521d44bd3b078d09",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab19-01.bin"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab19_EncodedShellcode",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab19_printfpdf.yml",
+      "sha256": "37b510c05259f1ef6b54614041549ea099c301356a5b3b5869ad76d99b36c2a7",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab19-03.pdf"
+      ],
+      "feature_set": "PMA_Feature_Lab19_PrintfPdf",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_fingerprint_lab19_rawshellcode.yml",
+      "sha256": "820d1d1852305064c9a9243a1f3e9324deee4cbe32fed8cda398eba93935278b",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab19-03_sc.bin"
+      ],
+      "feature_set": "PMA_Fingerprint_Lab19_RawShellcode",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_lab20_config.yml",
+      "sha256": "98039a7e9da5c4b8606f2810759e9ba08ad8f45481d21e54f7fa8d062857d424",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "config.dat"
+      ],
+      "feature_set": "PMA_Artifact_Lab20_Config",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_artifact_ida_decodehelper.yml",
+      "sha256": "5239edb17ae1ba0abd9f5df5ab3f7af8fdc1d119859034b7b22abf4d40a135d1",
+      "source": "rules/yara/course/textbook_complete.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab05-01.py"
+      ],
+      "feature_set": "PMA_Artifact_IDA_DecodeHelper",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab06_commandpage.yml",
+      "sha256": "4e5ed961a5eda02948dfc748594eee932222db5ddfed279642389f7bdd4588a8",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab06-02.exe",
+        "Lab06-03.exe",
+        "Lab06-04.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab06_CommandPage",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab09_xpsservice.yml",
+      "sha256": "86a62fb3f09747cc23b9d4f4a98986a695145b6aeb9298c59fcb33c6fc99111b",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab09-01.exe",
+        "Lab16-01.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab09_XPSService",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab09_dlljob.yml",
+      "sha256": "69c4e9cc54d850495e0bbf2c7148915280bebc5b2396cb78d8df400834f60d98",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab09-03.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab09_DllJob",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab10_firewalldriver.yml",
+      "sha256": "9a0918a2c38c7b14beae4751b80fa27800cf035ce560a7a58334b8b75230461d",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab10-01.sys"
+      ],
+      "feature_set": "PMA_Feature_Lab10_FirewallDriver",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab10_driverdropper.yml",
+      "sha256": "cabaca2289164ca8afd2b00b9ffe156e5c0eabfc4602ce7c1e96f4dc28aa65ee",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab10-02.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab10_DriverDropper",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab10_processhelper.yml",
+      "sha256": "e962c4058f6a36c8f9facc7213c640ff6889b1f3e9a2680ecc2df8f520eaa3dc",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab10-03.sys"
+      ],
+      "feature_set": "PMA_Feature_Lab10_ProcessHelper",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab11_ginainstall.yml",
+      "sha256": "a0206f6da76ec8689c47bef651989a11edfbb2f207b261b1066a5d5d2f1df01a",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab11-01.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab11_GinaInstall",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab11_appinitmail.yml",
+      "sha256": "ea04bb6d0ef6424929c1cbed2844805789352a372f72e8d8698152a0b5cad25f",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab11-02.dll"
+      ],
+      "feature_set": "PMA_Feature_Lab11_AppInitMail",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab11_cisvcpatch.yml",
+      "sha256": "c1439374445ccecc2d8f620843b10742238c7f4a9ede25e118d2384b9c126454",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab11-03.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab11_CisvcPatch",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab12_keylogger.yml",
+      "sha256": "9d795f5479f18f3a17b1bbff90778ce8e9ebc224423075c2ffe2ad9a6f7e6bb2",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab12-03.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab12_Keylogger",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab12_updater.yml",
+      "sha256": "9b66cf5eae480185efd655e03800ac49c30bf52d1e311b47d2b08630e1ef722d",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab12-04.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab12_Updater",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab14_pngdownloader.yml",
+      "sha256": "8e08ed0037d1f0d3dc451b9244290d4a1957a1aa9da50a4a38c7f688b8ad3394",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab14-01.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab14_PngDownloader",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab14_tenfourpipe.yml",
+      "sha256": "cd28f14f2f8745428eaa5a5196ef5c2732e6d401c82a8aec8604159b040b57bc",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab14-02.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab14_TenfourPipe",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab14_autobat.yml",
+      "sha256": "96935b3bb6b6cbc2c921d15eaadffab3567e0a833fd021a3c680e48d19c99350",
+      "source": "rules/yara/course/textbook_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab14-03.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab14_Autobat",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "course_feature_extra1.yml",
+      "sha256": "0c8e6cd4dbe5ce59fae5f344e1d94bfea662ba5da8b9690cd3b4b83949a4b5a8",
+      "source": "rules/yara/report_candidates/report_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "1-WannaCrypt0r"
+      ],
+      "feature_set": "Course_Feature_Extra1",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "course_feature_extra3.yml",
+      "sha256": "2f95a019938d3456318395a1485429b754995c8a3451de0b1ef6fedea34477b8",
+      "source": "rules/yara/report_candidates/report_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "3-BUG32"
+      ],
+      "feature_set": "Course_Feature_Extra3",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "course_feature_extra4.yml",
+      "sha256": "096686a57fc860bbfe43411e7e8ccf3bc89f1730fedfd3ed6f7fd4e8ba62d361",
+      "source": "rules/yara/report_candidates/report_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "4-yhzll"
+      ],
+      "feature_set": "Course_Feature_Extra4",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "course_feature_extra5.yml",
+      "sha256": "49670f864864740ddfcffaf7f394430af0f7b59fc47dca682fdd443a259f9009",
+      "source": "rules/yara/report_candidates/report_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "5-BossDaMajor"
+      ],
+      "feature_set": "Course_Feature_Extra5",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "pma_feature_lab15_hiddendownloader.yml",
+      "sha256": "b04ca7e66a72bbc59baf63daf46c62c4577e62b740c70a9e597d0e27a6bf08cd",
+      "source": "rules/yara/report_candidates/textbook_behavior_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "Lab15-03.exe"
+      ],
+      "feature_set": "PMA_Feature_Lab15_HiddenDownloader",
+      "validation": "unvalidated_on_real_samples"
+    },
+    {
+      "file": "course_feature_extra2_hrtg.yml",
+      "sha256": "3b633c87ef7fc760c7b0c3c0628bcfa5f16591d501d447398a93f69b927d343e",
+      "source": "rules/yara/report_candidates/hrtg_features.yar",
+      "kind": "static_feature",
+      "samples": [
+        "2-hrtg"
+      ],
+      "feature_set": "Course_Feature_Extra2_Hrtg",
+      "validation": "unvalidated_on_real_samples"
+    }
+  ],
+  "features_sha256": "9972bfbd41a668ed53beca75b346d35d003af3314d9f108b1197cd328675b35a"
+}

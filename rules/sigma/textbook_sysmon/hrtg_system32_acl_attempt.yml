@@ -1,0 +1,31 @@
+title: AegisAV Textbook Sysmon - hrtg_system32_acl_attempt
+id: 4bd13818-851d-539a-9acc-02d4111fd39b
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. User Sigma report p.35: displayed command candidate;
+  actual argument-level event replay remains pending.'
+author: AegisAV course integration
+references:
+- course:user_sigma_report#pdf-pages-35-37,60-63
+logsource:
+  product: windows
+  service: sysmon
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: \cacls.exe
+    CommandLine|contains|all:
+    - system32
+    - ' /t'
+    - ' /g '
+    - :F
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - 2-hrtg
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

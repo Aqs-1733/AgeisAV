@@ -1,0 +1,39 @@
+title: AegisAV Textbook Runtime - Lab12-01.dll
+id: 16e14f28-b6e1-5dee-8a6f-936f9a571d3e
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Display-only teaching DLL; GUI-call sensor required.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-573
+- course:provided_textbook#pdf-page-574
+- course:provided_textbook#pdf-page-577
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|messageboxa|'
+  selection_argument_variant:
+    Arguments|contains:
+    - Practical Malware Analysis
+    - Press OK to reboot
+  condition: selection_apis and selection_argument_variant
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: informational
+x_aegisav:
+  samples:
+  - Lab12-01.dll
+  required_sensor: user_mode_gui_api_trace
+  reference_pages:
+  - 573
+  - 574
+  - 577
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

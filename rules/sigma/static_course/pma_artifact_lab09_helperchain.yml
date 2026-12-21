@@ -1,0 +1,52 @@
+title: AegisAV Static Features - PMA_Artifact_Lab09_HelperChain
+id: f7f7d20b-0328-5f2c-9174-15087b0894ba
+status: experimental
+description: Non-hash static feature recognition from independently extracted literals, byte anchors and file structure.
+  Requires AegisAV static_file events; does not establish observed runtime behavior or a malware family.
+author: AegisAV course integration
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: PMA_Artifact_Lab09_HelperChain
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  select_Pattern_g0_0:
+    Pattern_g0_0: present
+  select_Pattern_g0_1:
+    Pattern_g0_1: present
+  select_Pattern_g0_2:
+    Pattern_g0_2: present
+  select_Pattern_g1_0:
+    Pattern_g1_0: present
+  select_Pattern_g1_1:
+    Pattern_g1_1: present
+  select_Pattern_g1_2:
+    Pattern_g1_2: present
+  select_Pattern_g2_0:
+    Pattern_g2_0: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Guard_4
+    and select_Guard_5 and (select_Pattern_g0_0 or select_Pattern_g0_1 or select_Pattern_g0_2) and (select_Pattern_g1_0
+    or select_Pattern_g1_1 or select_Pattern_g1_2) and select_Pattern_g2_0)
+falsepositives:
+- Authorized teaching fixtures, security research and programs with the same feature combination
+level: informational
+x_aegisav:
+  feature_set: PMA_Artifact_Lab09_HelperChain
+  yara_source: rules/yara/course/textbook_complete.yar
+  rule_kind: analysis_helper
+  sample_execution: false
+  validation: unvalidated_on_real_samples
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false

@@ -1,0 +1,32 @@
+title: AegisAV Textbook Sysmon - malservice_imagepath
+id: 16cf8ab1-66bb-5227-ab3c-471a82196e15
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-467
+- course:provided_textbook#pdf-page-508
+- course:provided_textbook#pdf-page-656
+- course:provided_textbook#pdf-page-678
+logsource:
+  product: windows
+  service: sysmon
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: \Services\Malservice\ImagePath
+    Details|contains: .exe
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab01-02.exe
+  - Lab07_01.exe
+  - Lab17-01.exe
+  - Lab18_05.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

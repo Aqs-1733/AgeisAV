@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "version": "textbook-sysmon-v1",
+  "license": "project authored; private course use",
+  "rules": [
+    {
+      "file": "fake_kernel_dll_created.yml",
+      "sha256": "3a1dcc10e407aa52be147d4724f01056e1814bdc5fa3b52d5f756e3a0d6e002c",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab01-01.exe",
+        "Lab07-03.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        465,
+        513
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "fake_kernel_dll_loaded.yml",
+      "sha256": "d9312ef6b3be48340d830b25544adb6a9cb674bc7223aeb8774ce0778853a5f5",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab01-01.dll",
+        "Lab07-03.dll"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        465,
+        514
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "malservice_imagepath.yml",
+      "sha256": "cf21c0953d458eda114332f93bd951bef019110be6587220a75327d0d024a561",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab01-02.exe",
+        "Lab07_01.exe",
+        "Lab17-01.exe",
+        "Lab18_05.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        467,
+        508,
+        656,
+        678
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "updater_download_drop.yml",
+      "sha256": "946179a76b6dc48dac39043ae63631b7e8ba1d0fef2a732eef02f01675525943",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab01-04.exe",
+        "Lab12-04.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        469,
+        588,
+        591
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "pma_keylog_file.yml",
+      "sha256": "247a9b92e0605df914144da79df39f52a86508090d25c2000dfde9d653c63ae1",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab03-03.exe",
+        "Lab12-02.exe",
+        "Lab12-03.exe",
+        "Lab17-03.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        478,
+        585,
+        664
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "rdo_dns.yml",
+      "sha256": "b46222a0bdd69509b090c76e272028915b2aea410099d24860008dd335ff6454",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab05-01.dll",
+        "Lab17-02.dll"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        482,
+        483
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "cc_run_value.yml",
+      "sha256": "457305b339949cd15a0eec564422ef944023d29a3fc1b09d06c897339531f197",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab06-03.exe",
+        "Lab06-04.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        498,
+        501
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "xps_configuration.yml",
+      "sha256": "94fe8171e1ce1a53ac9d1ab8a6368d0bd69b6ea11cc1735c3d5bb71c01a8090f",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab03-04.exe",
+        "Lab09-01.exe",
+        "Lab16-01.exe",
+        "Lab18-04.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        523,
+        524,
+        678
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab09_dll3_load.yml",
+      "sha256": "e58eae327b0fbbdefcdc1dd88650415c3e9175d000ec19f9213e380a78e1269a",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab09-03.exe",
+        "DLL3.dll"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        532,
+        533
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab10_driver_load.yml",
+      "sha256": "721510e33b0cd8fba54b7508d9f695a3ad00e8e9de96376b1739f0ecd57fa084",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab10-01.exe",
+        "Lab10-01.sys"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        536,
+        540
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "lab10_rootkit_driver.yml",
+      "sha256": "01d8b0138b15df02df64f92903274a2654d1af59e2e3d2eb725024cafffe5cdc",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab10-02.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        541,
+        542
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "gina_hijack.yml",
+      "sha256": "c3845c9c0a5a54e5f46b5b134c6858badd282b161a9c131bdb810c891cec107b",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab11-01.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        551,
+        552
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "gina_credential_file.yml",
+      "sha256": "7cb54e1842b3c5a17d733653e4f6c54e8b869ef4d9fa94e79d2547c6046f138a",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab11-01.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        553,
+        554
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "appinit_mail_hook.yml",
+      "sha256": "30fbf3b4c875618e77425c099180449dd98e43c3dc40f69604dc8cce19f52be2",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab11-02.dll"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        557,
+        558,
+        559
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "appinit_mail_module.yml",
+      "sha256": "1be69153fa79dc74c6dc6e020b9195fc3dad0a5bd4d41d209918a7528e386509",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab11-02.dll"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        560,
+        561
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "cisvc_keylog_drop.yml",
+      "sha256": "347696e362cab4f6c6194e49eefb3b2943ef9fc1507ce8afbc24bd93e255448c",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab11-03.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        568,
+        569,
+        570
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "cisvc_keylog_output.yml",
+      "sha256": "a6cb50e615900f57f4e524dbf0bb9c4c2e187b43a0946a295dc1a5d7a196861a",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab11-03.dll"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        571,
+        572
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "explorer_remote_thread.yml",
+      "sha256": "bcacac82a87620431bb82143b1a1026d581a7eb5f1b8a63d2051bcb3a1c9f7c0",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab12-01.exe",
+        "Lab21-02.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        573,
+        575,
+        716,
+        718,
+        720
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "svchost_image_replaced.yml",
+      "sha256": "59f1a4f92890df8847f9f8efc8fb5c49c9650c83696564ee3c9c4d80c98e5a0a",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab03-03.exe",
+        "Lab12-02.exe",
+        "Lab17-03.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        478,
+        578,
+        664
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "autobat_write.yml",
+      "sha256": "ec43d86fe58107e8aaaf30c599c0ad7c9a08ffe95cc833dbac0466154d238f8d",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab14-03.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        627,
+        628
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "shellcode_remote_connection.yml",
+      "sha256": "3c7fa067f1660cc928ca4d8f2c6d8b4f5b37b6035faeaab04ea7134550afb25d",
+      "source": "course:provided_textbook",
+      "samples": [
+        "Lab19-02.exe"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        686,
+        689
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "hrtg_system32_ownership_attempt.yml",
+      "sha256": "e1dd3d94173d1498e5fa1c47f270d8244ee2f1636f38ab6e589bb7fec64e0858",
+      "source": "course:user_sigma_report",
+      "samples": [
+        "2-hrtg"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        35,
+        36,
+        37
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "hrtg_system32_acl_attempt.yml",
+      "sha256": "c089dec23c67a14226c098756c036411e25362339f885a63e1251a6940e7fdbc",
+      "source": "course:user_sigma_report",
+      "samples": [
+        "2-hrtg"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        35
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "hrtg_system32_delete_attempt.yml",
+      "sha256": "0502cb979c79a709ec73b85ea7ba38c0bd1f0cb20ce19d1747bc9ec3ad315b73",
+      "source": "course:user_sigma_report",
+      "samples": [
+        "2-hrtg"
+      ],
+      "kind": "behavior_candidate",
+      "reference_pages": [
+        35
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    }
+  ]
+}

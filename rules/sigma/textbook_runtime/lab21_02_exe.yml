@@ -1,0 +1,47 @@
+title: AegisAV Textbook Runtime - Lab21-02.exe
+id: aa2e3d5a-75c8-5ebf-8ebf-3f74f21de32e
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. DLL resource drop/injection path depends on guest architecture; per-process summary does
+  not merge child-process calls.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-716
+- course:provided_textbook#pdf-page-717
+- course:provided_textbook#pdf-page-718
+- course:provided_textbook#pdf-page-719
+- course:provided_textbook#pdf-page-720
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|iswow64process|'
+    - '|process_open|'
+    - '|memory_write|'
+    - '|remote_thread|'
+  selection_argument_variant:
+    Arguments|contains:
+    - Lab21-02.dll
+    - Lab21-02x.dll
+  condition: selection_apis and selection_argument_variant
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab21-02.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 716
+  - 717
+  - 718
+  - 719
+  - 720
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

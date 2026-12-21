@@ -45,14 +45,14 @@ def test_end_to_end_pairs():
 
 def test_yara_declarations_metadata():
     root=ROOT/'rules/yara'; seen=set()
-    for p,count in [(root,246),(root/'course',90),(root/'report_candidates',10)]:
+    for p,count in [(root,246),(root/'course',90),(root/'report_candidates',12)]:
         declared=[n for f in p.glob('*.yar') for n in re.findall(r'^\s*rule\s+(\w+)\b',f.read_text(encoding='utf-8'),re.M)]
         meta=[m['rule_id'] for m in json.loads((p/'metadata.json').read_text(encoding='utf-8'))]
         assert len(declared)==len(set(declared))==len(meta)==count
         assert set(declared)==set(meta) and not seen.intersection(meta)
         seen.update(meta)
     assert {f'Course_Identity_Extra{i}' for i in range(1,6)} <= seen
-    assert len(seen)==346
+    assert len(seen)==348
 
 def test_budgets(monkeypatch):
     for mode,expected in [('0',(16,32,45)),('1',(48,64,88))]:

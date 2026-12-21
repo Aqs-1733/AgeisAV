@@ -1,0 +1,45 @@
+title: AegisAV Static Features - PMA_Feature_Lab14_PngDownloader
+id: f4d8dd6e-849d-5a27-b37d-32160e844e71
+status: experimental
+description: Non-hash static feature recognition from independently extracted literals, byte anchors and file structure.
+  Requires AegisAV static_file events; does not establish observed runtime behavior or a malware family.
+author: AegisAV course integration
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: PMA_Feature_Lab14_PngDownloader
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  select_Pattern_f0:
+    Pattern_f0: present
+  select_Pattern_f1:
+    Pattern_f1: present
+  select_Pattern_f2:
+    Pattern_f2: present
+  select_Pattern_f3:
+    Pattern_f3: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Guard_4
+    and select_Guard_5 and (select_Pattern_f0 and select_Pattern_f1 and select_Pattern_f2 and select_Pattern_f3))
+falsepositives:
+- Authorized teaching fixtures, security research and programs with the same feature combination
+level: medium
+x_aegisav:
+  feature_set: PMA_Feature_Lab14_PngDownloader
+  yara_source: rules/yara/course/textbook_features.yar
+  rule_kind: sample_feature
+  sample_execution: false
+  validation: unvalidated_on_real_samples
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false

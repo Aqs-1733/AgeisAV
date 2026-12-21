@@ -1,0 +1,44 @@
+title: AegisAV Textbook Runtime - 2-hrtg
+id: 422ce913-5c5f-5a32-b84e-c4c593c69b83
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. User Sigma report pp.35-37 shows attempted System32 ownership operations. This behavior
+  is shared with administrative tools and does not independently prove sample identity.
+author: AegisAV course integration
+references:
+- course:user_sigma_report#pdf-pages-35-37,60-63
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains:
+    - '|process_create|'
+    - '|shellexecutea|'
+    - '|shellexecutew|'
+    - '|winexec|'
+  selection_arguments:
+    Arguments|contains|all:
+    - system32
+    - takeown
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - 2-hrtg
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 35
+  - 36
+  - 37
+  - 60
+  - 61
+  - 63
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

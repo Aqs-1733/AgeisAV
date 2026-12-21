@@ -1,0 +1,31 @@
+title: AegisAV Textbook Sysmon - svchost_image_replaced
+id: 63d2f559-1349-569f-b052-5a44592596c2
+status: experimental
+description: Reference-derived non-hash behavioral indicator. Depends on a Sysmon version/configuration that emits
+  Event 25; older course systems may lack it.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-478
+- course:provided_textbook#pdf-page-578
+- course:provided_textbook#pdf-page-664
+logsource:
+  product: windows
+  service: sysmon
+  category: process_tampering
+detection:
+  selection:
+    Image|endswith: \svchost.exe
+    Type|contains: Image is replaced
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab03-03.exe
+  - Lab12-02.exe
+  - Lab17-03.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

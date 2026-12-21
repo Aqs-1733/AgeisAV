@@ -1,0 +1,26 @@
+title: AegisAV Textbook Sysmon - lab10_rootkit_driver
+id: 90014825-496e-5e26-bf47-1a72b4a65fac
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-541
+- course:provided_textbook#pdf-page-542
+logsource:
+  product: windows
+  service: sysmon
+  category: driver_load
+detection:
+  selection:
+    ImageLoaded|endswith: \Lab10-02.sys
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab10-02.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

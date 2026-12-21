@@ -1,0 +1,40 @@
+title: AegisAV Textbook Runtime - Lab19-01.bin
+id: 80c3adee-d9a5-52b1-8d0f-0df59eaab1f1
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Shellcode must be observed in an authorized isolated harness; raw byte files do not create
+  their own runtime logs.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-682
+- course:provided_textbook#pdf-page-684
+- course:provided_textbook#pdf-page-685
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|http_fetch|'
+    - '|winexec|'
+  selection_arguments:
+    Arguments|contains|all:
+    - practicalmalwareanalysis.com/shellcode/annoy-user.exe
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab19-01.bin
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 682
+  - 684
+  - 685
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

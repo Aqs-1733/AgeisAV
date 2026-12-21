@@ -1,0 +1,621 @@
+{
+  "schema": 1,
+  "scope": "Previously inventoried supplied BinaryCollection (72 files) plus five course extras; all external variants are not assumed identical.",
+  "sample_execution": false,
+  "historical_observation_is_fresh_acceptance": false,
+  "samples": [
+    {
+      "name": "Lab10-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab10_DriverLoader"
+      ]
+    },
+    {
+      "name": "Lab10-01.sys",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab10_FirewallDriver"
+      ]
+    },
+    {
+      "name": "Lab10-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab10_DriverDropper"
+      ]
+    },
+    {
+      "name": "Lab10-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab07_02",
+        "PMA_Feature_Lab10_ProcessLoader"
+      ]
+    },
+    {
+      "name": "Lab10-03.sys",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab10_ProcessHelper"
+      ]
+    },
+    {
+      "name": "Lab11-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab11_GinaInstall"
+      ]
+    },
+    {
+      "name": "Lab11-02.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab11_AppInitMail"
+      ]
+    },
+    {
+      "name": "Lab11-02.ini",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab11_Config"
+      ]
+    },
+    {
+      "name": "Lab11-03.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab11_KeylogDll"
+      ]
+    },
+    {
+      "name": "Lab11-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab11_CisvcPatch"
+      ]
+    },
+    {
+      "name": "Lab12-01.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab12_MessageDll"
+      ]
+    },
+    {
+      "name": "Lab12-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab12_RemoteInjector"
+      ]
+    },
+    {
+      "name": "Lab12-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Hollowing_EncodedFixture"
+      ]
+    },
+    {
+      "name": "Lab12-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab12_Keylogger"
+      ]
+    },
+    {
+      "name": "Lab12-04.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab01_04",
+        "PMA_Feature_Lab12_Updater"
+      ]
+    },
+    {
+      "name": "Lab13-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab13_XorConfig"
+      ]
+    },
+    {
+      "name": "Lab13-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Fingerprint_Lab13_BitmapCipher"
+      ]
+    },
+    {
+      "name": "Lab13-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab13_RemoteShell"
+      ]
+    },
+    {
+      "name": "Lab14-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab14_PngDownloader"
+      ]
+    },
+    {
+      "name": "Lab14-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab14_TenfourPipe"
+      ]
+    },
+    {
+      "name": "Lab14-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab14_Autobat"
+      ]
+    },
+    {
+      "name": "Lab15-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab15_BranchPuzzle"
+      ]
+    },
+    {
+      "name": "Lab15-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab15_BambooBranch"
+      ]
+    },
+    {
+      "name": "Lab15-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload_hidden_downloader",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab15_ProcessViewer"
+      ]
+    },
+    {
+      "name": "Lab16-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab09_XPSService"
+      ]
+    },
+    {
+      "name": "Lab16-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab16_TlsPuzzle"
+      ]
+    },
+    {
+      "name": "Lab16-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Fingerprint_Lab16_TimingClient"
+      ]
+    },
+    {
+      "name": "findAntiVM.py",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_IDA_AntiVmHelper"
+      ]
+    },
+    {
+      "name": "Lab17-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab07_01"
+      ]
+    },
+    {
+      "name": "Lab17-02.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_RDO_ConfigAgent"
+      ]
+    },
+    {
+      "name": "Lab17-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Hollowing_EncodedFixture"
+      ]
+    },
+    {
+      "name": "Lab18-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Fingerprint_Lab18_UPXFixture"
+      ]
+    },
+    {
+      "name": "Lab18-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab01_03_FSG"
+      ]
+    },
+    {
+      "name": "Lab18-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Fingerprint_Lab18_PECFixture"
+      ]
+    },
+    {
+      "name": "Lab18-04.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Fingerprint_Lab18_ASPFixture"
+      ]
+    },
+    {
+      "name": "Lab18_05.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Fingerprint_Lab18_NonstandardFixture"
+      ]
+    },
+    {
+      "name": "Lab19-01.bin",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Fingerprint_Lab19_EncodedShellcode"
+      ]
+    },
+    {
+      "name": "Lab19-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab19_InjectorDiagnostics"
+      ]
+    },
+    {
+      "name": "Lab19-03.pdf",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab19_PrintfPdf"
+      ]
+    },
+    {
+      "name": "Lab19-03_sc.bin",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Fingerprint_Lab19_RawShellcode"
+      ]
+    },
+    {
+      "name": "shellcode_launcher.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab19_ShellcodeLauncher"
+      ]
+    },
+    {
+      "name": "Lab01-01.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab01_01_DLL",
+        "PMA_Feature_Lab07_03_DLL"
+      ]
+    },
+    {
+      "name": "Lab01-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab01_01_EXE",
+        "PMA_Feature_Lab07_03_EXE"
+      ]
+    },
+    {
+      "name": "Lab01-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab01_02_UPX",
+        "PMA_Fingerprint_Lab01_UPXFixture"
+      ]
+    },
+    {
+      "name": "Lab01-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab01_03_FSG"
+      ]
+    },
+    {
+      "name": "Lab01-04.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab01_04",
+        "PMA_Feature_Lab12_Updater"
+      ]
+    },
+    {
+      "name": "config.dat",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab20_Config"
+      ]
+    },
+    {
+      "name": "Lab20-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab20_CppDownloader"
+      ]
+    },
+    {
+      "name": "Lab20-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab20_FtpCollector"
+      ]
+    },
+    {
+      "name": "Lab20-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab20_HttpClient"
+      ]
+    },
+    {
+      "name": "Lab21-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Fingerprint_Lab21_MixedClient"
+      ]
+    },
+    {
+      "name": "Lab21-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab12_MessageDll",
+        "PMA_Feature_Lab21_Wow64Injector"
+      ]
+    },
+    {
+      "name": "Lab03-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab03_01"
+      ]
+    },
+    {
+      "name": "Lab03-02.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab03_02"
+      ]
+    },
+    {
+      "name": "Lab03-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Hollowing_EncodedFixture"
+      ]
+    },
+    {
+      "name": "Lab03-04.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab09_XPSService"
+      ]
+    },
+    {
+      "name": "Lab05-01.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_RDO_ConfigAgent"
+      ]
+    },
+    {
+      "name": "Lab05-01.py",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_IDA_DecodeHelper"
+      ]
+    },
+    {
+      "name": "Lab06-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab06_Connectivity"
+      ]
+    },
+    {
+      "name": "Lab06-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab06_Connectivity",
+        "PMA_Feature_Lab06_CommandPage"
+      ]
+    },
+    {
+      "name": "Lab06-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab06_Connectivity",
+        "PMA_Feature_Lab06_CommandPage"
+      ]
+    },
+    {
+      "name": "Lab06-04.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab06_Connectivity",
+        "PMA_Feature_Lab06_CommandPage"
+      ]
+    },
+    {
+      "name": "Lab07-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab07_02"
+      ]
+    },
+    {
+      "name": "Lab07-03.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab01_01_DLL",
+        "PMA_Feature_Lab07_03_DLL"
+      ]
+    },
+    {
+      "name": "Lab07-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab01_01_EXE",
+        "PMA_Feature_Lab07_03_EXE"
+      ]
+    },
+    {
+      "name": "Lab07_01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab07_01"
+      ]
+    },
+    {
+      "name": "DLL1.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab09_HelperChain"
+      ]
+    },
+    {
+      "name": "DLL2.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab09_HelperChain"
+      ]
+    },
+    {
+      "name": "DLL3.dll",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_or_support_artifact",
+      "historically_observed_yara": [
+        "PMA_Artifact_Lab09_HelperChain"
+      ]
+    },
+    {
+      "name": "Lab09-01.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab09_XPSService"
+      ]
+    },
+    {
+      "name": "Lab09-02.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Fingerprint_Lab09_EncodedClient"
+      ]
+    },
+    {
+      "name": "Lab09-03.exe",
+      "scope_group": "textbook_supplied_72",
+      "role": "teaching_payload",
+      "historically_observed_yara": [
+        "PMA_Feature_Lab09_DllJob"
+      ]
+    },
+    {
+      "name": "1-WannaCrypt0r",
+      "scope_group": "five_extra",
+      "role": "course_extra_sample"
+    },
+    {
+      "name": "2-hrtg",
+      "scope_group": "five_extra",
+      "role": "course_extra_sample"
+    },
+    {
+      "name": "3-BUG32",
+      "scope_group": "five_extra",
+      "role": "course_extra_sample"
+    },
+    {
+      "name": "4-yhzll",
+      "scope_group": "five_extra",
+      "role": "course_extra_sample"
+    },
+    {
+      "name": "5-BossDaMajor",
+      "scope_group": "five_extra",
+      "role": "course_extra_sample"
+    }
+  ]
+}

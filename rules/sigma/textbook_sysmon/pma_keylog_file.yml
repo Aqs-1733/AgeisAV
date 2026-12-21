@@ -1,0 +1,33 @@
+title: AegisAV Textbook Sysmon - pma_keylog_file
+id: a8290709-9497-5b8e-8438-fb9d192cf14b
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-478
+- course:provided_textbook#pdf-page-585
+- course:provided_textbook#pdf-page-664
+logsource:
+  product: windows
+  service: sysmon
+  category: file_event
+detection:
+  selection:
+    Image|endswith:
+    - \svchost.exe
+    - \Lab12-03.exe
+    TargetFilename|endswith: \practicalmalwareanalysis.log
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab03-03.exe
+  - Lab12-02.exe
+  - Lab12-03.exe
+  - Lab17-03.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

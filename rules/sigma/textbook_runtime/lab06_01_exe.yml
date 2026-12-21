@@ -1,0 +1,33 @@
+title: AegisAV Textbook Runtime - Lab06-01.exe
+id: e372dc7a-a991-5c5f-b48f-d45fdb5bfa82
+status: experimental
+description: 'Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-489
+- course:provided_textbook#pdf-page-490
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|internetgetconnectedstate|'
+  condition: selection_apis
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: informational
+x_aegisav:
+  samples:
+  - Lab06-01.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 489
+  - 490
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

@@ -1,0 +1,44 @@
+title: AegisAV Textbook Runtime - Lab03-03.exe
+id: 0c99a42d-2aa3-5399-a3cf-52806dc28190
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Hollowing constellation is per process; this summary does not prove API sequence order or
+  successful injection.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-478
+- course:provided_textbook#pdf-page-578
+- course:provided_textbook#pdf-page-579
+- course:provided_textbook#pdf-page-664
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|process_create|'
+    - '|memory_write|'
+    - '|context_set|'
+    - '|thread_resume|'
+  selection_arguments:
+    Arguments|contains|all:
+    - svchost.exe
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab03-03.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 478
+  - 578
+  - 579
+  - 664
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

@@ -1,0 +1,27 @@
+title: AegisAV Textbook Sysmon - cisvc_keylog_output
+id: ec482497-e0ba-55a5-b9be-f619bef09990
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-571
+- course:provided_textbook#pdf-page-572
+logsource:
+  product: windows
+  service: sysmon
+  category: file_event
+detection:
+  selection:
+    Image|endswith: \cisvc.exe
+    TargetFilename|endswith: \System32\kernel64x.dll
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab11-03.dll
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

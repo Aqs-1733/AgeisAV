@@ -1,0 +1,39 @@
+title: AegisAV Textbook Runtime - Lab15-02.exe
+id: 6424ac2c-1620-5974-b9ea-11d8ecc4c80c
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. URL User-Agent marker requires HTTP API argument capture; not a claim that every sandbox
+  records this field.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-634
+- course:provided_textbook#pdf-page-635
+- course:provided_textbook#pdf-page-636
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|http_fetch|'
+  selection_arguments:
+    Arguments|contains|all:
+    - 'Bamboo::'
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab15-02.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 634
+  - 635
+  - 636
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

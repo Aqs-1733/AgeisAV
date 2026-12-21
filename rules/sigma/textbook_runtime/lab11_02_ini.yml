@@ -1,0 +1,36 @@
+title: AegisAV Textbook Runtime - Lab11-02.ini
+id: d1de2432-4e43-57b7-9479-cb098e972cc9
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Configuration consumption in its loader process; the configuration does not execute itself.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-558
+- course:provided_textbook#pdf-page-559
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|file_open|'
+  selection_arguments:
+    Arguments|contains|all:
+    - Lab11-02.ini
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: informational
+x_aegisav:
+  samples:
+  - Lab11-02.ini
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 558
+  - 559
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

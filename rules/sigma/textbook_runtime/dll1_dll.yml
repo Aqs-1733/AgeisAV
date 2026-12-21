@@ -1,0 +1,36 @@
+title: AegisAV Textbook Runtime - DLL1.dll
+id: 669b63c1-1723-5df5-b0ce-6d5db380b1bc
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Console-output recognition; exported teaching DLL, not an autonomous malicious program.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-532
+- course:provided_textbook#pdf-page-534
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|console_write|'
+  selection_arguments:
+    Arguments|contains|all:
+    - DLL 1 mystery data
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: informational
+x_aegisav:
+  samples:
+  - DLL1.dll
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 532
+  - 534
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

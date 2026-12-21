@@ -1,0 +1,43 @@
+title: AegisAV Textbook Runtime - Lab09-02.exe
+id: 6f1e193b-0895-5f3d-be45-98f069d894a5
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Program may require its documented ocl.exe name; rule tests behavior without selecting the
+  input filename.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-527
+- course:provided_textbook#pdf-page-530
+- course:provided_textbook#pdf-page-531
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|socket_connect|'
+    - '|process_create|'
+  selection_arguments:
+    Arguments|contains|all:
+    - cmd
+  selection_argument_variant:
+    Arguments|contains:
+    - practicalmalwareanalysis.com
+  condition: selection_apis and selection_arguments and selection_argument_variant
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab09-02.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 527
+  - 530
+  - 531
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

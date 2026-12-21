@@ -1,0 +1,35 @@
+title: AegisAV Textbook Sysmon - explorer_remote_thread
+id: 36658cc0-d9fa-5ea2-aa7e-622354c7d6e4
+status: experimental
+description: Reference-derived non-hash behavioral indicator. Remote-thread creation is an attempt indicator; sequence,
+  payload identity and success need corroboration.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-573
+- course:provided_textbook#pdf-page-575
+- course:provided_textbook#pdf-page-716
+- course:provided_textbook#pdf-page-718
+- course:provided_textbook#pdf-page-720
+logsource:
+  product: windows
+  service: sysmon
+  category: create_remote_thread
+detection:
+  selection:
+    SourceImage|endswith:
+    - \Lab12-01.exe
+    - \Lab21-02.exe
+    - \Lab21-02x.exe
+    TargetImage|endswith: \explorer.exe
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab12-01.exe
+  - Lab21-02.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

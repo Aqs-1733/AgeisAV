@@ -1,0 +1,40 @@
+title: AegisAV Textbook Runtime - Lab01-03.exe
+id: 7e4488bd-d17e-5e91-bd48-07d8909acb16
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. COM initialization alone is insufficient. Requires capturing the reference navigation URL;
+  DNS alone is not equivalent.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-468
+- course:provided_textbook#pdf-page-510
+- course:provided_textbook#pdf-page-672
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|cocreateinstance|'
+    - '|oleinitialize|'
+  selection_arguments:
+    Arguments|contains|all:
+    - malwareanalysisbook.com/ad.html
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab01-03.exe
+  required_sensor: api_and_com_navigation_trace
+  reference_pages:
+  - 468
+  - 510
+  - 672
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

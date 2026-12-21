@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "textbook": {
+    "source": "user_provided:恶意代码分析实战.pdf",
+    "sha256": "e5694b299aa85fe32c920e34a3ced031d4c2e4ec75cbaf8df8ac9727b47fe7d8",
+    "pages": 735,
+    "reference_answer_pdf_pages": [
+      465,
+      720
+    ],
+    "extraction": "Scanned reference pages, Windows OCR; rule-critical identifiers cross-checked against existing source metadata and selected page images.",
+    "sample_execution": false
+  },
+  "secondary_reports": {
+    "repository": "Luhaozhhhhe/NKU_Lab_Report",
+    "files": [
+      {
+        "lab": 1,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab01/reports/Lab01-2211044-陆皓喆.pdf",
+        "git_blob": "6d9a6a7ffe0b6fbe6dad6ebd1a743ab966dcd40b",
+        "size": 8835925,
+        "local_file": "senior_lab01.pdf"
+      },
+      {
+        "lab": 2,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab02/reports/Lab02-2211044-陆皓喆.pdf",
+        "git_blob": "1538612d0471169bf8944bab99e222c0c7ac8753",
+        "size": 6406894,
+        "local_file": "senior_lab02.pdf"
+      },
+      {
+        "lab": 3,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab03/reports/Lab03-2211044-陆皓喆.pdf",
+        "git_blob": "f9c9a65a5e98cde39f3de912b97049c8aa5c28eb",
+        "size": 18242584,
+        "local_file": "senior_lab03.pdf"
+      },
+      {
+        "lab": 4,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab04/reports/Lab04-2211044-陆皓喆.pdf",
+        "git_blob": "323b6cd6ecc7b203bd7a411438e4938ff188fc9f",
+        "size": 8610486,
+        "local_file": "senior_lab04.pdf"
+      },
+      {
+        "lab": 5,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab05/reports/Lab05-2211044-陆皓喆.pdf",
+        "git_blob": "44e0f636b2a6c3e64218621330eb0bfd2d50a50c",
+        "size": 9089505,
+        "local_file": "senior_lab05.pdf"
+      },
+      {
+        "lab": 6,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab06/reports/Lab06-2211044-陆皓喆.pdf",
+        "git_blob": "5447dc3b1dd04af1709e4003f13cfdf932cb0da3",
+        "size": 10828186,
+        "local_file": "senior_lab06.pdf"
+      },
+      {
+        "lab": 7,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab07/reports/Lab07-2211044-陆皓喆.pdf",
+        "git_blob": "4e3c6ba1b2c37217d6f670a54798c92ca12a4ee5",
+        "size": 12840511,
+        "local_file": "senior_lab07.pdf"
+      },
+      {
+        "lab": 8,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab08/reports/Lab08-2211044-陆皓喆.pdf",
+        "git_blob": "064b7b04abb14ac10eeef942b6f423f208129b02",
+        "size": 9406802,
+        "local_file": "senior_lab08.pdf"
+      },
+      {
+        "lab": 9,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab09/reports/Lab09-2211044-陆皓喆.pdf",
+        "git_blob": "f4c65fafea97301d86ccc705ada8faad28e664fe",
+        "size": 14472175,
+        "local_file": "senior_lab09.pdf"
+      },
+      {
+        "lab": 10,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab10/reports/Lab10-2211044-陆皓喆.pdf",
+        "git_blob": "5196dd385f78cda9b277d33b98863e72065d46cd",
+        "size": 6718575,
+        "local_file": "senior_lab10.pdf"
+      },
+      {
+        "lab": 11,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab11/reports/Lab11-2211044-陆皓喆.pdf",
+        "git_blob": "2910efd0ccff72e2a60bba7c830904578567234d",
+        "size": 6085274,
+        "local_file": "senior_lab11.pdf"
+      },
+      {
+        "lab": 12,
+        "path": "CSSE0028-恶意代码分析与防治技术/Lab12/reports/Lab12-2211044-陆皓喆.pdf",
+        "git_blob": "92ba906ea52b713deb40ab2a4cbd4ee9e9847bce",
+        "size": 4067739,
+        "local_file": "senior_lab12.pdf"
+      }
+    ],
+    "method": "PDF report data only; binaries, sample archives and code were not downloaded.",
+    "rule_authorship": "AegisAV project authored; source reports are references, not claimed as project authored rules."
+  },
+  "user_sigma_report": {
+    "source": "user_provided:2412096-王麒萱-实验五Sigma检测规则实验报告.pdf",
+    "sha256": "bbb6bf6ce9480e4fed23a00cd5d1232c2878593402a952ab5c27e4104934bce7",
+    "pages": 74,
+    "hrtg_reference_pages": [
+      6,
+      7,
+      35,
+      36,
+      37,
+      60,
+      61,
+      62,
+      63
+    ],
+    "status": "reference_evidence_only; no sample execution or original EVTX replay performed"
+  }
+}

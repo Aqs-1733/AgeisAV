@@ -1,0 +1,38 @@
+title: AegisAV Textbook Runtime - Lab15-03.exe
+id: e8de7228-d8fa-59a4-9469-d4ccb3917867
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Textbook describes a hidden downloader inside the process-viewer facade; it must not be
+  cleared solely because viewer strings are present.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-639
+- course:provided_textbook#pdf-page-640
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|http_fetch|'
+    - '|winexec|'
+  selection_arguments:
+    Arguments|contains|all:
+    - practicalmalwareanalysis.com/tt.html
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab15-03.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 639
+  - 640
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

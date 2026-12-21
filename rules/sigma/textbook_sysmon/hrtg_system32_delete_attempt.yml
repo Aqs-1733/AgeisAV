@@ -1,0 +1,32 @@
+title: AegisAV Textbook Sysmon - hrtg_system32_delete_attempt
+id: 286a1cc8-c4a2-5ec1-874c-d655d5e9edbf
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. User Sigma report p.35: displayed deletion command
+  candidate; access denial is not successful deletion.'
+author: AegisAV course integration
+references:
+- course:user_sigma_report#pdf-pages-35-37,60-63
+logsource:
+  product: windows
+  service: sysmon
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: \cmd.exe
+    CommandLine|contains|all:
+    - 'del '
+    - system32
+    - /s
+    - /q
+    - /f
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - 2-hrtg
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

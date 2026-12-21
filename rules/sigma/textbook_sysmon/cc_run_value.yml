@@ -1,0 +1,28 @@
+title: AegisAV Textbook Sysmon - cc_run_value
+id: 6ed29ba0-54ac-52fd-a2ae-43664ca80ea8
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-498
+- course:provided_textbook#pdf-page-501
+logsource:
+  product: windows
+  service: sysmon
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: \CurrentVersion\Run\Malware
+    Details|contains: \Temp\cc.exe
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab06-03.exe
+  - Lab06-04.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

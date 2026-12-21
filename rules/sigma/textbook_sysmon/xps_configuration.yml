@@ -1,0 +1,30 @@
+title: AegisAV Textbook Sysmon - xps_configuration
+id: d3b832a0-ec8f-5dd8-851c-6f18e8b9ec1c
+status: experimental
+description: Reference-derived non-hash behavioral indicator. Preserve the space after Microsoft.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-523
+- course:provided_textbook#pdf-page-524
+- course:provided_textbook#pdf-page-678
+logsource:
+  product: windows
+  service: sysmon
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: \SOFTWARE\Microsoft \XPS\Configuration
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab03-04.exe
+  - Lab09-01.exe
+  - Lab16-01.exe
+  - Lab18-04.exe
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

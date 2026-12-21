@@ -1,0 +1,28 @@
+title: AegisAV Textbook Sysmon - appinit_mail_hook
+id: aff27314-cecc-5f3d-984b-b9fa89beeb5a
+status: experimental
+description: 'Reference-derived non-hash behavioral indicator. '
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-557
+- course:provided_textbook#pdf-page-558
+- course:provided_textbook#pdf-page-559
+logsource:
+  product: windows
+  service: sysmon
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: \Windows NT\CurrentVersion\Windows\AppInit_DLLs
+    Details|contains: spoolvxx32.dll
+  condition: selection
+falsepositives:
+- Authorized coursework, renamed components and legitimate administration; corroborate the process and additional
+  evidence
+level: medium
+x_aegisav:
+  samples:
+  - Lab11-02.dll
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

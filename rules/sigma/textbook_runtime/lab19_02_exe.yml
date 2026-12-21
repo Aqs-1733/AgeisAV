@@ -1,0 +1,42 @@
+title: AegisAV Textbook Runtime - Lab19-02.exe
+id: 0a410b35-3d9d-5854-a39b-e0cc6acd47cf
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. Documented default-browser lookup plus suspended-process injection; registry path text may
+  be split across calls.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-685
+- course:provided_textbook#pdf-page-686
+- course:provided_textbook#pdf-page-687
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|registry_query|'
+    - '|process_create|'
+    - '|memory_write|'
+  selection_arguments:
+    Arguments|contains|all:
+    - http
+    - shell
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab19-02.exe
+  required_sensor: user_mode_api_trace
+  reference_pages:
+  - 685
+  - 686
+  - 687
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false

@@ -1,0 +1,40 @@
+title: AegisAV Textbook Runtime - Lab10-01.sys
+id: 3525ecea-a04a-5bd4-824c-5697734c2734
+status: experimental
+description: Reference-derived non-hash behavior constellation in one process API trace. Observed call attempts
+  do not prove success. CAPE user-mode calls alone cannot prove a kernel driver registry operation; kernel telemetry
+  is required.
+author: AegisAV course integration
+references:
+- course:provided_textbook#pdf-page-536
+- course:provided_textbook#pdf-page-537
+- course:provided_textbook#pdf-page-540
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|zwsetvaluekey|'
+  selection_arguments:
+    Arguments|contains|all:
+    - WindowsFirewall
+    - EnableFirewall
+  condition: selection_apis and selection_arguments
+falsepositives:
+- Authorized teaching, debugging, administration and benign software exhibiting the same behavior; corroboration
+  required
+level: medium
+x_aegisav:
+  samples:
+  - Lab10-01.sys
+  required_sensor: kernel_registry_api_trace
+  reference_pages:
+  - 536
+  - 537
+  - 540
+  basis: reference_described_behavior
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false
+  sequence_order_proven: false
+  call_argument_binding_proven: false
