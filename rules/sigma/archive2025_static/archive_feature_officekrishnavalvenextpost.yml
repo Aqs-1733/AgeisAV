@@ -1,0 +1,60 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index5867/r12-structured-feature-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_OfficeKrishnaValveNextPost
+id: 6178b348-4ad4-57bd-b504-ef571bca2618
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_OfficeKrishnaValveNextPost
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_g0p0:
+    Pattern_g0p0: present
+  select_Pattern_g1p0:
+    Pattern_g1p0: present
+  select_Pattern_g2p0:
+    Pattern_g2p0: present
+  select_Pattern_g2p1:
+    Pattern_g2p1: present
+  select_Pattern_g3p0:
+    Pattern_g3p0: present
+  select_Pattern_g4p0:
+    Pattern_g4p0: present
+  select_Pattern_g4p1:
+    Pattern_g4p1: present
+  select_Pattern_g5p0:
+    Pattern_g5p0: present
+  select_Pattern_g6p0:
+    Pattern_g6p0: present
+  select_Pattern_g6p1:
+    Pattern_g6p1: present
+  select_Pattern_g7p0:
+    Pattern_g7p0: present
+  select_Pattern_g7p1:
+    Pattern_g7p1: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Pattern_g0p0 and select_Pattern_g1p0
+    and (select_Pattern_g2p0 or select_Pattern_g2p1) and select_Pattern_g3p0 and (select_Pattern_g4p0 or select_Pattern_g4p1)
+    and select_Pattern_g5p0 and (select_Pattern_g6p0 or select_Pattern_g6p1) and (select_Pattern_g7p0 or select_Pattern_g7p1))
+x_aegisav:
+  feature_set: Archive_Feature_OfficeKrishnaValveNextPost
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index5867/r12-structured-feature-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

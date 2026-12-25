@@ -96,6 +96,10 @@ def pdf_prominent_link(data: bytes) -> bool:
     return count >= 12 and len(hosts) >= 8 and len(schemes) == 2 and target not in hosts
 
 
+# Central directory signature and the variable field lengths at offset 28.
+_ZIP_ENTRY = struct.Struct("<4s24x3H12x")
+
+
 def zip_layout_hint(data: bytes) -> str | None:
     """Read bounded classic ZIP directory metadata only. Never use as a verdict."""
     if not data.startswith(b"PK\x03\x04"):
@@ -109,19 +113,26 @@ def zip_layout_hint(data: bytes) -> str | None:
         return None
     names = set()
     for _ in range(count):
-        if pos + 46 > end or not data.startswith(b"PK\x01\x02", pos):
+        if pos + _ZIP_ENTRY.size > end:
             return None
-        length, extra, note = struct.unpack_from("<3H", data, pos + 28)
-        pos += 46
+        signature, length, extra, note = _ZIP_ENTRY.unpack_from(data, pos)
+        if signature != b"PK\x01\x02":
+            return None
+        pos += _ZIP_ENTRY.size
         if 0 < length <= 32:
-            names.add(data[pos:pos + length])
+            name = data[pos:pos + length]
+            if name in {b"AndroidManifest.xml", b"classes.dex", b"resources.arsc", b"META-INF/MANIFEST.MF",
+                        b"[Content_Types].xml", b"word/document.xml", b"xl/workbook.xml", b"xl/workbook.bin",
+                        b"ppt/presentation.xml", b"word/vbaProject.bin", b"xl/vbaProject.bin", b"ppt/vbaProject.bin"}:
+                names.add(name)
         pos += length + extra + note
     if pos != end:
         return None
-    if {b"AndroidManifest.xml", b"classes.dex"} <= names:
+    if b"AndroidManifest.xml" in names and (b"classes.dex" in names or b"resources.arsc" in names):
         return "apk"
     if b"[Content_Types].xml" in names:
         for marker, kind in ((b"word/document.xml", "word"), (b"xl/workbook.xml", "excel"),
+                             (b"xl/workbook.bin", "excel"),
                              (b"ppt/presentation.xml", "powerpoint")):
             if marker in names:
                 directory = marker.partition(b"/")[0]
@@ -138,7 +149,9 @@ def _encoded_script(text: str) -> bool:
 
     def mask(match):
         nonlocal escapes
-        escapes += len(re.findall(r"\\x[0-9a-fA-F]{2}", match[0]))
+        # A pair of backslashes represents a literal slash, not a character escape.
+        literal = match[0].replace("\\\\", " ")
+        escapes += len(re.findall(r"\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4})", literal))
         return " "
 
     # Consume unterminated strings through EOF to avoid retrying each escaped quote.
@@ -280,23 +293,58 @@ def _lexical_features(text, kind):
     return markers
 
 
+def html_view(data: bytes) -> bytes:
+    """Decode only BOM-marked UTF-16 markup for review. Engines always see original bytes."""
+    if len(data) <= 512 * 1024 and data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        try:
+            text = data.decode("utf-16")
+            if text.lstrip().startswith("<"):
+                return text.encode("utf-8")
+        except UnicodeError:
+            pass
+    return data
+
+
+def html_document_hint(data: bytes) -> bool:
+    """Recognize an HTML document without treating ordinary markup as a risk."""
+    prefix = data[:16384].removeprefix(codecs.BOM_UTF8).lstrip()
+    return (b'\0' not in prefix
+            and bool(re.match(rb'(?:<!doctype\s+html\b[^>]{0,512}>\s*)?<html[\s>]', prefix, re.I))
+            and bool(re.search(rb'<(?:head|body)[\s>]', prefix, re.I)))
+
+
 def html_review_signals(data: bytes) -> list[str]:
     """Review only. Never execute script or retain form values."""
-    if len(data) > 512 * 1024 or b"\0" in data or data.count(b"<") > 4096:
+    if len(data) > 512 * 1024 or b"<" not in data[:4096]:
         return []
     if not re.search(rb"<(?:html|form|script)\b", data[:4096], re.I):
         return []
+    if b"\0" in data or data.count(b"<") > 4096:
+        return []
     lower = data.lower()
-    check_form = all(token in lower for token in (b"<form", b"password", b"@", b"http"))
-    check_script = all(token in lower for token in (b"<script", b"\\x", b"eval", b"fromcharcode", b"charcodeat"))
+    # HTMLParser resolves character references in attribute values.
+    check_form = (b"@" in lower or b"&" in lower) and all(
+        token in lower for token in (b"<form", b"password", b"http"))
+    check_script = (b"\\x" in lower or b"\\u" in lower) and all(
+        token in lower for token in (b"<script", b"eval", b"fromcharcode", b"charcodeat"))
     if not check_form and not check_script:
         return []
     from html.parser import HTMLParser
 
     class Page(HTMLParser):
         active = found = inline = encoded = False
+        templates = 0
+        text_only = None
 
         def handle_starttag(self, tag, attrs):
+            if self.text_only:
+                return
+            if tag in ("textarea", "title"):
+                self.text_only = tag
+            if tag == "template":
+                self.templates += 1
+            if self.templates:
+                return
             if tag == "script" and check_script:
                 fields = dict(attrs)
                 self.inline = "src" not in fields and (fields.get("type") or "").strip().lower() in (
@@ -308,7 +356,7 @@ def html_review_signals(data: bytes) -> list[str]:
                 self.email = self.password = False
                 self.active = (fields.get("method", "").lower() == "post" and
                                bool(re.match(r"https?://[^/\s?#]+", fields.get("action", ""), re.I)))
-            elif self.active:
+            elif self.active and "disabled" not in fields:
                 kind = fields.get("type", "text").lower()
                 if kind == "password":
                     self.password = True
@@ -322,6 +370,14 @@ def html_review_signals(data: bytes) -> list[str]:
                 self.encoded = _encoded_script(text)
 
         def handle_endtag(self, tag):
+            if self.text_only:
+                if tag == self.text_only:
+                    self.text_only = None
+                return
+            if self.templates:
+                if tag == "template":
+                    self.templates -= 1
+                return
             if tag == "script":
                 self.inline = False
             if tag == "form" and self.active:

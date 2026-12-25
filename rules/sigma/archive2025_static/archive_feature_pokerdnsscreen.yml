@@ -1,0 +1,73 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index39/static-data-and-import-review-20261217
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PokerDnsScreen
+id: 1cf35221-b287-5a43-9798-10b03cab462e
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  s0:
+    FeatureSet: Archive_Feature_PokerDnsScreen
+  s1:
+    Guard_0: present
+  s2:
+    Guard_1: present
+  s3:
+    Guard_2: present
+  s4:
+    Pattern_game1: present
+  s5:
+    Pattern_game2: present
+  s6:
+    Pattern_game3: present
+  s7:
+    Pattern_game4: present
+  s8:
+    Pattern_game5: present
+  s9:
+    Pattern_proto1: present
+  s10:
+    Pattern_proto2: present
+  s11:
+    Pattern_proto3: present
+  s12:
+    Pattern_proto4: present
+  s13:
+    Pattern_dns: present
+  s14:
+    Pattern_flush: present
+  s15:
+    Pattern_ipconfig: present
+  s16:
+    Pattern_proxy: present
+  s17:
+    Guard_3: present
+  s18:
+    Guard_4: present
+  s19:
+    Guard_5: present
+  s20:
+    Guard_6: present
+  s21:
+    Guard_7: present
+  condition: s0 and (s1 and s2 and s3 and ((s4 and s5 and s6) or (s4 and s5 and s7) or (s4 and s5 and s8) or (s4
+    and s6 and s7) or (s4 and s6 and s8) or (s4 and s7 and s8) or (s5 and s6 and s7) or (s5 and s6 and s8) or (s5
+    and s7 and s8) or (s6 and s7 and s8)) and ((s9 and s10 and s11) or (s9 and s10 and s12) or (s9 and s11 and s12)
+    or (s10 and s11 and s12)) and s13 and s14 and s15 and s16 and s17 and s18 and s19 and s20 and s21)
+x_aegisav:
+  feature_set: Archive_Feature_PokerDnsScreen
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index39/static-data-and-import-review-20261217
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

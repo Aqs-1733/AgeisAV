@@ -1,0 +1,28 @@
+title: AegisAV 2025 HTTP - Observed External Macro Template Retrieval Attempt
+id: 676ade85-7fc8-5f95-b70d-74765842b4fd
+status: experimental
+author: AegisAV course integration
+level: medium
+description: Actual request metadata matching the observed static campaign target. Does not prove the page was executed,
+  credentials were received, or an exploit succeeded.
+references:
+- archive:Malware2025_1/index489/bulk-static-feature-review-r9
+logsource:
+  product: aegisav
+  category: web_request
+detection:
+  selection_request:
+    Method: GET
+    RequestHost: www.xiaodi8.com
+    RequestPath: /1.dotm
+  condition: selection_request
+falsepositives:
+- Authorized security training, investigation or exact campaign-form reproductions; contextual review required
+x_aegisav:
+  paired_static_feature_set: Archive_Feature_XiaodiAttachedTemplate
+  required_sensor: actual HAR request method, host and path; request body binding unproven
+  basis: observed_static_campaign_target_and_request_shape
+  validation: unvalidated_on_real_request_telemetry
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  sensitive_parameter_values_exported: false

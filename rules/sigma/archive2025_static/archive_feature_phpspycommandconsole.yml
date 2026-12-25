@@ -1,0 +1,45 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index3986/bulk-static-feature-review-r9
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PhpSpyCommandConsole
+id: 247a5cd9-9014-5a11-89c1-5d63170c509b
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_PhpSpyCommandConsole
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_php:
+    Pattern_php: present
+  select_Pattern_brand:
+    Pattern_brand: present
+  select_Pattern_handler:
+    Pattern_handler: present
+  select_Pattern_downloaders:
+    Pattern_downloaders: present
+  select_Pattern_eval:
+    Pattern_eval: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_php and select_Pattern_brand
+    and select_Pattern_handler and select_Pattern_downloaders and select_Pattern_eval))
+x_aegisav:
+  feature_set: Archive_Feature_PhpSpyCommandConsole
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index3986/bulk-static-feature-review-r9
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

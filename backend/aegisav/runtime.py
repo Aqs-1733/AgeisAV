@@ -6,15 +6,13 @@ from .clamav_engine import ClamAVEngine
 from .hashes import HashDatabase
 from .scanner import StaticScanner
 from .yara_engine import load_yara_engine
-from .ml_engine import MLEngine
 from .native_ssdeep import select_backend
 from .course_profiles import yara_dirs
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def build_scanner(*, use_yara_bundle=False, enable_ml=True) -> StaticScanner:
-    started = time.perf_counter()
+def _load_yara(use_yara_bundle):
     rule_dir = ROOT / "rules" / "yara"
     yara_engine = None
     bundle_options = {}
@@ -28,14 +26,19 @@ def build_scanner(*, use_yara_bundle=False, enable_ml=True) -> StaticScanner:
             bundle_options = dict(compiled_file=Path(bundle), compiled_sha256=digest)
             if not any(rule_dir.glob('*.yar')):
                 raise ValueError('Compiled YARA bundle requires matching rule sources')
-    yara_started = time.perf_counter()
     if any(rule_dir.glob("*.yar")):
         yara_engine = load_yara_engine(rule_dir, rule_dir / "metadata.json", extra_dirs=yara_dirs(rule_dir),
-                                       **bundle_options)
-    yara_ms = (time.perf_counter() - yara_started) * 1000
+                                       include_scan_helpers=True, **bundle_options)
+    return yara_engine
+
+
+def build_scanner(*, use_yara_bundle=False, enable_ml=True, worker_overlap=False) -> StaticScanner:
+    started = time.perf_counter()
     clamav = ClamAVEngine()
     ml_engine = None
     if enable_ml:
+        from .ml_engine import MLEngine
+
         local_ml_python = ROOT / '.venv-ml' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
         ml_engine = MLEngine(os.environ.get('AEGISAV_MODEL_DIR', str(ROOT / 'models/ember2024')),
                              profile=os.environ.get('AEGISAV_ML_PROFILE', 'general'),
@@ -43,11 +46,23 @@ def build_scanner(*, use_yara_bundle=False, enable_ml=True) -> StaticScanner:
                              (str(local_ml_python) if local_ml_python.exists() else None))
     scanner = StaticScanner(
         HashDatabase.from_file(ROOT / "rules" / "hashes.json"),
-        yara_engine=yara_engine,
         clamav_engine=clamav,
         ssdeep_backend=select_backend(ROOT),
         ml_engine=ml_engine,
     )
-    scanner.setup_timings_ms = {'yara_setup': yara_ms,
-                               'scanner_setup': (time.perf_counter() - started) * 1000}
+    scanner.setup_timings_ms = {'scanner_setup': (time.perf_counter() - started) * 1000}
+
+    def prepare_yara():
+        start = time.perf_counter()
+        engine = _load_yara(use_yara_bundle)
+        elapsed = (time.perf_counter() - start) * 1000
+        scanner.setup_timings_ms['yara_setup'] = elapsed
+        scanner.setup_timings_ms['scanner_setup'] += elapsed
+        return engine
+
+    if worker_overlap:
+        scanner.cache_capacity = 0
+        scanner.worker_yara_loader = prepare_yara
+    else:
+        scanner.yara_engine = prepare_yara()
     return scanner

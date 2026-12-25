@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "version": "archive2025-runtime-v1",
+  "license": "project-authored and attributed upstream-derived candidates; retain per-rule source notices",
+  "sample_execution": false,
+  "rules": [
+    {
+      "file": "archive_feature_obfuscatedservicedropper.yml",
+      "sha256": "820a5abd863ab3b711070057656f7bec4d1c0790187b8756ece283d6b57dcf99",
+      "source": "archive:Malware2025_1/index8/static-feature-review",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_ObfuscatedServiceDropper",
+      "samples": [
+        "archive:Malware2025_1/index8"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_loaderrepacker.yml",
+      "sha256": "9fdd9ab60c7642af36df8936e2cd2cac1921df163fb1af5cb4702801bfed56e4",
+      "source": "archive:Malware2025_1/index14/static-feature-review",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_LoaderRepacker",
+      "samples": [
+        "archive:Malware2025_1/index14"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_vuwpackedpe.yml",
+      "sha256": "05dc0cf57f783af2aef0b42dcc9c9d01de913265834755b615d4fb984bfa9226",
+      "source": "archive:Malware2025_1/index2/static-feature-review; yarGen-assisted discovery",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_VuwPackedPE",
+      "samples": [
+        "archive:Malware2025_1/index2"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_powershellkeylogmail.yml",
+      "sha256": "00a8fc9da4404602c153b688d760c6fe75e80aa84aa7f0ca02260cd8c50fd56b",
+      "source": "archive:Malware2025_1/index14400/static-miss-review-r4",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_PowerShellKeylogMail",
+      "samples": [
+        "archive:Malware2025_1/index14400/static-miss-review-r4"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_saintgangcollection.yml",
+      "sha256": "fd0d61ba4e6791ac8d8f035690332ab3dc37289c30d88e17dc01f3eeddb51f6c",
+      "source": "archive:Malware2025_1/index55798/static-miss-review-r4",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_SaintgangCollection",
+      "samples": [
+        "archive:Malware2025_1/index55798/static-miss-review-r4"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_xllmediastager.yml",
+      "sha256": "a6ac0c060f8bfcada839705f497431f75d40c16269e6f68752ba086af066348c",
+      "source": "archive:Malware2025_1/index7880/static-miss-review-r5",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_XllMediaStager",
+      "samples": [
+        "archive:Malware2025_1/index7880/static-miss-review-r5"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_blackshadesreportartifacts.yml",
+      "sha256": "3dbd69c124cd188ce6cd86dbd1563c5df1eff7087a87548dcf8dce78097635ee",
+      "source": "archive:Malware2025_1/index8140/static-first-full-batch-miss-review-r7",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_BlackshadesReportArtifacts",
+      "samples": [
+        "archive:Malware2025_1/index8140/static-first-full-batch-miss-review-r7"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_onioncommandclient.yml",
+      "sha256": "d27c301c794a9d1fb9a82fcb64963c81aaf00b6c3fd582fb742b23f4f7789e58",
+      "source": "archive:Malware2025_1/index529/static-first-full-batch-miss-review-r7",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_OnionCommandClient",
+      "samples": [
+        "archive:Malware2025_1/index529/static-first-full-batch-miss-review-r7"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_bbcctnetworkcleanup.yml",
+      "sha256": "761f646f8861ad4b5e4d7d370fd161741c346d5d452958cf136654e8c1bfa259",
+      "source": "archive:Malware2025_1/index1873/static-first-full-batch-miss-review-r7",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_BbcctNetworkCleanup",
+      "samples": [
+        "archive:Malware2025_1/index1873/static-first-full-batch-miss-review-r7"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_telemetryfodhelperstage.yml",
+      "sha256": "69476c0a6069d9a1b6f0479bc066cddcefe49de87f1579451a1630c270ae33af",
+      "source": "archive:Malware2025_1/index6533/static-first-full-batch-miss-review-r7",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_TelemetryFodhelperStage",
+      "samples": [
+        "archive:Malware2025_1/index6533/static-first-full-batch-miss-review-r7"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_user32batchpolicystage.yml",
+      "sha256": "63120f26c6308684002447ba354a704f2acd0a4edbafad0300d04a4303d10c8c",
+      "source": "archive:Malware2025_1/index6491/bulk-static-feature-review-r9",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_User32BatchPolicyStage",
+      "samples": [
+        "archive:Malware2025_1/index6491/bulk-static-feature-review-r9"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_termservicewinsartifacts.yml",
+      "sha256": "dd0223ad44c850da4d5b9737dfa49b054c60f7a67db6ab1753b08698523b5c86",
+      "source": "archive:Malware2025_1/index9303/bulk-static-feature-review-r9",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_TermServiceWinsArtifacts",
+      "samples": [
+        "archive:Malware2025_1/index9303/bulk-static-feature-review-r9"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_keylogremotethread.yml",
+      "sha256": "fe3dd47e4655906cc4fc965e18282d81ec5e36f8498ccb60c2cd1a2dd557123f",
+      "source": "archive:Malware2025_1/index5958/consolidated-structural-review-r10",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_KeylogRemoteThread",
+      "samples": [
+        "archive:Malware2025_1/index5958/consolidated-structural-review-r10"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_passwordguardinjectionartifacts.yml",
+      "sha256": "23b000683e0616b4758f5e93e1521f2a0c9eb3b98a1e8d690d4ae3942d634df4",
+      "source": "archive:Malware2025_1/index320/missed-static-feature-review-r11",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_PasswordGuardInjectionArtifacts",
+      "samples": [
+        "archive:Malware2025_1/index320/missed-static-feature-review-r11"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_delphikeylogcommandartifacts.yml",
+      "sha256": "73820454b619f8407e084efc95a64c1703b71cbd05914b11f8d2a599bd4b53ee",
+      "source": "archive:Malware2025_1/index1569/missed-static-feature-review-r11",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_DelphiKeylogCommandArtifacts",
+      "samples": [
+        "archive:Malware2025_1/index1569/missed-static-feature-review-r11"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_sbuddycollectionartifacts.yml",
+      "sha256": "018e5167bc08d2a61d7106c2ad091499bd217d3fbfe8dda8c593ab9760b56271",
+      "source": "archive:Malware2025_1/index3283/missed-static-feature-review-r11",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_SbuddyCollectionArtifacts",
+      "samples": [
+        "archive:Malware2025_1/index3283/missed-static-feature-review-r11"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "feedback_feature_pingpongclient.yml",
+      "sha256": "eaf29f0732763ccaa61e6e6072f70cfdfb29ce2a1e170865743df3341275834c",
+      "source": "feedback:Malware2023/round-001/development PE index 10",
+      "kind": "runtime_candidate",
+      "feature_set": "Feedback_Feature_PingPongClient",
+      "samples": [
+        "feedback:Malware2023/round-001/development PE index 10"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_dualsectionlauncher.yml",
+      "sha256": "9edd3a476ea75d65162a1e55bd5f7a7bf58a87196e418289f0a589254e03c7aa",
+      "source": "archive:Malware2023/index31/static-feature-review-20261217-1933",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_DualSectionLauncher",
+      "samples": [
+        "archive:Malware2023/index31"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_pokerdnsscreen.yml",
+      "sha256": "ab1258bff238bcccc68aa4b9195b22d4f36d6a0faacb0385ca285f4112a19666",
+      "source": "archive:Malware2023/index39/static-data-and-import-review-20261217",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_PokerDnsScreen",
+      "samples": [
+        "archive:Malware2023/index39/static-data-and-import-review-20261217"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    },
+    {
+      "file": "archive_feature_buddytransfer.yml",
+      "sha256": "39122ad81ccac79a33f2c1eeaaa37743151eae0357bccc100a4c1b7a573f1dc7",
+      "source": "archive:Malware2023/index50/static-project-transport-review-20261217",
+      "kind": "runtime_candidate",
+      "feature_set": "Archive_Feature_BuddyTransfer",
+      "samples": [
+        "archive:Malware2023/index50/static-project-transport-review-20261217"
+      ],
+      "validation": "unvalidated_on_real_sample_telemetry"
+    }
+  ]
+}

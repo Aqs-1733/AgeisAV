@@ -1,0 +1,53 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index11/r13-variant-review; archive:Malware2025_1/index61/r13-variant-review; archive:Malware2025_1/index221/r13-variant-review;
+  archive:Malware2025_1/index2408/r13-variant-review; archive:Malware2025_1/index5397/r13-variant-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PdfStrikQtLinkFarm
+id: b110622f-46b6-5d2a-8c2f-8e4b9d6e6844
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_PdfStrikQtLinkFarm
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Pattern_producer:
+    Pattern_producer: present
+  select_Pattern_route:
+    Pattern_route: present
+  select_Pattern_image:
+    Pattern_image: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  select_Guard_6:
+    Guard_6: present
+  select_Pattern_qt:
+    Pattern_qt: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Pattern_producer
+    and select_Pattern_route and select_Pattern_image and select_Guard_4 and select_Guard_5 and select_Guard_6 and
+    select_Pattern_qt)
+x_aegisav:
+  feature_set: Archive_Feature_PdfStrikQtLinkFarm
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index11/r13-variant-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

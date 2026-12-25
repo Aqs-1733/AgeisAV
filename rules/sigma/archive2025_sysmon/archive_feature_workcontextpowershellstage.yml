@@ -1,0 +1,33 @@
+title: AegisAV Behavior Candidate - Archive_Feature_WorkContextPowerShellStage
+id: 1f78b202-f5d0-514d-8257-b34f2e8554e0
+status: experimental
+author: AegisAV course integration
+level: medium
+description: Behavior hypothesis derived from reviewed static capabilities. Requires real Windows Sysmon events;
+  the static original does not establish this event occurred or identify a malware family.
+references:
+- archive:Malware2025_1/index1223/static-first-full-batch-miss-review-r7
+logsource:
+  product: windows
+  service: sysmon
+  category: process_creation
+detection:
+  selection_parent:
+    ParentImage|endswith: \java.exe
+  selection_child:
+    Image|endswith: \powershell.exe
+  selection_command:
+    CommandLine|contains|all:
+    - DownloadFile
+    - http://fk.openyourass.club/download.exe
+    - '%SystemRoot%/Temp/whdwfkwirutkqzl31995.exe'
+  condition: selection_parent and selection_child and selection_command
+falsepositives:
+- Authorized administration, testing, web application tasks or add-in installation; corroboration required
+x_aegisav:
+  paired_static_feature_set: Archive_Feature_WorkContextPowerShellStage
+  reference_label: unknown
+  basis: static_capability_behavior_hypothesis
+  required_sensor: real Windows Sysmon events with complete selected fields
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

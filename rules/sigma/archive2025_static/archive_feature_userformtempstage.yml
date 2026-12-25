@@ -1,0 +1,43 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index1501/static-first-full-batch-miss-review-r7
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_UserFormTempStage
+id: f0aaec14-2f7d-5e4d-8d8e-26a957cffbbf
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_UserFormTempStage
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_form:
+    Pattern_form: present
+  select_Pattern_stream:
+    Pattern_stream: present
+  select_Pattern_stage:
+    Pattern_stage: present
+  select_Pattern_invoke:
+    Pattern_invoke: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_form and select_Pattern_stream
+    and select_Pattern_stage and select_Pattern_invoke))
+x_aegisav:
+  feature_set: Archive_Feature_UserFormTempStage
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index1501/static-first-full-batch-miss-review-r7
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

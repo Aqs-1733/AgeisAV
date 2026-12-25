@@ -1,0 +1,47 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index1569/missed-static-feature-review-r11
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_DelphiKeylogCommandArtifacts
+id: 02173e5f-7296-5fab-95bf-6ff86c887ecc
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_DelphiKeylogCommandArtifacts
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_keylog:
+    Pattern_keylog: present
+  select_Pattern_download:
+    Pattern_download: present
+  select_Pattern_reply:
+    Pattern_reply: present
+  select_Guard_3:
+    Guard_3: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_keylog and select_Pattern_download
+    and select_Pattern_reply) and select_Guard_3 and select_Guard_4 and select_Guard_5)
+x_aegisav:
+  feature_set: Archive_Feature_DelphiKeylogCommandArtifacts
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index1569/missed-static-feature-review-r11
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

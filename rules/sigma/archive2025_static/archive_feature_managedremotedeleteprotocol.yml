@@ -1,0 +1,53 @@
+status: experimental
+author: AegisAV course integration; attributed public marker references; GPL-2.0
+references:
+- archive:Malware2025_1/index3554/missed-static-feature-review-r11; reference:quality/public_candidates/yara/58f2e83f91df_RAT_Njrat.yar
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_ManagedRemoteDeleteProtocol
+id: 8e04cbb9-bf05-5137-b875-88bf58013775
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_ManagedRemoteDeleteProtocol
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_protocol:
+    Pattern_protocol: present
+  select_Pattern_firewall:
+    Pattern_firewall: present
+  select_Pattern_os:
+    Pattern_os: present
+  select_Pattern_registry:
+    Pattern_registry: present
+  select_Pattern_delete1:
+    Pattern_delete1: present
+  select_Pattern_delete2:
+    Pattern_delete2: present
+  select_Pattern_delete3:
+    Pattern_delete3: present
+  select_Guard_3:
+    Guard_3: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Pattern_protocol and select_Pattern_firewall
+    and select_Pattern_os and select_Pattern_registry and (select_Pattern_delete1 or select_Pattern_delete2 or select_Pattern_delete3)
+    and select_Guard_3)
+x_aegisav:
+  feature_set: Archive_Feature_ManagedRemoteDeleteProtocol
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index3554/missed-static-feature-review-r11
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: upstream_derived_reviewed_candidate
+  upstream_license: GPL-2.0; retain referenced source notices

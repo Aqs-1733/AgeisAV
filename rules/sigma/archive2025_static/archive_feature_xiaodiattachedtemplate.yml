@@ -1,0 +1,41 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index489/bulk-static-feature-review-r9
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_XiaodiAttachedTemplate
+id: 76ffe610-1892-554e-bd64-50f57817a74d
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_XiaodiAttachedTemplate
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_relation:
+    Pattern_relation: present
+  select_Pattern_target:
+    Pattern_target: present
+  select_Pattern_external:
+    Pattern_external: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_relation and select_Pattern_target
+    and select_Pattern_external))
+x_aegisav:
+  feature_set: Archive_Feature_XiaodiAttachedTemplate
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index489/bulk-static-feature-review-r9
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

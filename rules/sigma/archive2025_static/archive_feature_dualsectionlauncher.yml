@@ -1,0 +1,52 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index31/static-feature-review-20261217-1933
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_DualSectionLauncher
+id: f895b54b-2eac-5944-9b60-8bc67bb5be90
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_DualSectionLauncher
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Guard_4:
+    Guard_4: present
+  select_Pattern_game:
+    Pattern_game: present
+  select_Pattern_security:
+    Pattern_security: present
+  select_Guard_5:
+    Guard_5: present
+  select_Guard_6:
+    Guard_6: present
+  select_Guard_7:
+    Guard_7: present
+  select_Guard_8:
+    Guard_8: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Guard_4
+    and select_Pattern_game and select_Pattern_security and select_Guard_5 and select_Guard_6 and select_Guard_7
+    and select_Guard_8)
+x_aegisav:
+  feature_set: Archive_Feature_DualSectionLauncher
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index31
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

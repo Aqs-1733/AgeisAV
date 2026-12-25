@@ -1,0 +1,35 @@
+status: experimental
+author: AegisAV course integration
+references:
+- feedback:Malware2023/round-001/development PE index 10
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 API Candidate - Feedback_Feature_PingPongClient
+id: aca5d447-a875-5bd1-b7e9-eb736109e4b3
+description: Capability-derived candidate for actual per-process API telemetry. Static imports do not prove these
+  calls occurred; attempts do not prove success. Same-process co-occurrence is required but order and target binding
+  remain unproven.
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|createprocessa|'
+    - '|gettempfilenamea|'
+    - '|shellexecutea|'
+    - '|connect|'
+    - '|recv|'
+  condition: selection_apis
+x_aegisav:
+  samples:
+  - feedback:Malware2023/round-001/development PE index 10
+  paired_static_feature_set: Feedback_Feature_PingPongClient
+  required_sensor: actual_per_process_user_mode_API_trace
+  basis: static_import_capability_candidate_only
+  validation: unvalidated_on_real_sample_telemetry
+  sequence_order_proven: false
+  call_argument_binding_proven: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown

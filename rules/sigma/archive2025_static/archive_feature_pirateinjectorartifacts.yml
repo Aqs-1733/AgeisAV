@@ -1,0 +1,47 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index2744/static-first-full-batch-miss-review-r7
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PirateInjectorArtifacts
+id: 4519f017-0956-5885-9e6e-9ba1d0d73d3f
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_PirateInjectorArtifacts
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_project:
+    Pattern_project: present
+  select_Pattern_name:
+    Pattern_name: present
+  select_Pattern_resource:
+    Pattern_resource: present
+  select_Pattern_webhook:
+    Pattern_webhook: present
+  select_Pattern_download:
+    Pattern_download: present
+  select_Guard_3:
+    Guard_3: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_project and select_Pattern_name
+    and select_Pattern_resource and select_Pattern_webhook and select_Pattern_download) and select_Guard_3)
+x_aegisav:
+  feature_set: Archive_Feature_PirateInjectorArtifacts
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index2744/static-first-full-batch-miss-review-r7
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

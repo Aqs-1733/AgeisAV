@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "version": "archive2025-sysmon-v1",
+  "license": "project authored; private course use",
+  "rules": [
+    {
+      "file": "archive_feature_defenderdisablebatch.yml",
+      "sha256": "3eee513eaf8b3c60e7b4a3394dfbf6a7f506300626f26c7d410a433d33574c7d",
+      "source": "archive:Malware2025_1/index57373/static-miss-review-r5",
+      "kind": "runtime_candidate"
+    },
+    {
+      "file": "archive_feature_macrostartupdllstage.yml",
+      "sha256": "8ba4da7ddc8e73632e20eca768723509011d8b449c48e1d5d858e4b5673dba40",
+      "source": "archive:Malware2025_1/index53375/static-miss-review-r5",
+      "kind": "runtime_candidate"
+    },
+    {
+      "file": "archive_feature_indowebshell.yml",
+      "sha256": "f8cde385de670ddf9129183aa4dfb6670b4aad25ef411c96adebd5a0042cece5",
+      "source": "archive:Malware2025_2/index27230/static-miss-review-r5",
+      "kind": "runtime_candidate"
+    },
+    {
+      "file": "archive_feature_workcontextpowershellstage.yml",
+      "sha256": "e6508a6ce979e0a3cdd6b476f71d83fb73b845f970418156222200b71221bf67",
+      "source": "archive:Malware2025_1/index1223/static-first-full-batch-miss-review-r7",
+      "kind": "runtime_candidate"
+    },
+    {
+      "file": "archive_feature_user32batchpolicystage.yml",
+      "sha256": "656086b455617c333af9b7b7f47283d7fa3964466a6ed4c25988af34a568788b",
+      "source": "archive:Malware2025_1/index6491/bulk-static-feature-review-r9",
+      "kind": "runtime_candidate"
+    },
+    {
+      "file": "archive_feature_embeddedp2plures.yml",
+      "sha256": "01bffbb8a13f3310472aab9b836a280a811539e58fea16a8bafa7c3f1af931cb",
+      "source": "archive:Malware2025_1/index3251/consolidated-structural-review-r10",
+      "kind": "runtime_candidate"
+    }
+  ]
+}

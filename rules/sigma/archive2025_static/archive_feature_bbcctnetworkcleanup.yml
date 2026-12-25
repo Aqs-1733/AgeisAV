@@ -1,0 +1,49 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index1873/static-first-full-batch-miss-review-r7
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_BbcctNetworkCleanup
+id: adf429ba-69f5-5593-99de-579d4cf814aa
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_BbcctNetworkCleanup
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_program:
+    Pattern_program: present
+  select_Pattern_debug:
+    Pattern_debug: present
+  select_Pattern_cleanup:
+    Pattern_cleanup: present
+  select_Pattern_thread:
+    Pattern_thread: present
+  select_Guard_3:
+    Guard_3: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_program and select_Pattern_debug
+    and select_Pattern_cleanup and select_Pattern_thread) and select_Guard_3 and select_Guard_4 and select_Guard_5)
+x_aegisav:
+  feature_set: Archive_Feature_BbcctNetworkCleanup
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index1873/static-first-full-batch-miss-review-r7
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

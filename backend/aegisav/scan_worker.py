@@ -6,7 +6,7 @@ import time
 from .scan_process import MAX_REPORT, contain_worker
 
 
-def main(*, include_other=False, scan_invalid_pe=False, defer_ml=False):
+def main(*, include_other=False, scan_invalid_pe=False, defer_ml=False, clamav_timeout=None):
     contain_worker()
     from .file_formats import require_static_format
     from .limits import file_limit
@@ -19,8 +19,11 @@ def main(*, include_other=False, scan_invalid_pe=False, defer_ml=False):
         import_started = time.perf_counter()
         from .runtime import build_scanner
         import_ms = (time.perf_counter() - import_started) * 1000
-        scanner = build_scanner(use_yara_bundle=True, enable_ml=file_format == "pe")
+        scanner = build_scanner(use_yara_bundle=True, enable_ml=file_format == "pe",
+                                worker_overlap=not defer_ml)
         scanner.cache_capacity = 0  # This worker returns exactly one report.
+        if clamav_timeout is not None:
+            scanner.clamav_engine.timeout_seconds = clamav_timeout
         message = {'report':scanner.scan(data, include_other=include_other, scan_invalid_pe=scan_invalid_pe,
                                          defer_ml=defer_ml)}
         message['report']['worker_stages'] = {

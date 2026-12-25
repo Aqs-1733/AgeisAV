@@ -20,6 +20,28 @@ CASES = json.loads((Path(__file__).parent / "fixtures/multiformat_tokens.json").
 
 def fixture(rid, markers, codec="utf-8"):
     prefix = b""
+    if rid == "Aegis_HTML_VBScriptHexDrop":
+        return (" [INERT] ".join(markers) + "</script>").encode(codec)
+    if rid.startswith("Aegis_APK_"):
+        body = "\0".join(markers).encode(codec)
+        return b"\x03\x00\x08\x00" + (len(body) + 8).to_bytes(4, "little") + body
+    if rid == "Aegis_PDF_HiddenDuplicateLink":
+        zero, entry, link, pdf = [m if m in markers else "" for m in CASES[rid]]
+        visible = "/Rect [10  20  150  40 ]"
+        return (f"%PDF-1.4\n{link} {zero} {entry}\n{link} {visible} {entry}\n"
+                + f"{link} {visible} {pdf}\n" * 10).encode(codec)
+    if rid == "Aegis_JavaScript_ObfuscatedRedirect":
+        return " [INERT] ".join(m * n for m, n in zip(CASES[rid], (12, 24, 1, 1, 1, 1))
+                                if m in markers).encode(codec)
+    if rid == "Aegis_MIME_AttachedCredentialPost":
+        return "\r\n".join(markers).encode(codec)
+    if rid == "Aegis_PDF_ExternalSubmit":
+        action, submit, target = [m if m in markers else "" for m in CASES[rid]]
+        return f"%PDF-1.4\n{action} << {submit} {target} >>".encode(codec)
+    if rid == "Aegis_HTML_CredentialPost":
+        form, password, action, method, decode, redirect = [m if m in markers else "" for m in CASES[rid]]
+        return (f'{form} {action}example.invalid" {method}><input {password}></form>'
+                f' [INERT] {decode} [INERT] {redirect}').encode(codec)
     if "_PDF_" in rid:
         prefix = b"%PDF-1.4\n"
     elif "_RTF_" in rid:
@@ -40,10 +62,146 @@ def matches(engine, data):
     return {item["rule_id"] for item in result["evidence"]}
 
 
+@pytest.mark.parametrize("body,expected", [
+    ("/OpenAction << /S /SubmitForm /F (http://example.invalid/form) >>", True),
+    ("/OpenAction 5 0 R << /F(https://example.invalid)/S/SubmitForm >>", True),
+    ("/OpenAction << /S /SubmitForm >> << /F (https://example.invalid/) >>", False),
+    ("/OpenAction << /S /SubmitForm /URI (https://example.invalid/) >>", False),
+    ("/OpenAction << /S /SubmitForm /F (local.pdf) >>", False),
+    ("/OpenAction << /S /SubmitFormExtra /F (https://example.invalid/) >>", False),
+    ("/OpenActionX << /S /SubmitForm /F (https://example.invalid/) >>", False),
+])
+def test_pdf_external_submit_target(engine, body, expected):
+    hits = matches(engine, b"%PDF-1.4\n" + body.encode())
+    assert ("Aegis_PDF_ExternalSubmit" in hits) is expected
+
+
+def test_mime_credential_post_requires_attachment_context(engine):
+    rid = "Aegis_MIME_AttachedCredentialPost"
+    data = fixture(rid, CASES[rid])
+    for control in (
+        data.replace(b"attachment", b"inline"),
+        data.replace(b"https://example.invalid/", b"/login"),
+        data.replace(b"text/html", b"text/plain"),
+        data.replace(b".ajax(", b"Content-Type: text/plain\r\n.ajax("),
+        data.replace(b"POST", b"GET"),
+    ):
+        assert rid not in matches(engine, control)
+
+
+@pytest.mark.parametrize("codec", ["utf-8", "utf-16"])
+def test_encoded_eval_ignores_identifier_suffix(engine, codec):
+    rid = "Aegis_JavaScript_EncodedEval"
+    tokens = [t.replace("eval(", "def_eval(") for t in CASES[rid]]
+    assert rid not in matches(engine, fixture(rid, tokens, codec))
+
+
+@pytest.mark.parametrize("codec", ["utf-8", "utf-16le"])
+def test_javascript_literal_module_lookup_is_not_dynamic_eval(engine, codec):
+    rid = "Aegis_JavaScript_EncodedEval"
+    markers = " ".join(CASES[rid]).replace("(", "  (")
+    assert rid in matches(engine, markers.encode(codec))
+    lookup = markers.replace("eval  (", """eval("require") eval ('require.resolve(variable)')""")
+    assert rid not in matches(engine, lookup.encode(codec))
+    assert rid in matches(engine, (lookup + " eval (fixture)").encode(codec))
+
+
+def test_password_bot_message_must_be_close_to_endpoint(engine):
+    rid = "Aegis_HTML_PasswordBotSubmit"
+    page = fixture(rid, CASES[rid])
+    assert rid not in matches(engine, page.replace(b"/sendMessage", b"x"*513 + b"/sendMessage"))
+    assert rid not in matches(engine, page.replace(b'password', b'text'))
+
+
+def test_apk_control_combination_in_compressed_manifest(engine):
+    rid = "Aegis_APK_SMSOverlayControl"
+    tokens = CASES[rid]
+    assert matches(engine, apk_fixture(fixture(rid, tokens, "utf-16le"))) == {rid}
+    assert rid not in matches(engine, apk_fixture(fixture(rid, tokens[:3])))
+
+
+def test_redirect_requires_dense_script_markers(engine):
+    rid = "Aegis_JavaScript_ObfuscatedRedirect"
+    data = fixture(rid, CASES[rid])
+    assert rid not in matches(engine, data.replace(b"function(){return", b"", 1))
+    assert rid not in matches(engine, data.replace(br"\x41", b"", 1))
+
+
+def test_pdf_duplicate_requires_hidden_rect_and_same_target(engine):
+    rid = "Aegis_PDF_HiddenDuplicateLink"
+    data = fixture(rid, CASES[rid])
+    for control in (
+        data.replace(b"10  20  10  20", b"10  20  15  20"),
+        data.replace(b"example.invalid", b"another.invalid", 1),
+        data.replace(b"/URI", b"/Text", 1),
+        data.replace(b"guide.pdf", b"guide.htm", 1),
+    ):
+        assert rid not in matches(engine, control)
+
+
+def apk_fixture(manifest, compression=zipfile.ZIP_DEFLATED, marker="classes.dex"):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", compression=compression) as archive:
+        archive.writestr("AndroidManifest.xml", manifest)
+        archive.writestr(marker, b"inert")
+    return stream.getvalue()
+
+
+@pytest.mark.parametrize("compression", [zipfile.ZIP_DEFLATED, zipfile.ZIP_STORED])
+def test_apk_manifest_scoped_evidence(engine, compression):
+    rid = "Aegis_APK_AdminAccessibilitySMS"
+    result = engine.scan(apk_fixture(fixture(rid, CASES[rid], "utf-16le"), compression))
+    assert result["risk_signal"] == "suspicious"
+    hit, = result["evidence"]
+    assert (hit["rule_id"], hit["scope"], hit["member"]) == (rid, "apk_manifest", "AndroidManifest.xml")
+    assert not matches(engine, apk_fixture(fixture(rid, CASES[rid][:-1]), compression))
+
+
+def test_resource_apk_without_dex_requires_root_marker(engine):
+    rid = "Aegis_APK_AdminAccessibilitySMS"
+    manifest = fixture(rid, CASES[rid], "utf-16le")
+    data = apk_fixture(manifest, marker="resources.arsc")
+    assert binary_layout_hint(data) == "apk"
+    hit, = engine.scan(data)["evidence"]
+    assert (hit["rule_id"], hit["scope"]) == (rid, "apk_manifest")
+    assert not matches(engine, apk_fixture(b"inert", marker="resources.arsc"))
+    nested = apk_fixture(manifest, marker="assets/resources.arsc")
+    assert binary_layout_hint(nested) == "zip"
+    assert not matches(engine, nested)
+
+
+def test_apk_manifest_failure_is_not_a_negative(engine):
+    oversized = apk_fixture(b"X" * (1024**2 + 1))
+    damaged = apk_fixture(b"ABCDE", zipfile.ZIP_STORED).replace(b"ABCDE", b"abcde")
+    with pytest.warns(UserWarning, match="Duplicate name"):
+        stream = io.BytesIO(apk_fixture(b"first"))
+        with zipfile.ZipFile(stream, "a") as archive:
+            archive.writestr("AndroidManifest.xml", b"second")
+    for invalid in (oversized, damaged, stream.getvalue()):
+        assert engine.scan(invalid)["status"] == "error"
+
+
+def test_vbscript_hex_drop_rejects_separate_blocks_and_short_data(engine):
+    rid = "Aegis_HTML_VBScriptHexDrop"
+    data = fixture(rid, CASES[rid])
+    assert not matches(engine, data.replace(b".Run", b"</script><script>.Run"))
+    assert not matches(engine, data.replace(b"A" * 128, b"A" * 10))
+    assert not matches(engine, data.replace(b".Run", b".Runtime"))
+
+
+def test_protected_telephony_requires_a_complete_permission_group(engine):
+    rid = "Aegis_APK_ProtectedTelephony"
+    common = CASES[rid][:-3]
+    sms = ["android.permission." + name for name in ("READ_SMS", "RECEIVE_SMS", "SYSTEM_ALERT_WINDOW")]
+    assert matches(engine, apk_fixture(fixture(rid, common + sms, "utf-16le"))) == {rid}
+    for markers in (common, common[1:] + sms, common + sms[:2] + CASES[rid][-1:]):
+        assert not matches(engine, apk_fixture(fixture(rid, markers)))
+
+
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 372
+    assert len(engine.metadata) == 381
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")
@@ -72,6 +230,49 @@ def test_shared_shell_marker_in_combined_rules(engine, codec):
     rid = "Aegis_VBScript_StreamLaunch"
     tokens = [token.swapcase() for token in CASES[rid]]
     assert matches(engine, fixture(rid, tokens, codec)) == {rid}
+
+
+@pytest.mark.parametrize("codec", ["utf-8", "utf-16"])
+@pytest.mark.parametrize("quote", ["'", '"'])
+@pytest.mark.parametrize("space", ["", "  "])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_credential_post_requires_same_form_attributes(engine, codec, quote, space, reverse):
+    def attr(name, value):
+        return f"{name}{space}={space}{quote}{value}{quote}"
+
+    action = attr("action", "https://example.invalid")
+    method = attr("method", "POST")
+    fields = [method, action] if reverse else [action, method]
+    form = "<form " + " ".join(fields) + ">"
+    password = "<input " + attr("type", "password") + ">"
+    labels = " [label] atob( [label] location.replace("
+    page = form + password + "</form>" + labels
+    assert matches(engine, page.encode(codec)) == {"Aegis_HTML_CredentialPost"}
+    for negative in (f"<form {action}></form><form {method}>" + password + labels,
+                     page.replace("type", "data-type"), page.replace("method", "data-method"),
+                     page.replace("action", "data-action"), page.replace("atob(", "none")):
+        assert not matches(engine, negative.encode(codec))
+
+
+def test_tiny_frame_attributes_must_belong_to_one_remote_frame(engine):
+    rid = "Aegis_HTML_TinyExternalFrame"
+    original = fixture(rid, CASES[rid])
+    for changed in (original.replace(b" width", b"></iframe><iframe width"),
+                    original.replace(b"src=", b"data-src="),
+                    original.replace(b"height='0'", b"height='100'"),
+                    original.replace(b"http://", b"https://"),
+                    original.replace(b"width=", b"data-width=")):
+        assert rid not in matches(engine, changed)
+
+
+def test_rtf_object_hex_is_scoped_to_package_data(engine):
+    header = br"{\rtf1\object\objclass Package\objdata "
+    marker = b"wscript.exe".hex().upper().encode()
+    assert matches(engine, header + b"0102\r\n00" + marker + b"}") == {"Aegis_RTF_EmbeddedPackage"}
+    for negative in (header + b"}" + marker, header + b"00" * 257 + marker,
+                     header.replace(b"Package", b"Image") + marker, header + marker[:-2],
+                     b"plain " + header + marker):
+        assert not matches(engine, negative)
 
 
 def test_repeated_patterns_and_size_budget(engine):
@@ -114,6 +315,17 @@ def test_office_directory_only(root, main, expected):
             archive.writestr(name, b"empty")
     assert binary_layout_hint(stream.getvalue()) == expected
     assert binary_layout_hint(stream.getvalue()[:-1]) is None
+
+
+@pytest.mark.parametrize("macro", [False, True])
+def test_binary_excel_workbook_layout(macro):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        archive.writestr("[Content_Types].xml", b"")
+        archive.writestr("xl/workbook.bin", b"")
+        if macro:
+            archive.writestr("xl/vbaProject.bin", b"")
+    assert binary_layout_hint(stream.getvalue()) == ("excel_macro" if macro else "excel")
 
 
 def test_document_signatures():

@@ -1,0 +1,35 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index5958/consolidated-structural-review-r10
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 API Candidate - Archive_Feature_KeylogRemoteThread
+id: 80129696-3a4d-5920-b2c6-d7eea98086ba
+description: Capability-derived candidate for actual per-process API telemetry. Static imports do not prove these
+  calls occurred; attempts do not prove success. Same-process co-occurrence is required but order and target binding
+  remain unproven.
+logsource:
+  product: aegisav
+  category: process_api_summary
+detection:
+  selection_apis:
+    ApiNames|contains|all:
+    - '|rtlcreateuserthread|'
+    - '|createremotethread|'
+    - '|virtualallocex|'
+    - '|writeprocessmemory|'
+    - '|regsetvalueexa|'
+  condition: selection_apis
+x_aegisav:
+  samples:
+  - archive:Malware2025_1/index5958/consolidated-structural-review-r10
+  paired_static_feature_set: Archive_Feature_KeylogRemoteThread
+  required_sensor: actual_per_process_user_mode_API_trace
+  basis: static_import_capability_candidate_only
+  validation: unvalidated_on_real_sample_telemetry
+  sequence_order_proven: false
+  call_argument_binding_proven: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "version": "archive2025-web-v1",
+  "license": "project authored; private course use",
+  "rules": [
+    {
+      "file": "frontier_form_submission.yml",
+      "sha256": "c1842f3b6a0a631fedf5eda2923407672efac3d481d66e45893a50074a6abce8"
+    },
+    {
+      "file": "ajax_credential_post.yml",
+      "sha256": "04a8a1c31405c6b808151d3b03520b91957bb78d0a40264a3e8404b6e06cb027"
+    },
+    {
+      "file": "external_mhtml_campaign_request.yml",
+      "sha256": "418d87dfc5faee11cd6c92c0477cb443f6141d6c8c1d224d16a0c2430fab3908"
+    },
+    {
+      "file": "mail_upgrade_form_submission.yml",
+      "sha256": "4013a60a1b9e8825a1d65d972dc19e5fe3d6a76973292d1104e9d494b532d7b6"
+    },
+    {
+      "file": "farmtech_credential_post.yml",
+      "sha256": "ace96f04bf451f1b7639bb2d4be0c1bd35b4756846e211fb312dc0e1b08cf591"
+    },
+    {
+      "file": "external_ole_document_request.yml",
+      "sha256": "87e0cf0cad22ff01705303c30326d7d4fa4ae9e53ed38ffe10278399c8eb1e1b"
+    },
+    {
+      "file": "xiaodi_template_request.yml",
+      "sha256": "72ff54be582e130d0274847157fadba379853486e7cecafce8e7e506577ea866"
+    },
+    {
+      "file": "musnscer_campaign_post.yml",
+      "sha256": "4a7bef7fccc6634cb98e3b57fc0f35c3775e908875a74ae81dd785e4209c77c1"
+    },
+    {
+      "file": "jonassing_campaign_post.yml",
+      "sha256": "773d23956d521d966098766896ee67771e346192fad44b432abd706f827b061f"
+    },
+    {
+      "file": "formspree_campaign_post.yml",
+      "sha256": "c3f807ac6b529ac300002676385d1a965146c5d2fd53eaac689cb57c94b33c86"
+    },
+    {
+      "file": "pdf_uplcv_navigation.yml",
+      "sha256": "766b97477c73312edb6a48a3a9de90b7268b619c4d9fcc1b12f536c9227358c0"
+    },
+    {
+      "file": "pdf_feedproxy_uplcv_navigation.yml",
+      "sha256": "3bf1914cb77a5a7d3aad4e3b6a6df03fab030b25148d4bbd32cce54f0002ac18"
+    },
+    {
+      "file": "archive_feature_excelrebelcredentialpost.yml",
+      "sha256": "483af0c155db0ef390db8463c06fcbeeea387ba7a53a6cd60501cd79c1d49999"
+    },
+    {
+      "file": "archive_feature_owacardomaincredentialpost.yml",
+      "sha256": "139cad83b7f40db820c669c2d9617bd57f08c353719f2326232442d0aa0c6cd5"
+    },
+    {
+      "file": "archive_feature_outlookmynaknextpost.yml",
+      "sha256": "ad133b533cf1ae18e44df7a870e2fa0fe769ef5a337bce3bd308f95681fb231e"
+    },
+    {
+      "file": "archive_feature_officecosylinextpost.yml",
+      "sha256": "ccef9681d00f06fa7c414a8148f7be13314ca6dbb91f210322c74ab9fc99ebb4"
+    },
+    {
+      "file": "archive_feature_multiproviderdijechdocumentpost.yml",
+      "sha256": "6ded22c7dc7a4c5fe9cb777a2207beefe375ad95c24494826a9b5355f55ff75a"
+    },
+    {
+      "file": "archive_feature_officekrishnavalvenextpost.yml",
+      "sha256": "03716690a531328c538aeb757f6ba55189ef06ab6a7eb3fd9aee9d6e20c94229"
+    },
+    {
+      "file": "archive_feature_radiantrobewebmailpost.yml",
+      "sha256": "d66ad2104530bc1e0208c12296ddc124ae9e3fe24f533294221fa55f5cd19287"
+    },
+    {
+      "file": "archive_feature_officepleskpdfcredentialpost.yml",
+      "sha256": "22ddc35b3ed8bed90689021503b6f24f1b6c435dfd545aa20a9757d15ff241fb"
+    },
+    {
+      "file": "archive_feature_officegofilecredentialpost.yml",
+      "sha256": "68d02a83c3ab12c15fc1c632f2baac4554f365349caeb97a3297c7394dfba86e"
+    }
+  ]
+}

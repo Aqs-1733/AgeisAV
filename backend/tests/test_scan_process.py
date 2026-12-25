@@ -67,12 +67,31 @@ def test_archive_hint_only_reads_directory(kind, entries, monkeypatch):
         assert report["verdict"] == "undetermined"
 
 
+def test_html_hint_without_review_or_alert():
+    from aegisav.file_formats import html_document_hint
+    from aegisav.hashes import HashDatabase
+    from aegisav.scanner import StaticScanner
+
+    page = b'\xef\xbb\xbf <!DOCTYPE html>\n<HTML lang="en"><head></head><body>Hello</body></HTML>'
+    scanner = StaticScanner(HashDatabase.from_records([]))
+    report = scanner.scan(page, include_other=True)
+    assert report["format_hint"] == "html" and report["verdict"] == "undetermined"
+    assert "review_signals" not in report
+    for invalid in (b"<!--<html><head>-->", b"<html><header>", b"<html>\0<body>",
+                    b"<html>" + b" " * 16384 + b"<body>", b"const demo = '<html><body>'"):
+        assert not html_document_hint(invalid)
+
+
 def test_prefilled_form_requires_one_form_and_keeps_values_private(monkeypatch):
     start = b'<FORM action="https://example.invalid/session" method=POST>'
     email = b'<input value="reader@example.invalid" type=email>'
     password = b'<input type=password>'
     data = start + email + password + b'</form>'
     assert html_review_signals(data) == ["prefilled_email_password_post_absolute_url"]
+    for entity in (b"&#64;", b"&#x40;", b"&commat;"):
+        assert html_review_signals(data.replace(b"@", entity)) == ["prefilled_email_password_post_absolute_url"]
+    assert not html_review_signals(b"<template>" + data + b"</template>")
+    assert not html_review_signals(start + email + b"<textarea>" + password + b"</textarea></form>")
     for negative in (data.replace(email, b'<input type=email>'), data.replace(b'POST', b'get'),
                      data.replace(b'https://example.invalid', b''), b'<!--' + data + b'-->',
                      start + email + b'</form>' + start + password + b'</form>',
@@ -90,6 +109,9 @@ def test_encoded_inline_review_ignores_comments_data_and_separate_blocks():
     literal = b"'" + br"\x41" * 16 + b"'"
     content = markers + literal
     assert html_review_signals(b"<script>" + content + b"</script>") == ["encoded_inline_script_eval"]
+    assert html_review_signals(b"<script>" + content.replace(br"\x41", br"\u0041") + b"</script>") == ["encoded_inline_script_eval"]
+    assert not html_review_signals(b"<script>" + content.replace(br"\x41", br"\\x41") + b"</script>")
+    assert not html_review_signals(b"<template><script>" + content + b"</script></template>")
     for negative in (b"<script>/*" + content + b"*/</script>",
                      b"<script>\"" + content + b"\"</script>",
                      b"<script>\"" + br'\"' * 8000 + content + b"</script>",
@@ -285,3 +307,22 @@ def test_report_tempfile_failure_still_closes_windows_job(monkeypatch):
     with pytest.raises(OSError,match='injected'):
         runner('echo').scan(b'inert',threading.Event(),time.monotonic()+5)
     api.CloseHandle.assert_called_once_with(123)
+
+
+@pytest.mark.parametrize("encoding", ["utf-16-le","utf-16-be"])
+def test_static_unicode_html_keeps_original_hash_and_suppresses_disabled_fields(encoding):
+    import hashlib
+    from aegisav.hashes import HashDatabase
+    from aegisav.scanner import StaticScanner
+
+    scanner=StaticScanner(HashDatabase.from_records([]))
+    page=('\ufeff<html><body><form method=post action="https://example.invalid/">'
+          '<input type=email value="test@example.invalid"><input type=password></form></body></html>')
+    data=page.encode(encoding)
+    report=scanner.scan(data, include_other=True)
+    assert report['sha256']==hashlib.sha256(data).hexdigest()
+    assert report['format_hint']=='html' and report['verdict']=='undetermined'
+    assert report['review_signals']==['prefilled_email_password_post_absolute_url']
+    for kind in ('email','password'):
+        disabled=page.replace('type='+kind, 'disabled type='+kind).encode(encoding)
+        assert 'review_signals' not in scanner.scan(disabled,include_other=True)

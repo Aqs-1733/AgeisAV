@@ -1,0 +1,52 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index14400/static-miss-review-r4
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PowerShellKeylogMail
+id: 675cf8bb-2538-5588-9656-bd0f130cb687
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_PowerShellKeylogMail
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_interop:
+    Pattern_interop: present
+  select_Pattern_library:
+    Pattern_library: present
+  select_Pattern_key:
+    Pattern_key: present
+  select_Pattern_state:
+    Pattern_state: present
+  select_Pattern_unicode:
+    Pattern_unicode: present
+  select_Pattern_log:
+    Pattern_log: present
+  select_Pattern_mail:
+    Pattern_mail: present
+  select_Pattern_attachment:
+    Pattern_attachment: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_interop and select_Pattern_library
+    and select_Pattern_key and select_Pattern_state and select_Pattern_unicode and select_Pattern_log and select_Pattern_mail
+    and select_Pattern_attachment))
+x_aegisav:
+  feature_set: Archive_Feature_PowerShellKeylogMail
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index14400/static-miss-review-r4
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

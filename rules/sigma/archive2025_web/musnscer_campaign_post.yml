@@ -1,0 +1,28 @@
+title: AegisAV 2025 HTTP - Observed Musnscer Campaign Endpoint POST Attempt
+id: 2554f3fc-89d0-5f85-8425-8de89abb53bd
+status: experimental
+author: AegisAV course integration
+level: medium
+description: Actual request metadata matching the observed static campaign target. Does not prove the page was executed,
+  credentials were received, or an exploit succeeded.
+references:
+- archive:Malware2025_1/index5767/allowlisted-form-structure-r10
+logsource:
+  product: aegisav
+  category: web_request
+detection:
+  selection_request:
+    Method: POST
+    RequestHost: musnsceruk3v.co.uk
+    RequestPath: /vb/next.php
+  condition: selection_request
+falsepositives:
+- Authorized security training, investigation or exact campaign-form reproductions; contextual review required
+x_aegisav:
+  paired_static_feature_set: Archive_Feature_MusnscerCredentialPost
+  required_sensor: actual HAR request method, host and path; request body binding unproven
+  basis: observed_static_campaign_target_and_request_shape
+  validation: unvalidated_on_real_request_telemetry
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  sensitive_parameter_values_exported: false

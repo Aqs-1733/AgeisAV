@@ -148,3 +148,73 @@ def test_duplicate_fields_and_oversized_normalized_evidence_fail_closed():
     with pytest.raises(OverflowError): analyze(json.dumps({'events':[row]*100}).encode())
     report=analyze(json.dumps({'events':[event(1.5)]}).encode())
     assert report['parse_errors'] and report['status']=='incomplete'
+
+
+def test_same_target_chain_requires_consistent_identity_and_window():
+    create=event(ProcessGuid='A', ProcessId='1', Image='a.exe', ParentImage='parent.exe', CommandLine='fixture')
+    pair=dict(SourceProcessGuid='A', SourceImage='a.exe', TargetProcessGuid='B', TargetImage='b.exe')
+    access=event(10, **pair, GrantedAccess='0x20')
+    thread=event(8, **pair)
+    thread['timestamp']='2026-10-19T00:01:01Z'
+    def replay(*rows):
+        return analyze(json.dumps({'events':[create,*rows]}).encode(),rules=[])
+    report=replay(thread,access,access)
+    assert report['chains']==[dict(kind='memory_write_thread', process_id='p0',event_ids=['e0','e3','e1'])]
+    assert report['status']=='matched' and not report['matches']
+    for changed in (dict(TargetProcessGuid='C'), dict(SourceProcessGuid='D'), dict(SourceImage='other'),
+                    dict(TargetImage='other'), dict(GrantedAccess='0x10'),dict(GrantedAccess='invalid')):
+        assert not replay(dict(access,fields={**access['fields'],**changed}),thread)['chains']
+    for changed in (dict(computer='other'), dict(timestamp='2026-10-19T00:01:01.001Z'),dict(provider='Other')):
+        assert not replay(access,dict(thread,**changed))['chains']
+    assert not replay(create,access,thread)['chains']
+    assert not replay(access, event(5,ProcessGuid='A',ProcessId='1'), thread)['chains']
+
+
+def test_sensitive_read_dump_is_cooccurrence_not_order():
+    create=event(ProcessGuid='A',ProcessId='1',Image='a.exe',CommandLine='fixture')
+    access=event(10,SourceProcessGuid='A',SourceImage='a.exe',TargetProcessGuid='B',
+                 TargetImage=r'C:\Windows\System32\lsass.exe',GrantedAccess='0x1010')
+    dump=event(11,ProcessGuid='A',Image='a.exe',TargetFilename='fixture.DMP')
+    for rows in ([access,dump],[dump,access]):
+        assert analyze(json.dumps({'events':[create,*rows]}).encode())['chains'][0]['kind']=='sensitive_read_dump'
+    dump['fields']['TargetFilename']='notes.txt'
+    assert not analyze(json.dumps({'events':[create,access,dump]}).encode())['chains']
+
+
+def test_logon_chain_binds_command_and_registry_value():
+    create=event(ProcessGuid='A',ProcessId='1',Image=r'C:\Windows\reg.exe',
+                 CommandLine='fixture add UserInitMprLogonScript test.bat')
+    write=event(13,ProcessGuid='A',Image=r'C:\Windows\reg.exe',
+                TargetObject=r'HKU\fixture\Environment\UserInitMprLogonScript',Details='test.bat')
+    assert analyze(json.dumps({'events':[create,write]}).encode())['chains'][0]['kind']=='logon_script'
+    write['fields']['Details']='other.bat'
+    assert not analyze(json.dumps({'events':[create,write]}).encode())['chains']
+
+
+def test_temporary_script_drop_requires_direct_child_and_same_directory_pair():
+    source=dict(ProcessGuid='A',ProcessId='1',Image=r'C:\fixture.exe')
+    create=event(1,**source,CommandLine='fixture',ParentImage='parent.exe')
+    script=event(11,**source,TargetFilename=r'C:\Temp\Test Demo.vbs')
+    exe=event(11,**source,TargetFilename=r'C:\app\app.exe')
+    batch=event(11,**source,TargetFilename=r'C:\app\setup.bat')
+    child=event(1,ProcessGuid='B',ProcessId='2',ParentProcessGuid='A',ParentImage=source['Image'],
+                Image=r'C:\Windows\wscript.exe',CommandLine=r'wscript.exe "C:\TEMP\test demo.vbs"')
+    child['timestamp']='2026-10-19T00:00:02Z'
+
+    def replay(*rows):
+        return analyze(json.dumps({'events':[create,*rows]}).encode(),rules=[])['chains']
+
+    assert replay(child,script,exe,batch)==[dict(kind='temporary_script_drop',process_id='p0',
+                                                 event_ids=['e0','e2','e3','e4','e1'])]
+    assert not replay(child,script,exe)
+    assert not replay(dict(child,computer='other'),script,exe,batch)
+    assert not replay(dict(child,timestamp='2026-10-19T00:01:02Z'),script,exe,batch)
+    for change in (dict(ParentProcessGuid='X'),dict(CommandLine=r'wscript.exe other.vbs "C:\Temp\Test Demo.vbs"')):
+        assert not replay(dict(child,fields={**child['fields'],**change}),script,exe,batch)
+    script['fields']['TargetFilename']=r'C:\temp\test demo.js'
+    child['fields']['CommandLine']=r'wscript.exe //B //NoLogo "C:\Temp\Test Demo.js"'
+    assert replay(child,script,exe,batch)
+    conflict=dict(child,fields={**child['fields'],'ParentImage':'other.exe'})
+    assert not replay(conflict,script,exe,batch)
+    batch['fields']['TargetFilename']=r'C:\other\setup.bat'
+    assert not replay(child,script,exe,batch)

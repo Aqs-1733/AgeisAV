@@ -1,0 +1,1821 @@
+[
+  {
+    "name": "Archive_Feature_FortisCommandRouteArtifacts",
+    "indices": [
+      484,
+      1674
+    ],
+    "markers": [
+      [
+        "?get&version",
+        "ascii"
+      ],
+      [
+        "?reg&ver=",
+        "ascii"
+      ],
+      [
+        "?get&exe",
+        "ascii"
+      ],
+      [
+        "?get&download",
+        "ascii"
+      ],
+      [
+        "?get&module",
+        "ascii"
+      ],
+      [
+        "&comp=",
+        "ascii"
+      ],
+      [
+        "&addinfo=",
+        "ascii"
+      ]
+    ],
+    "pe": true,
+    "description": "Command polling, registration, executable and module retrieval routes in one PE",
+    "source": "quality/public_candidates/yara/16cccd5b5fa4_MALW_sitrof_fortis_scar.yar",
+    "upstream_author": "J from THL",
+    "origin": "upstream_derived_reviewed_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_ShifuRelaunchArtifacts",
+    "indices": [
+      5110,
+      7949
+    ],
+    "markers": [
+      [
+        "RegCreateKeyA",
+        "ascii"
+      ],
+      [
+        "CryptCreateHash",
+        "ascii"
+      ],
+      [
+        "/c start \"\" \"%s\" %s",
+        "wide"
+      ],
+      [
+        "cmd.exe",
+        "wide"
+      ],
+      [
+        "SndVol.exe",
+        "wide"
+      ],
+      [
+        "RedirectEXE",
+        "wide"
+      ]
+    ],
+    "pe": true,
+    "description": "Relaunch command and executable-redirection artifacts with registry/hash interface names",
+    "source": "quality/public_candidates/yara/a707a27c50f6_MALW_Shifu.yar",
+    "upstream_author": "McAfee Labs",
+    "origin": "upstream_derived_reviewed_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_SakulaLauncherDeleteArtifacts",
+    "indices": [
+      7158
+    ],
+    "markers": [
+      [
+        "%d_of_%d_for_%s_on_%s",
+        "ascii"
+      ],
+      [
+        "/c ping 127.0.0.1 & del /q \"%s\"",
+        "ascii"
+      ],
+      [
+        "cmd.exe /c rundll32 \"%s\"",
+        "ascii"
+      ],
+      [
+        "CCPUpdate",
+        "ascii"
+      ]
+    ],
+    "pe": true,
+    "description": "Update identity, launch command and delayed self-deletion command",
+    "source": "quality/public_candidates/yara/b73d45be15d0_RAT_Sakula.yar",
+    "upstream_author": "Airbus Defence and Space Cybersecurity CSIRT - Yoann Francou",
+    "origin": "upstream_derived_reviewed_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_NetPassDriverUpdateArtifacts",
+    "indices": [
+      1673
+    ],
+    "markers": [
+      [
+        "NetPass Update",
+        "ascii"
+      ],
+      [
+        "%s:DOWNLOAD",
+        "ascii"
+      ],
+      [
+        "%s:UPDATE",
+        "ascii"
+      ],
+      [
+        "beep.sys",
+        "wide"
+      ],
+      [
+        "BEEP Driver",
+        "wide"
+      ]
+    ],
+    "pe": true,
+    "description": "Named driver with paired remote download and update command templates",
+    "source": "quality/public_candidates/yara/83e20c220451_MALW_NetTraveler.yar",
+    "upstream_author": "Katie Kleemola",
+    "origin": "upstream_derived_reviewed_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_AthenaStatusCommandArtifacts",
+    "indices": [
+      9514
+    ],
+    "markers": [
+      [
+        "|type:on_exec|uid:%s|priv:%s|arch:x%s|gend:%s|cores:%i|os:%s|ver:%s|net:%s|",
+        "ascii"
+      ],
+      [
+        "|type:repeat|uid:%s|ram:%ld|bk_killed:%i|bk_files:%i|bk_keys:%i|busy:%s|",
+        "ascii"
+      ],
+      [
+        "filesearch.stop",
+        "ascii"
+      ],
+      [
+        "rapidget",
+        "ascii"
+      ],
+      [
+        "slowloris",
+        "ascii"
+      ],
+      [
+        "rudy",
+        "ascii"
+      ]
+    ],
+    "pe": true,
+    "description": "Paired bot status schemas with file-search and network attack command identifiers",
+    "source": "quality/public_candidates/yara/f2855a446009_MALW_Athena.yar",
+    "upstream_author": "Brian Wallace; Jason Jones",
+    "origin": "upstream_derived_reviewed_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_TsuLoaderArgumentArtifacts",
+    "indices": [
+      8335
+    ],
+    "markers": [
+      [
+        "Error %u while loading TSU.DLL %ls",
+        "ascii"
+      ],
+      [
+        "GetModuleFileName() failed => %u",
+        "ascii"
+      ],
+      [
+        "TSULoader.exe",
+        "wide"
+      ],
+      [
+        "\\StringFileInfo\\%04x%04x\\Arguments",
+        "wide"
+      ],
+      [
+        "Tsu%08lX.dll",
+        "wide"
+      ]
+    ],
+    "pe": true,
+    "description": "Potentially unwanted loader identity and argument-resource handling; corroboration required",
+    "source": "quality/public_candidates/yara/0b0d838bfaf6_MALW_Miscelanea.yar",
+    "upstream_author": "Florian Roth",
+    "origin": "upstream_derived_reviewed_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_ManagedKeylogDeletePersistence",
+    "indices": [
+      6313,
+      7645
+    ],
+    "markers": [
+      [
+        "GetAsyncKeyState",
+        "ascii wide"
+      ],
+      [
+        "NtSetInformationProcess",
+        "ascii wide"
+      ],
+      [
+        "DownloadData",
+        "ascii wide"
+      ],
+      [
+        "Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "ascii wide"
+      ],
+      [
+        "cmd.exe /c ping 0 -n 2 & del",
+        "wide"
+      ],
+      [
+        "OSFullName",
+        "ascii wide"
+      ]
+    ],
+    "pe": true,
+    "description": "Managed keyboard capture, process-control interface, download, persistence and delayed deletion artifacts",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false,
+    "imports": [
+      [
+        "mscoree.dll",
+        "_CorExeMain"
+      ]
+    ]
+  },
+  {
+    "name": "Archive_Feature_GoKeylogShellcodeProjectArtifacts",
+    "indices": [
+      8634
+    ],
+    "markers": [
+      [
+        "KeyLogWriter",
+        "ascii"
+      ],
+      [
+        "writeKeyLog",
+        "ascii"
+      ],
+      [
+        "/shellcodeloading_temp/",
+        "ascii"
+      ],
+      [
+        "/output/temp.go",
+        "ascii"
+      ]
+    ],
+    "pe": true,
+    "description": "Specific shellcode-loader build paths paired with keylogger function identifiers",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_AdobeDocumentDologinForm",
+    "indices": [
+      39
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "dologin.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "adobe",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"email\"",
+          "ascii nocase"
+        ],
+        [
+          "'email'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"button\"",
+          "ascii nocase"
+        ],
+        [
+          "'button'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "view document",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: AdobeDocumentDologinForm; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_ExcelRebelCredentialPost",
+    "indices": [
+      130
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "mattwhitaker.com/wp-content/plugins/radiantthemes-addons/rebel/report-excel.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "microsoft",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"login\"",
+          "ascii nocase"
+        ],
+        [
+          "'login'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"passwd\"",
+          "ascii nocase"
+        ],
+        [
+          "'passwd'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"signin\"",
+          "ascii nocase"
+        ],
+        [
+          "'signin'",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: ExcelRebelCredentialPost; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false,
+    "http": {
+      "host": "mattwhitaker.com",
+      "path": "/wp-content/plugins/radiantthemes-addons/rebel/report-excel.php",
+      "fields": [
+        "login",
+        "passwd"
+      ]
+    }
+  },
+  {
+    "name": "Archive_Feature_IdentityPost2SecretCollection",
+    "indices": [
+      169
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "post2.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"onlineid\"",
+          "ascii nocase"
+        ],
+        [
+          "'onlineid'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password1\"",
+          "ascii nocase"
+        ],
+        [
+          "'password1'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"ssn1\"",
+          "ascii nocase"
+        ],
+        [
+          "'ssn1'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"ssn2\"",
+          "ascii nocase"
+        ],
+        [
+          "'ssn2'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"ssn3\"",
+          "ascii nocase"
+        ],
+        [
+          "'ssn3'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"mmn\"",
+          "ascii nocase"
+        ],
+        [
+          "'mmn'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"answer1\"",
+          "ascii nocase"
+        ],
+        [
+          "'answer1'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"answer2\"",
+          "ascii nocase"
+        ],
+        [
+          "'answer2'",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: IdentityPost2SecretCollection; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_OfficeNextPasswordRetry",
+    "indices": [
+      1902
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "next.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "microsoft",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "office",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "password is incorrect",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: OfficeNextPasswordRetry; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_WellsCloneLocalPostLogin",
+    "indices": [
+      1927
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "./post/login.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "wellsfargo",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"j_username\"",
+          "ascii nocase"
+        ],
+        [
+          "'j_username'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"j_password\"",
+          "ascii nocase"
+        ],
+        [
+          "'j_password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"serviceType\"",
+          "ascii nocase"
+        ],
+        [
+          "'serviceType'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"jsenabled\"",
+          "ascii nocase"
+        ],
+        [
+          "'jsenabled'",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: WellsCloneLocalPostLogin; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_OwaCarDomainCredentialPost",
+    "indices": [
+      3017,
+      3486
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "southfloridaexoticcars.com/newowageneral/owa.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "outlook",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "microsoft",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"username\"",
+          "ascii nocase"
+        ],
+        [
+          "'username'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"passwordText\"",
+          "ascii nocase"
+        ],
+        [
+          "'passwordText'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"isUtf8\"",
+          "ascii nocase"
+        ],
+        [
+          "'isUtf8'",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: OwaCarDomainCredentialPost; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false,
+    "http": {
+      "host": "southfloridaexoticcars.com",
+      "path": "/newowageneral/owa.php",
+      "fields": [
+        "username",
+        "password"
+      ]
+    }
+  },
+  {
+    "name": "Archive_Feature_OutlookMynakNextPost",
+    "indices": [
+      3240
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "mynak567al.ru/asdwdwgbhjumnhgb22mar/next.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "outlook",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"email\"",
+          "ascii nocase"
+        ],
+        [
+          "'email'",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: OutlookMynakNextPost; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false,
+    "http": {
+      "host": "mynak567al.ru",
+      "path": "/asdwdwgbhjumnhgb22mar/next.php",
+      "fields": [
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "name": "Archive_Feature_OfficeCosyliNextPost",
+    "indices": [
+      3297
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "cosyli234ving.ru/ijuyhtgrfjuyhtgrfedmay/next.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "microsoft",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "office",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"pr\"",
+          "ascii nocase"
+        ],
+        [
+          "'pr'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "password is incorrect",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: OfficeCosyliNextPost; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false,
+    "http": {
+      "host": "cosyli234ving.ru",
+      "path": "/ijuyhtgrfjuyhtgrfedmay/next.php",
+      "fields": [
+        "pr"
+      ]
+    }
+  },
+  {
+    "name": "Archive_Feature_MultiProviderDijechDocumentPost",
+    "indices": [
+      5836
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "ericamstanley.org/dijech.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "adobe",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "dropbox",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"email\"",
+          "ascii nocase"
+        ],
+        [
+          "'email'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "view document",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: MultiProviderDijechDocumentPost; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false,
+    "http": {
+      "host": "ericamstanley.org",
+      "path": "/dijech.php",
+      "fields": [
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "name": "Archive_Feature_OfficeKrishnaValveNextPost",
+    "indices": [
+      5867
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "krishnaenterprisevalve.com/bestrostatred/next.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "microsoft",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"email\"",
+          "ascii nocase"
+        ],
+        [
+          "'email'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"remember-me\"",
+          "ascii nocase"
+        ],
+        [
+          "'remember-me'",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: OfficeKrishnaValveNextPost; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false,
+    "http": {
+      "host": "krishnaenterprisevalve.com",
+      "path": "/bestrostatred/next.php",
+      "fields": [
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "name": "Archive_Feature_ChaseMaskTokenForm",
+    "indices": [
+      7007
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "mask.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "chase",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"rememberMe\"",
+          "ascii nocase"
+        ],
+        [
+          "'rememberMe'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"rsaToken\"",
+          "ascii nocase"
+        ],
+        [
+          "'rsaToken'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"1\"",
+          "ascii nocase"
+        ],
+        [
+          "'1'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"2\"",
+          "ascii nocase"
+        ],
+        [
+          "'2'",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: ChaseMaskTokenForm; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_RadiantRobeWebmailPost",
+    "indices": [
+      7441
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "mattwhitaker.com/wp-content/plugins/radiantthemes-addons/robe/reportwebmail.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ],
+        [
+          "method=post ",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "microsoft",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"email\"",
+          "ascii nocase"
+        ],
+        [
+          "'email'",
+          "ascii nocase"
+        ],
+        [
+          "name=email\r",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"passwd\"",
+          "ascii nocase"
+        ],
+        [
+          "'passwd'",
+          "ascii nocase"
+        ],
+        [
+          "name=passwd ",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: RadiantRobeWebmailPost; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false,
+    "http": {
+      "host": "mattwhitaker.com",
+      "path": "/wp-content/plugins/radiantthemes-addons/robe/reportwebmail.php",
+      "fields": [
+        "email",
+        "passwd"
+      ]
+    }
+  },
+  {
+    "name": "Archive_Feature_OfficePleskPdfCredentialPost",
+    "indices": [
+      7835
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "wonderful-pare.193-29-187-235.plesk.page//wp-admin/maint/ppp.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "microsoft",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"username\"",
+          "ascii nocase"
+        ],
+        [
+          "'username'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"pdf2\"",
+          "ascii nocase"
+        ],
+        [
+          "'pdf2'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"pdf1\"",
+          "ascii nocase"
+        ],
+        [
+          "'pdf1'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"email\"",
+          "ascii nocase"
+        ],
+        [
+          "'email'",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: OfficePleskPdfCredentialPost; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false,
+    "http": {
+      "host": "wonderful-pare.193-29-187-235.plesk.page",
+      "path": "//wp-admin/maint/ppp.php",
+      "fields": [
+        "username",
+        "pdf2",
+        "pdf1",
+        "email"
+      ]
+    }
+  },
+  {
+    "name": "Archive_Feature_OfficeGoFileCredentialPost",
+    "indices": [
+      8128
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "benhacco.com/gofile/email.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "microsoft",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"username\"",
+          "ascii nocase"
+        ],
+        [
+          "'username'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"pdf2\"",
+          "ascii nocase"
+        ],
+        [
+          "'pdf2'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"pdf1\"",
+          "ascii nocase"
+        ],
+        [
+          "'pdf1'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"email\"",
+          "ascii nocase"
+        ],
+        [
+          "'email'",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: OfficeGoFileCredentialPost; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false,
+    "http": {
+      "host": "benhacco.com",
+      "path": "/gofile/email.php",
+      "fields": [
+        "username",
+        "pdf2",
+        "pdf1",
+        "email"
+      ]
+    }
+  },
+  {
+    "name": "Archive_Feature_OfficeConnectInjectedForm",
+    "indices": [
+      1137,
+      3244,
+      6185,
+      7399
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "connect.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "microsoft",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"email\"",
+          "ascii nocase"
+        ],
+        [
+          "'email'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "new injection",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: OfficeConnectInjectedForm; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  },
+  {
+    "name": "Archive_Feature_OfficeNext1EpsForm",
+    "indices": [
+      1576,
+      6760
+    ],
+    "groups": [
+      [
+        [
+          "<form",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "<input",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"password\"",
+          "ascii nocase"
+        ],
+        [
+          "'password'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "next1.php",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"post\"",
+          "ascii nocase"
+        ],
+        [
+          "'post'",
+          "ascii nocase"
+        ],
+        [
+          "method=post>",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "microsoft",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"email\"",
+          "ascii nocase"
+        ],
+        [
+          "'email'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"eps\"",
+          "ascii nocase"
+        ],
+        [
+          "'eps'",
+          "ascii nocase"
+        ]
+      ],
+      [
+        [
+          "\"formimage1\"",
+          "ascii nocase"
+        ],
+        [
+          "'formimage1'",
+          "ascii nocase"
+        ]
+      ]
+    ],
+    "pe": false,
+    "description": "Observed credential-submit template conjunction: OfficeNext1EpsForm; static artifacts only, independent malicious label and runtime submission not established",
+    "source": null,
+    "upstream_author": null,
+    "origin": "feedback_candidate",
+    "validation": "pending_original_and_benign",
+    "automatic_malware_verdict_allowed": false
+  }
+]

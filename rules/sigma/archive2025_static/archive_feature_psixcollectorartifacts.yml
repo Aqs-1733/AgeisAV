@@ -1,0 +1,49 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index1742/bulk-static-feature-review-r9
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PsiXCollectorArtifacts
+id: c46a45ec-e2a7-5de9-a3f8-d55f1dc9e337
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_PsiXCollectorArtifacts
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_project:
+    Pattern_project: present
+  select_Pattern_password:
+    Pattern_password: present
+  select_Pattern_history:
+    Pattern_history: present
+  select_Pattern_state:
+    Pattern_state: present
+  select_Pattern_endpoint:
+    Pattern_endpoint: present
+  select_Guard_3:
+    Guard_3: present
+  select_Guard_4:
+    Guard_4: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_project and select_Pattern_password
+    and select_Pattern_history and select_Pattern_state and select_Pattern_endpoint) and select_Guard_3 and select_Guard_4)
+x_aegisav:
+  feature_set: Archive_Feature_PsiXCollectorArtifacts
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index1742/bulk-static-feature-review-r9
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

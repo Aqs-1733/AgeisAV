@@ -10,6 +10,7 @@ import sys
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--profile', choices=('textbook', 'archive2025_candidates'), default='textbook')
     sub = parser.add_subparsers(dest='action', required=True)
     sub.add_parser('validate')
     static = sub.add_parser('static')
@@ -19,16 +20,32 @@ def main(argv=None):
     scope.add_argument('--existing-isolated-ubuntu-vm', action='store_true')
     runtime = sub.add_parser('runtime')
     runtime.add_argument('input', type=Path, help='CAPE/Cuckoo JSON or normalized actual API trace JSON')
-    for command in [static, runtime]:
+    web = sub.add_parser('web')
+    web.add_argument('input', type=Path, help='Existing HAR 1.2 request metadata; no URL is fetched')
+    for command in [static, runtime, web]:
         command.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
-    from . import static_sigma, runtime_sigma
+    from . import static_sigma, runtime_sigma, web_sigma
     from .behavior import load_rules
-    if args.action == 'validate':
-        static_rules, _ = static_sigma.load_assets()
+    def assets():
+        static_rules, recipes = static_sigma.load_assets()
         runtime_rules = runtime_sigma.load_rules()
-        sysmon = load_rules(rule_profile='textbook')
+        if args.profile == 'archive2025_candidates':
+            base = Path(__file__).resolve().parents[2] / 'rules/sigma'
+            added, extra = static_sigma.load_assets(base / 'archive2025_static')
+            if set(recipes) & set(extra):
+                raise ValueError('Duplicate static feature set')
+            static_rules += added
+            recipes = {**recipes, **extra}
+            runtime_rules += runtime_sigma.load_rules(base / 'archive2025_runtime')
+            if len({r['id'] for r in runtime_rules}) != len(runtime_rules):
+                raise ValueError('Duplicate runtime Sigma rule')
+        return (static_rules, recipes), runtime_rules
+    if args.action == 'validate':
+        (static_rules, _), runtime_rules = assets()
+        sysmon = load_rules(rule_profile=args.profile)
         print(json.dumps({'static_sigma_rules': len(static_rules), 'runtime_sigma_rules': len(runtime_rules),
+                          'web_sigma_rules': len(web_sigma.load_rules()) if args.profile == 'archive2025_candidates' else 0,
                           'sysmon_sigma_rules': len(sysmon), 'sample_execution': False,
                           'real_sample_validation': 'not_performed'}))
         return 0
@@ -50,7 +67,13 @@ def main(argv=None):
             raw = stream.read(limit + 1)
         if len(raw) > limit:
             raise ValueError('Input size limit')
-        result = static_sigma.analyze(raw) if args.action == 'static' else runtime_sigma.analyze(raw)
+        if args.action == 'web':
+            if args.profile != 'archive2025_candidates':
+                raise ValueError('Web candidates require the explicit archive profile')
+            result = web_sigma.analyze(raw)
+        else:
+            static_assets, runtime_rules = assets()
+            result = static_sigma.analyze(raw, static_assets) if args.action == 'static' else runtime_sigma.analyze(raw, runtime_rules)
         output.parent.mkdir(exist_ok=True, parents=True)
         with os.fdopen(os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w', encoding='utf-8') as stream:
             json.dump(result, stream, ensure_ascii=False, indent=2)

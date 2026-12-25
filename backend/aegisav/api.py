@@ -1,11 +1,13 @@
 import base64
 import json
+import re
+from urllib.parse import unquote
 from pathlib import Path
 import binascii
 import asyncio
 import sqlite3
 from typing import Literal
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, ExitStack
 from threading import BoundedSemaphore
 
 from fastapi import FastAPI, HTTPException, Request, Response, Query
@@ -15,6 +17,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from starlette.concurrency import run_in_threadpool
 
 from .scanner import StaticScanner
+from .scan_process import ProcessScanner
 from .tasks import ScanTasks, IdempotencyConflict, ACTIVE
 from .local_access import LocalAccess, COOKIE, SESSION_SECONDS
 from .behavior_api import BehaviorAPI
@@ -66,11 +69,14 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = file_limit(), relea
                 tasks.close()
                 raise
         app.state.tasks=tasks
-        try:
-            yield
-        finally:
-            await run_in_threadpool(tasks.close)
-            await run_in_threadpool(behavior.store.close)
+        with ExitStack() as resources:
+            try:
+                if isinstance(runner, ProcessScanner):
+                    resources.enter_context(runner.service_rules(scanner.yara_engine))
+                yield
+            finally:
+                await run_in_threadpool(tasks.close)
+                await run_in_threadpool(behavior.store.close)
     @asynccontextmanager
     async def upload_slot(message):
         # At most two request bodies are buffered in memory at once.
@@ -155,11 +161,22 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = file_limit(), relea
     @app.post('/v1/tasks',status_code=202)
     async def submit_task(request: Request):
         async with upload_slot('Upload capacity reached; retry shortly'):
-            raw=await read_body(request,MAX_REQUEST_BYTES,'Task request too large')
             try:
-                body=TaskRequest.model_validate_json(raw)
-                data=decode_files([item.content_base64 for item in body.files])
-                files=[(item.name,content) for item,content in zip(body.files,data)]
+                media=request.headers.get('content-type','').partition(';')[0].strip().lower()
+                if media=='application/octet-stream':
+                    encoded=request.headers.get('X-Aegis-Filename','')
+                    if not encoded.isascii() or re.search(r'%(?![0-9a-fA-F]{2})',encoded):
+                        raise ValueError('Invalid filename encoding')
+                    name=unquote(encoded,errors='strict')
+                    if not 1 <= len(name) <= 256 or re.search(r'[\x00-\x1f\x7f]',name):
+                        raise ValueError('Invalid filename')
+                    raw=await read_body(request,min(max_file_bytes,MAX_TASK_BYTES),'File or task byte budget exceeded')
+                    files=[(name,bytes(raw))]
+                else:
+                    raw=await read_body(request,MAX_REQUEST_BYTES,'Task request too large')
+                    body=TaskRequest.model_validate_json(raw)
+                    data=decode_files([item.content_base64 for item in body.files])
+                    files=[(item.name,content) for item,content in zip(body.files,data)]
                 return tasks.submit(files,idempotency_key=request.headers.get('Idempotency-Key'))
             except (ValueError,binascii.Error) as error:
                 raise HTTPException(422,'Invalid task files or base64') from error

@@ -7,9 +7,8 @@ from concurrent.futures import ThreadPoolExecutor, wait
 from importlib.metadata import version
 from threading import Lock
 
-from .file_formats import binary_layout_hint, html_review_signals, pdf_prominent_link, require_static_format, script_analysis
+from .file_formats import binary_layout_hint, html_document_hint, html_review_signals, html_view, pdf_prominent_link, require_static_format, script_analysis
 from .hashes import HashDatabase, hash_scan
-from .pe import validate_pe
 
 # Installed package versions cannot change inside a running process.
 FUZZY_VERSION = f"tlsh-python/{version('tlsh-python')} ppdeep/{version('ppdeep')}"
@@ -32,7 +31,15 @@ def probe(engine) -> bool:
         return False
 
 
+def timed_probe(engine) -> tuple[bool, float]:
+    started = time.perf_counter()
+    ready = probe(engine)
+    return ready, (time.perf_counter() - started) * 1000
+
+
 class StaticScanner:
+    worker_yara_loader = None
+
     def __init__(self, database: HashDatabase, yara_engine=None, clamav_engine=None,
                  max_workers: int = 4, cache_capacity: int = 512, ml_engine=None, ssdeep_backend=None):
         self.database = database
@@ -58,6 +65,8 @@ class StaticScanner:
         file_format = require_static_format(data, include_other=include_other)
         is_pe = file_format == "pe"
         if is_pe:
+            from .pe import validate_pe
+
             try:
                 validate_pe(data)
             except ValueError:
@@ -71,7 +80,9 @@ class StaticScanner:
         # Cached scans need the signature version before lookup. Deferred ML
         # must still start its timer after the probe.
         overlap = is_pe and not self.cache_capacity and not defer_ml and self.ml_engine is not None
-        clamav_ready = overlap or probe(self.clamav_engine)
+        # Non-PE workers can verify the bundle while the daemon responds.
+        parallel_probe = not is_pe and not self.cache_capacity and not defer_ml and self.worker_yara_loader is not None
+        clamav_ready = overlap or parallel_probe or probe(self.clamav_engine)
         clamav_probe_ms = (time.perf_counter() - started) * 1000
 
         started = time.perf_counter()
@@ -94,10 +105,7 @@ class StaticScanner:
         hash_args = (data, self.database, digest)
         if self.ssdeep_backend is not None:
             hash_args += (self.ssdeep_backend.hash,)
-        configured = [("yara_x", self.yara_engine), ("clamav", self.clamav_engine)]
         use_ml = is_pe and self.ml_engine is not None
-        if use_ml:
-            configured.append(("lightgbm", self.ml_engine))
 
         with ThreadPoolExecutor(max_workers=3) as pool:
             if overlap:
@@ -105,6 +113,18 @@ class StaticScanner:
                 started = time.perf_counter()
                 clamav_ready = probe(self.clamav_engine)
                 clamav_probe_ms = (time.perf_counter() - started) * 1000
+            if parallel_probe:
+                probe_future = pool.submit(timed_probe, self.clamav_engine)
+            # Load verified rules while the disposable model process starts.
+            # Setup errors must propagate, never become a negative engine result.
+            if self.worker_yara_loader is not None:
+                self.yara_engine = self.worker_yara_loader()
+                self.worker_yara_loader = None
+            if parallel_probe:
+                clamav_ready, clamav_probe_ms = probe_future.result()
+            configured = [("yara_x", self.yara_engine), ("clamav", self.clamav_engine)]
+            if use_ml:
+                configured.append(("lightgbm", self.ml_engine))
             futures = {name: pool.submit(self._run_engine, name, engine, data)
                        for name, engine in configured
                        if engine is not None and (name != "clamav" or clamav_ready)
@@ -149,14 +169,16 @@ class StaticScanner:
                 report["review_signals"] = ["pdf_prominent_external_link"]
             elif file_format == "other" and (hint := binary_layout_hint(data)):
                 report["format_hint"] = hint
-            elif file_format == "other" and (signals := html_review_signals(data)):
-                report["format_hint"] = "html"
-                report["review_signals"] = signals
             elif file_format == "other":
-                kind, signals, details = script_analysis(data)
-                if kind:
-                    report["format_hint"] = kind
-                    report["script_analysis"] = details
+                page = html_view(data)
+                signals = html_review_signals(page)
+                if signals or html_document_hint(page):
+                    report["format_hint"] = "html"
+                else:
+                    kind, signals, details = script_analysis(data)
+                    if kind:
+                        report["format_hint"] = kind
+                        report["script_analysis"] = details
                 if signals:
                     report["review_signals"] = signals
         report["fusion"] = {"policy_id": "evidence-or-v1",

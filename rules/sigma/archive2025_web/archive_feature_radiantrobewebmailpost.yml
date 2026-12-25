@@ -1,0 +1,34 @@
+title: AegisAV HTTP Candidate - Archive_Feature_RadiantRobeWebmailPost
+id: 2c2f666a-b813-5610-9c12-b65a477c461c
+status: experimental
+author: AegisAV course integration
+level: medium
+description: Same-request destination and posted field-name conjunction derived from static form/request structure.
+  Actual request telemetry remains unvalidated; does not establish successful submission or theft.
+references:
+- archive:Malware2025_1/index7441/r12-structured-feature-review
+logsource:
+  product: aegisav
+  category: web_request
+detection:
+  selection_request:
+    Method: POST
+    RequestHost: mattwhitaker.com
+    RequestPath: /wp-content/plugins/radiantthemes-addons/robe/reportwebmail.php
+  selection_fields:
+    FormFieldNames|contains|all:
+    - '|email|'
+    - '|passwd|'
+  condition: selection_request and selection_fields
+falsepositives:
+- Authorized simulation, research, or legitimate application reproducing the same destination and field mapping;
+  corroboration required
+x_aegisav:
+  paired_static_feature_set: Archive_Feature_RadiantRobeWebmailPost
+  reference_label: unknown
+  basis: observed_static_destination_and_field_names
+  required_sensor: actual HAR request metadata with postData.params in the same request
+  validation: unvalidated_on_real_request_telemetry
+  document_origin_binding_proven: false
+  automatic_malware_verdict_allowed: false
+  sensitive_parameter_values_exported: false

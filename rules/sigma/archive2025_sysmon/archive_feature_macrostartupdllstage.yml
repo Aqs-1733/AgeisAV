@@ -1,0 +1,28 @@
+title: AegisAV Behavior Candidate - Archive_Feature_MacroStartupDllStage
+id: 2b8421fc-f398-55e9-b7bd-00d0f142382d
+status: experimental
+author: AegisAV course integration
+level: medium
+description: Behavior hypothesis derived from reviewed static capabilities. Requires real Windows Sysmon events;
+  the static original does not establish this event occurred or identify a malware family.
+references:
+- archive:Malware2025_1/index53375/static-miss-review-r5
+logsource:
+  product: windows
+  service: sysmon
+  category: file_event
+detection:
+  selection_writer:
+    Image|endswith: \WINWORD.EXE
+  selection_file:
+    TargetFilename|endswith: \Microsoft\Word\STARTUP\Static.dll
+  condition: selection_writer and selection_file
+falsepositives:
+- Authorized administration, testing, web application tasks or add-in installation; corroboration required
+x_aegisav:
+  paired_static_feature_set: Archive_Feature_MacroStartupDllStage
+  reference_label: unknown
+  basis: static_capability_behavior_hypothesis
+  required_sensor: real Windows Sysmon events with complete selected fields
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

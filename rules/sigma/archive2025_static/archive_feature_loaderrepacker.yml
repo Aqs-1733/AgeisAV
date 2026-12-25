@@ -1,0 +1,56 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index14/static-feature-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_LoaderRepacker
+id: 76d64be0-5026-5cce-b38e-d1a0b5428356
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_LoaderRepacker
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Pattern_project:
+    Pattern_project: present
+  select_Pattern_debug:
+    Pattern_debug: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  select_Guard_6:
+    Guard_6: present
+  select_Guard_7:
+    Guard_7: present
+  select_Guard_8:
+    Guard_8: present
+  select_Guard_9:
+    Guard_9: present
+  select_Guard_10:
+    Guard_10: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and (select_Pattern_project
+    and select_Pattern_debug) and select_Guard_4 and select_Guard_5 and select_Guard_6 and select_Guard_7 and select_Guard_8
+    and select_Guard_9 and select_Guard_10)
+x_aegisav:
+  feature_set: Archive_Feature_LoaderRepacker
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index14
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

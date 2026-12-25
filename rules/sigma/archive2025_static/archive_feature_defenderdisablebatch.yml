@@ -1,0 +1,50 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index57373/static-miss-review-r5
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_DefenderDisableBatch
+id: 5c3e968a-581c-59f8-b3e8-2017edc7a07e
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_DefenderDisableBatch
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_runner:
+    Pattern_runner: present
+  select_Pattern_exclude_exe:
+    Pattern_exclude_exe: present
+  select_Pattern_exclude_bat:
+    Pattern_exclude_bat: present
+  select_Pattern_script:
+    Pattern_script: present
+  select_Pattern_archive:
+    Pattern_archive: present
+  select_Pattern_firewall:
+    Pattern_firewall: present
+  select_Pattern_elevation:
+    Pattern_elevation: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_runner and select_Pattern_exclude_exe
+    and select_Pattern_exclude_bat and select_Pattern_script and select_Pattern_archive and select_Pattern_firewall
+    and select_Pattern_elevation))
+x_aegisav:
+  feature_set: Archive_Feature_DefenderDisableBatch
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index57373/static-miss-review-r5
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

@@ -1,0 +1,52 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index55798/static-miss-review-r4
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_SaintgangCollection
+id: c882af1b-94a2-5d9d-994b-0e8e8e2aadd8
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_SaintgangCollection
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Pattern_project:
+    Pattern_project: present
+  select_Pattern_passwords:
+    Pattern_passwords: present
+  select_Pattern_discord:
+    Pattern_discord: present
+  select_Pattern_filezilla:
+    Pattern_filezilla: present
+  select_Pattern_staging:
+    Pattern_staging: present
+  select_Pattern_receive:
+    Pattern_receive: present
+  select_Pattern_allowlist:
+    Pattern_allowlist: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and (select_Pattern_project
+    and select_Pattern_passwords and select_Pattern_discord and select_Pattern_filezilla and select_Pattern_staging
+    and select_Pattern_receive and select_Pattern_allowlist))
+x_aegisav:
+  feature_set: Archive_Feature_SaintgangCollection
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index55798/static-miss-review-r4
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

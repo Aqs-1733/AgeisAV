@@ -1,0 +1,50 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index4/missed-static-feature-review-r11; reference:https://asec.ahnlab.com/en/28431/
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PdfUplcvCmsLinkFarm
+id: 8481b2bc-a5ce-5cbc-9541-d6aa84bc605f
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_PdfUplcvCmsLinkFarm
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Pattern_route:
+    Pattern_route: present
+  select_Pattern_link:
+    Pattern_link: present
+  select_Pattern_image:
+    Pattern_image: present
+  select_Pattern_formcraft:
+    Pattern_formcraft: present
+  select_Pattern_superforms:
+    Pattern_superforms: present
+  select_Guard_4:
+    Guard_4: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Pattern_route
+    and select_Pattern_link and select_Pattern_image and select_Pattern_formcraft and select_Pattern_superforms
+    and select_Guard_4)
+x_aegisav:
+  feature_set: Archive_Feature_PdfUplcvCmsLinkFarm
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index4/missed-static-feature-review-r11
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

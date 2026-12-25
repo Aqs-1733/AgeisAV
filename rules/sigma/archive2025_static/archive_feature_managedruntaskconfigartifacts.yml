@@ -1,0 +1,68 @@
+status: experimental
+author: AegisAV course integration; attributed public marker references; GPL-2.0
+references:
+- archive:Malware2025_1/index5370/missed-static-feature-review-r11; reference:quality/public_candidates/yara/7ffca8d68a1d_RAT_Asyncrat.yar
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_ManagedRunTaskConfigArtifacts
+id: 73f50f41-e820-5ea0-82c1-d5d10bc6073e
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  s0:
+    FeatureSet: Archive_Feature_ManagedRunTaskConfigArtifacts
+  s1:
+    Guard_0: present
+  s2:
+    Guard_1: present
+  s3:
+    Guard_2: present
+  s4:
+    Pattern_run: present
+  s5:
+    Pattern_pack1: present
+  s6:
+    Pattern_pack2: present
+  s7:
+    Pattern_anti1: present
+  s8:
+    Pattern_anti2: present
+  s9:
+    Pattern_anti3: present
+  s10:
+    Pattern_anti4: present
+  s11:
+    Pattern_config1: present
+  s12:
+    Pattern_config2: present
+  s13:
+    Pattern_config3: present
+  s14:
+    Pattern_config4: present
+  s15:
+    Pattern_config5: present
+  s16:
+    Pattern_config6: present
+  s17:
+    Guard_3: present
+  condition: s0 and (s1 and s2 and s3 and s4 and s5 and s6 and (s7 and s8 and s9 and s10) and ((s11 and s12 and
+    s13 and s14) or (s11 and s12 and s13 and s15) or (s11 and s12 and s13 and s16) or (s11 and s12 and s14 and s15)
+    or (s11 and s12 and s14 and s16) or (s11 and s12 and s15 and s16) or (s11 and s13 and s14 and s15) or (s11 and
+    s13 and s14 and s16) or (s11 and s13 and s15 and s16) or (s11 and s14 and s15 and s16) or (s12 and s13 and s14
+    and s15) or (s12 and s13 and s14 and s16) or (s12 and s13 and s15 and s16) or (s12 and s14 and s15 and s16)
+    or (s13 and s14 and s15 and s16)) and s17)
+x_aegisav:
+  feature_set: Archive_Feature_ManagedRunTaskConfigArtifacts
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index5370/missed-static-feature-review-r11
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: upstream_derived_reviewed_candidate
+  upstream_license: GPL-2.0; retain referenced source notices

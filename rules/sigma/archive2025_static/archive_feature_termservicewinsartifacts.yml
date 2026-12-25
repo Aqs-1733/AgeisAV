@@ -1,0 +1,52 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index9303/bulk-static-feature-review-r9
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_TermServiceWinsArtifacts
+id: a7b6aefa-9345-5951-974f-091b4ad0cd09
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_TermServiceWinsArtifacts
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_startup:
+    Pattern_startup: present
+  select_Pattern_stage:
+    Pattern_stage: present
+  select_Pattern_script:
+    Pattern_script: present
+  select_Pattern_run1:
+    Pattern_run1: present
+  select_Pattern_run2:
+    Pattern_run2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_startup and select_Pattern_stage
+    and select_Pattern_script and select_Pattern_run1 and select_Pattern_run2) and select_Guard_3 and select_Guard_4
+    and select_Guard_5)
+x_aegisav:
+  feature_set: Archive_Feature_TermServiceWinsArtifacts
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index9303/bulk-static-feature-review-r9
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

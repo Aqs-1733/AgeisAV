@@ -1,0 +1,45 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index1223/static-first-full-batch-miss-review-r7
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_WorkContextPowerShellStage
+id: 74e0d92c-98b1-5c4b-9457-4e461137cf53
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_WorkContextPowerShellStage
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_envelope:
+    Pattern_envelope: present
+  select_Pattern_context:
+    Pattern_context: present
+  select_Pattern_download:
+    Pattern_download: present
+  select_Pattern_endpoint:
+    Pattern_endpoint: present
+  select_Pattern_launch:
+    Pattern_launch: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_envelope and select_Pattern_context
+    and select_Pattern_download and select_Pattern_endpoint and select_Pattern_launch))
+x_aegisav:
+  feature_set: Archive_Feature_WorkContextPowerShellStage
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index1223/static-first-full-batch-miss-review-r7
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: feedback_candidate

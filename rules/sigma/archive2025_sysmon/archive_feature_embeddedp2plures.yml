@@ -1,0 +1,30 @@
+title: AegisAV Behavior Candidate - Archive_Feature_EmbeddedP2PLures
+id: 3b9368a9-cb45-5f48-bf4a-c99406c27176
+status: experimental
+author: AegisAV course integration
+level: medium
+description: Behavior hypothesis derived from reviewed static capabilities. Requires real Windows Sysmon events;
+  the static original does not establish this event occurred or identify a malware family.
+references:
+- archive:Malware2025_1/index3251/consolidated-structural-review-r10
+logsource:
+  product: windows
+  service: sysmon
+  category: file_event
+detection:
+  selection_folder:
+    TargetFilename|contains: \eMule\
+  selection_lure:
+    TargetFilename|endswith:
+    - \3D Gamestudio Updatepatch for A6.exe
+    - \Adobe_After_Effects_5.0_Crack_Serial.exe
+  condition: selection_folder and selection_lure
+falsepositives:
+- Authorized administration, testing, web application tasks or add-in installation; corroboration required
+x_aegisav:
+  paired_static_feature_set: Archive_Feature_EmbeddedP2PLures
+  reference_label: unknown
+  basis: static_capability_behavior_hypothesis
+  required_sensor: real Windows Sysmon events with complete selected fields
+  validation: unvalidated_on_real_sample_telemetry
+  automatic_malware_verdict_allowed: false

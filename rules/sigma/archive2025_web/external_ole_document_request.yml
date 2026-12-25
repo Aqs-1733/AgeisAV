@@ -1,0 +1,28 @@
+title: AegisAV 2025 HTTP - Observed OLE Campaign Document Retrieval Attempt
+id: 3e58804c-4431-5da6-a88a-1812e9ff8d89
+status: experimental
+author: AegisAV course integration
+level: medium
+description: Actual request metadata matching the observed static campaign target. Does not prove the page was executed,
+  credentials were received, or an exploit succeeded.
+references:
+- archive:Malware2025_2/index586/static-miss-review-r5
+logsource:
+  product: aegisav
+  category: web_request
+detection:
+  selection_request:
+    Method: GET
+    RequestHost: ishakjohari.com
+    RequestPath: /2/try.doc
+  condition: selection_request
+falsepositives:
+- Authorized security training, investigation or exact campaign-form reproductions; contextual review required
+x_aegisav:
+  paired_static_feature_set: Archive_Feature_ExternalOleDocCampaign
+  required_sensor: actual HAR request method, host and path; request body binding unproven
+  basis: observed_static_campaign_target_and_request_shape
+  validation: unvalidated_on_real_request_telemetry
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  sensitive_parameter_values_exported: false

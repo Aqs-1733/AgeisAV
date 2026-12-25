@@ -19,6 +19,19 @@ OUTPUT = ROOT / 'rules/sigma/static_course'
 
 
 def primitive(node):
+    if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == 'pe':
+        if node.attr in ('is_pe', 'machine', 'number_of_sections'):
+            return {'op': {'is_pe': 'pe_is_pe', 'machine': 'pe_machine',
+                           'number_of_sections': 'pe_section_count'}[node.attr]}
+        if node.attr in ('MACHINE_I386', 'MACHINE_AMD64'):
+            return 0x14c if node.attr == 'MACHINE_I386' else 0x8664
+    if isinstance(node, ast.Attribute) and node.attr == 'name' and isinstance(node.value, ast.Subscript):
+        section = node.value
+        if (isinstance(section.value, ast.Attribute) and isinstance(section.value.value, ast.Name)
+                and section.value.value.id == 'pe' and section.value.attr == 'sections'
+                and isinstance(section.slice, ast.Constant) and type(section.slice.value) is int
+                and 0 <= section.slice.value < 96):
+            return {'op': 'pe_section_name', 'args': [section.slice.value]}
     if isinstance(node, ast.Constant) and type(node.value) in (int, str):
         return node.value
     if isinstance(node, ast.Name) and node.id == 'filesize':
@@ -28,7 +41,7 @@ def primitive(node):
                 'args': [primitive(node.left), primitive(node.right)]}
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
         name = node.func.id
-        if name in ('uint8', 'uint16', 'uint32', 'pe_imports', 'at') and not node.keywords:
+        if name in ('uint8', 'uint16', 'uint32', 'pe_imports', 'at', 'count_ge') and not node.keywords:
             return {'op': name, 'args': [primitive(x) for x in node.args]}
     raise ValueError('Unsupported source predicate: ' + ast.dump(node))
 
@@ -68,6 +81,15 @@ def recipe(name, block, source):
             raise ValueError('Excessive quantifier expansion')
         return '(' + ' or '.join('(' + ' and '.join('$' + key for key in choice) + ')' for choice in choices) + ')'
 
+    def counted(match):
+        key, threshold=match.groups();threshold=int(threshold)
+        if key not in patterns or not 1<=threshold<=1000:
+            raise ValueError('Unsupported bounded count predicate')
+        spec=patterns[key]
+        if spec['kind']=='text' and (not spec['ascii'] or spec['wide'] or spec['nocase'] or spec['fullword']):
+            raise ValueError('Count predicates require exact bytes or plain ASCII')
+        return f'count_ge("{key}",{threshold})'
+    condition = re.sub(r'#(\w+)\s*>=\s*(\d+)\b', counted, condition)
     condition = re.sub(r'\ball of them\b', '(' + ' and '.join('$' + key for key in patterns) + ')', condition)
     condition = re.sub(r'\b(all|\d+) of\s*\(([^()]*)\)', quantified, condition)
     condition = re.sub(r'\$(\w+)\s+at\s+(0x[0-9a-fA-F]+|\d+)', r'at("\1",\2)', condition)

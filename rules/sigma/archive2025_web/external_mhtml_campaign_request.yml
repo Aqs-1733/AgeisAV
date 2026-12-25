@@ -1,0 +1,28 @@
+title: AegisAV 2025 HTTP - Observed MHTML Campaign Resource Retrieval Attempt
+id: fab94cdd-f958-5a65-af82-d1f1a028ddc5
+status: experimental
+author: AegisAV course integration
+level: medium
+description: Actual request metadata matching the observed static campaign target. Does not prove the page was executed,
+  credentials were received, or an exploit succeeded.
+references:
+- archive:Malware2025_1/index31992/static-miss-review-r4
+logsource:
+  product: aegisav
+  category: web_request
+detection:
+  selection_request:
+    Method: GET
+    RequestHost: fidlasdwdsa.online
+    RequestPath: /sad3e21reas.html
+  condition: selection_request
+falsepositives:
+- Authorized security training, investigation or exact campaign-form reproductions; contextual review required
+x_aegisav:
+  paired_static_feature_set: Archive_Feature_ExternalMhtmlOleCampaign
+  required_sensor: actual HAR request method, host and path; request body binding unproven
+  basis: observed_static_campaign_target_and_request_shape
+  validation: unvalidated_on_real_request_telemetry
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  sensitive_parameter_values_exported: false

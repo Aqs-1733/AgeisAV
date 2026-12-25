@@ -1,0 +1,30 @@
+title: AegisAV 2025 HTTP - Observed Uplcv SEO Redirect Navigation
+id: 5d98498a-2116-5954-b0fd-91c45083a0ba
+status: experimental
+author: AegisAV course integration
+level: medium
+description: Actual request metadata matching the observed static campaign target. Does not prove the page was executed,
+  credentials were received, or an exploit succeeded.
+references:
+- https://asec.ahnlab.com/en/28431/
+logsource:
+  product: aegisav
+  category: web_request
+detection:
+  selection_request:
+    Method: GET
+    RequestPath|endswith: /uplcv
+    RequestQueryKeys|contains: '|utm_term|'
+  condition: selection_request
+falsepositives:
+- Authorized security training, investigation or exact campaign-form reproductions; contextual review required
+x_aegisav:
+  paired_static_feature_set: Archive_Feature_PdfUplcvCmsLinkFarm
+  required_sensor: actual HAR request method, host, path and query parameter names; query values excluded
+  basis: observed_static_campaign_target_and_request_shape
+  validation: unvalidated_on_real_request_telemetry
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  sensitive_parameter_values_exported: false
+  document_origin_bound: false
+  successful_redirect_observed: false

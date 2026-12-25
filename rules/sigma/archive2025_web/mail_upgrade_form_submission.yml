@@ -1,0 +1,31 @@
+title: AegisAV 2025 HTTP - Observed Mail Upgrade Form Submission Attempt
+id: 6d9fc362-e3c2-542f-9b7c-acef5a454f8e
+status: experimental
+author: AegisAV course integration
+level: medium
+description: Actual request metadata matching the observed static campaign target. Does not prove the page was executed,
+  credentials were received, or an exploit succeeded.
+references:
+- archive:Malware2025_1/index14866/static-miss-review-r5
+logsource:
+  product: aegisav
+  category: web_request
+detection:
+  selection_request:
+    Method: POST
+    RequestPath|endswith: /mailb.php
+  selection_fields:
+    FormFieldNames|contains|all:
+    - '|TYRdgbkNLKBIJgyfcXHBK|'
+    - '|HGFDSwrtbczyFGDFSfgh|'
+  condition: selection_request and selection_fields
+falsepositives:
+- Authorized security training, investigation or exact campaign-form reproductions; contextual review required
+x_aegisav:
+  paired_static_feature_set: Archive_Feature_MailUpgradeFields
+  required_sensor: actual browser or network HAR request metadata; POST requires structured form field names
+  basis: observed_static_campaign_target_and_request_shape
+  validation: unvalidated_on_real_request_telemetry
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  sensitive_parameter_values_exported: false

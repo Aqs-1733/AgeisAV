@@ -18,23 +18,43 @@ rule Aegis_HTML_EncodedRedirect : multiformat html
         and all of ($s*)
 }
 
+rule Aegis_HTML_TinyExternalFrame : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "极小明文远程框架伴随脚本解码求值和 ActiveX 标记"
+        false_positive = "含跟踪框架和旧版浏览器兼容库的页面"
+        version = "1.0.0"
+    strings:
+        $src = /<iframe(\s[^<>]{0,384})?\ssrc\s{0,8}=\s{0,8}["']?http:\/\/[a-z0-9.-]+\// ascii wide nocase
+        $width = /<iframe(\s[^<>]{0,384})?\swidth\s{0,8}=\s{0,8}["']?[01]["'\s>]/ ascii wide nocase
+        $height = /<iframe(\s[^<>]{0,384})?\sheight\s{0,8}=\s{0,8}["']?[01]["'\s>]/ ascii wide nocase
+        $s1 = "ActiveXObject" ascii wide nocase
+        $s2 = "unescape(" ascii wide nocase
+        $s3 = "eval(" ascii wide nocase
+        $s4 = "<html" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them and for any i in (1..#src) : ($width at @src[i] and $height at @src[i])
+}
+
 rule Aegis_HTML_CredentialPost : multiformat html
 {
     meta:
         author = "AegisAV"
-        description = "密码表单向外部提交且包含解码与跳转"
+        description = "同一表单声明 HTTPS POST，页面含密码输入、解码与跳转标记"
         false_positive = "单点登录页面"
-        version = "1.0.0"
+        version = "1.1.0"
     strings:
-        $s1 = "<form" ascii wide nocase
-        $s2 = "type=\"password\"" ascii wide nocase
-        $s3 = "action=\"https://" ascii wide nocase
-        $s4 = "method=\"post\"" ascii wide nocase
+        $action = /<form(\s[^<>]{0,384})?\saction\s{0,8}=\s{0,8}["']https:\/\// ascii wide nocase
+        $method = /<form(\s[^<>]{0,384})?\smethod\s{0,8}=\s{0,8}("post"|'post')/ ascii wide nocase
+        $s2 = /<input(\s[^<>]{0,384})?\stype\s{0,8}=\s{0,8}("password"|'password')/ ascii wide nocase
         $s5 = "atob(" ascii wide nocase
         $s6 = "location.replace(" ascii wide nocase
     condition:
         filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
-        and all of ($s*)
+        and all of ($s*) and $action and $method
+        and for any i in (1..#action) : ($method at @action[i])
 }
 
 rule Aegis_HTML_BlobDownload : multiformat html
@@ -97,18 +117,17 @@ rule Aegis_PDF_ExternalSubmit : multiformat pdf
 {
     meta:
         author = "AegisAV"
-        description = "打开动作与外部表单提交"
+        description = "含打开动作，且同一字典中存在表单提交和外部目标"
         false_positive = "交互式在线表单"
-        version = "1.0.0"
+        version = "1.1.0"
     strings:
         $header = "%PDF-"
-        $s1 = "/OpenAction" ascii
-        $s2 = "/SubmitForm" ascii
-        $s3 = "/URI" ascii
-        $s4 = "https://" ascii
+        $open = /\/OpenAction[\s<]/
+        $submit = /<<[^<>]{0,384}\/S\s{0,16}\/SubmitForm[\s\/>]/
+        $target = /<<[^<>]{0,384}\/F\s{0,16}\(https?:\/\/[a-z0-9.-]{1,128}[\/:)]/ nocase
     condition:
         filesize <= 16MB and $header at 0
-        and all of ($s*)
+        and all of them and for any i in (1..#submit) : ($target at @submit[i])
 }
 
 rule Aegis_Office_MacroProcess : multiformat office
@@ -151,16 +170,194 @@ rule Aegis_RTF_EmbeddedPackage : multiformat rtf
 {
     meta:
         author = "AegisAV"
-        description = "RTF 内嵌对象与脚本宿主引用"
+        description = "RTF 内嵌对象与明文或对象数据中的脚本宿主引用"
         false_positive = "嵌入示例的安全培训材料"
-        version = "1.0.0"
+        version = "1.1.0"
     strings:
         $header = "{\\rtf"
         $s1 = "\\object" ascii nocase
         $s2 = "\\objdata" ascii nocase
         $s3 = "\\objclass Package" ascii nocase
         $s4 = "wscript.exe" ascii nocase
+        $object_hex = /\\objdata[ \t\r\n]+([0-9a-f]{2}[ \t\r\n]{0,2}){0,256}777363726970742e657865/ nocase
     condition:
         filesize <= 16MB and $header at 0
-        and all of ($s*)
+        and $s1 and $s2 and $s3 and ($s4 or $object_hex)
+}
+
+rule Aegis_MIME_AttachedCredentialPost : multiformat mime
+{
+    meta:
+        author = "AegisAV"
+        description = "HTML 附件中密码输入、表单取值与外部 AJAX 提交共现"
+        false_positive = "含交互登录表单的业务邮件附件"
+        version = "1.0.0"
+    strings:
+        $mime = "MIME-Version:" ascii wide nocase
+        $multi = "multipart/" ascii wide nocase
+        $html = "Content-Type: text/html" ascii wide nocase
+        $part = "Content-Disposition: attachment" ascii wide nocase
+        $password = /type=(3D)?["']password["']/ ascii wide nocase
+        $value = ".val(" ascii wide
+        $send = /\.ajax\([^()]{0,128}type\s{0,8}:\s{0,8}["']post["'][^()]{0,128}url\s{0,8}:\s{0,8}["']https?:\/\// ascii wide nocase
+        $next = "Content-Type:" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and $mime in (0..4096) and $multi in (0..4096)
+        and #send >= 1 and #send <= 32 and #part >= 1 and #part <= 32
+        and for any i in (1..#part) : (
+            $html in (@part[i]-512..@part[i]) and
+            for any j in (1..#send) : (
+                @send[j] > @part[i] and not $next in (@part[i]..@send[j]) and
+                $password in (@part[i]..@send[j]) and $value in (@part[i]..@send[j])
+            )
+        )
+}
+
+rule Aegis_PDF_HiddenDuplicateLink : multiformat pdf
+{
+    meta:
+        author = "AegisAV"
+        description = "零面积链接与后续外部入口重复，随后出现多份 PDF 链接"
+        false_positive = "重复索引链接的自动生成文档"
+        version = "1.0.0"
+    strings:
+        $zero = /\/Rect \[[0-9.]{1,12}  [0-9.]{1,12}  [0-9.]{1,12}  [0-9.]{1,12} \]/
+        $entry = /\/URI\s{0,8}\(https?:\/\/[a-zA-Z0-9.-]{3,80}\/[a-zA-Z]{2,10}\/[0-9]{5,12}\/[a-zA-Z0-9-]{16,128}\)/
+        $link = "/Subtype /Link"
+        $pdf = /\/URI\s{0,8}\(https?:\/\/[^()\s]{3,256}\.pdf\)/ nocase
+    condition:
+        filesize <= 1MB and uint32(0) == 0x46445025 and uint8(4) == 0x2d
+        and #entry == 2 and #link >= 12 and #pdf >= 10 and @pdf[1] > @entry[2]
+        and $zero and @zero[1] > @link[1] and @zero[1] - @link[1] < 64
+        and @entry[1] > @zero[1] and @entry[1] - @zero[1] < 256
+        and @link[2] > @entry[1] and @link[2] - @entry[1] < 512
+        and @entry[2] > @link[2] and @entry[2] - @link[2] < 256
+        // Compare both coordinate pairs and both complete destination strings.
+        and (!zero[1] - 11) % 2 == 0
+        and for all i in (0..((!zero[1] - 11) \ 2 - 1)) : (
+            uint8(@zero[1]+7+i) == uint8(@zero[1]+9+(!zero[1]-11) \ 2+i)
+        )
+        and !entry[1] == !entry[2] and for all j in (0..(!entry[1]-1)) : (
+            uint8(@entry[1]+j) == uint8(@entry[2]+j)
+        )
+}
+
+rule Aegis_APK_AdminAccessibilitySMS : multiformat apk
+{
+    meta:
+        author = "AegisAV"
+        description = "二进制清单同时含设备管理、无障碍、悬浮窗、安装及短信能力标记"
+        false_positive = "具有远程管理功能的企业设备管理软件"
+        version = "1.0.0"
+    strings:
+        $s0 = "android.permission.BIND_DEVICE_ADMIN" ascii wide
+        $s1 = "android.permission.BIND_ACCESSIBILITY_SERVICE" ascii wide
+        $s2 = "android.permission.SYSTEM_ALERT_WINDOW" ascii wide
+        $s3 = "android.permission.REQUEST_INSTALL_PACKAGES" ascii wide
+        $s4 = "android.permission.READ_SMS" ascii wide
+        $s5 = "android.permission.SEND_SMS" ascii wide
+        $s6 = "android.provider.Telephony.SMS_RECEIVED" ascii wide
+        $s7 = "android.app.device_admin" ascii wide
+        $s8 = "android.accessibilityservice.AccessibilityService" ascii wide
+    condition:
+        filesize <= 1MB and uint32(0) == 0x00080003 and uint32(4) == filesize
+        and all of them
+}
+
+rule Aegis_APK_ProtectedTelephony : multiformat apk
+{
+    meta:
+        author = "AegisAV"
+        description = "壳入口与开机启动、短信发送、敏感数据读取及通话或短信监控能力标记共现"
+        false_positive = "使用加固服务的旧版通信、备份或设备管理应用"
+        version = "1.0.0"
+    strings:
+        $common0 = "StubApp" ascii wide
+        $common1 = "android.permission.RECEIVE_BOOT_COMPLETED" ascii wide
+        $common2 = "android.permission.SEND_SMS" ascii wide
+        $common3 = "android.permission.READ_CONTACTS" ascii wide
+        $common4 = "android.permission.RECORD_AUDIO" ascii wide
+        $common5 = "android.permission.READ_LOGS" ascii wide
+        $common6 = "android.permission.WRITE_SETTINGS" ascii wide
+        $call0 = "android.permission.READ_CALL_LOG" ascii wide
+        $call1 = "android.permission.PROCESS_OUTGOING_CALLS" ascii wide
+        $call2 = "android.permission.DISABLE_KEYGUARD" ascii wide
+        $sms0 = "android.permission.READ_SMS" ascii wide
+        $sms1 = "android.permission.RECEIVE_SMS" ascii wide
+        $sms2 = "android.permission.SYSTEM_ALERT_WINDOW" ascii wide
+    condition:
+        filesize <= 1MB and uint32(0) == 0x00080003 and uint32(4) == filesize
+        and all of ($common*) and (all of ($call*) or all of ($sms*))
+}
+
+rule Aegis_HTML_VBScriptHexDrop : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "同一 VBScript 块内出现十六进制 MZ 数据、文件写入及 Shell 启动标记"
+        false_positive = "展示完整脚本的安全培训页面"
+        version = "1.0.0"
+    strings:
+        $vb = /<script\s[^<>]{0,160}vbscript[^<>]{0,80}>/ ascii wide nocase
+        $end = "</script" ascii wide nocase
+        $hex = /4[dD]5[aA][a-fA-F0-9]{128}/ ascii wide
+        $fs = "CreateObject(\"Scripting.FileSystemObject\")" ascii wide nocase
+        $shell = "CreateObject(\"WScript.Shell\")" ascii wide nocase
+        $file = ".CreateTextFile" ascii wide nocase
+        $write = /\.write\b/ ascii wide nocase
+        $exe = ".exe" ascii wide nocase
+        $run = /\.run\b/ ascii wide nocase
+    condition:
+        filesize <= 2MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50
+        and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and $hex and #vb >= 1 and #vb <= 32 and #run >= 1 and #run <= 64
+        and for any i in (1..#vb) : (
+            for any j in (1..#run) : (
+                @run[j] > @vb[i] and not $end in (@vb[i]..@run[j])
+                and $hex in (@vb[i]..@run[j]) and $fs in (@vb[i]..@run[j])
+                and $shell in (@vb[i]..@run[j]) and $file in (@vb[i]..@run[j])
+                and $write in (@vb[i]..@run[j]) and $exe in (@vb[i]..@run[j])
+            )
+        )
+}
+
+rule Aegis_APK_SMSOverlayControl : multiformat apk
+{
+    meta:
+        author = "AegisAV"
+        description = "短信发送、通讯录、悬浮窗、解锁和后台控制权限组合"
+        false_positive = "具备通信和锁屏管理功能的企业设备代理"
+        version = "1.0.0"
+    strings:
+        $send = "android.permission.SEND_SMS" ascii wide
+        $contacts = "android.permission.READ_CONTACTS" ascii wide
+        $overlay = "android.permission.SYSTEM_ALERT_WINDOW" ascii wide
+        $lock = "android.permission.DISABLE_KEYGUARD" ascii wide
+        $boot = "android.permission.RECEIVE_BOOT_COMPLETED" ascii wide
+        $kill = "android.permission.KILL_BACKGROUND_PROCESSES" ascii wide
+        $phone = "android.permission.READ_PHONE_STATE" ascii wide
+        $package = "android.intent.action.PACKAGE_ADDED" ascii wide
+    condition:
+        filesize <= 1MB and uint32(0) == 0x00080003 and uint32(4) == filesize
+        and all of them
+}
+
+rule Aegis_HTML_PasswordBotSubmit : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "密码输入与表单拦截、表单数据收集和聊天机器人消息提交标记共现"
+        false_positive = "展示登录与机器人通知示例的开发文档"
+        version = "1.0.0"
+    strings:
+        $input = /<input(\s[^<>]{0,256})?\stype\s{0,8}=\s{0,8}("password"|'password'|password[\s>])/ ascii wide nocase
+        $script = "<script" ascii wide nocase
+        $stop = ".preventDefault(" ascii wide
+        $data = /new\s{1,8}FormData\s{0,8}\(/ ascii wide
+        $bot = "https://api.telegram.org/bot" ascii wide nocase
+        $message = "/sendMessage" ascii wide
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them and for any i in (1..#bot) : ($message in (@bot[i] .. @bot[i]+512))
 }

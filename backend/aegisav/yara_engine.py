@@ -13,6 +13,7 @@ from . import rule_cache
 
 
 YARA_VERSION = version("yara-x")
+APK_RULES = {"Aegis_APK_AdminAccessibilitySMS", "Aegis_APK_ProtectedTelephony", "Aegis_APK_SMSOverlayControl"}
 REQUIRED = {"rule_id", "family", "feature_type", "description", "author", "source", "version", "confidence", "scope"}
 RULE_NAME = re.compile(r"^(?:[A-Za-z][A-Za-z0-9]*)_[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9_]*$")
 DECLARATION = re.compile(r"^\s*rule\s+([A-Za-z_][A-Za-z0-9_]*)\b", re.MULTILINE)
@@ -27,6 +28,30 @@ class YaraEngine:
     timeout_seconds: int
     source_sha256: str
 
+    def write_bundle(self, output: Path) -> str:
+        payload = io.BytesIO()
+        self.rules.serialize_into(payload)
+        manifest = {'schema': 1, 'yara_version': YARA_VERSION, 'source_sha256': self.source_sha256}
+        raw = json.dumps(manifest, sort_keys=True).encode() + b'\n' + payload.getvalue()
+        if len(raw) > 8 * 1024**2:
+            raise ValueError('Compiled YARA bundle size limit')
+        with output.open('xb') as stream:
+            stream.write(raw)
+        return hashlib.sha256(raw).hexdigest()
+
+    def _matches(self, scanner, data, *, walk_manifest):
+        for rule in scanner.scan(data).matching_rules:
+            yield rule, None
+        if not walk_manifest or not data.startswith(b"PK\x03\x04") or APK_RULES.isdisjoint(self.metadata):
+            return
+        from .file_formats import zip_layout_hint
+        if zip_layout_hint(data) != "apk":
+            return
+        manifest = _read_apk_manifest(data)
+        for rule in scanner.scan(manifest).matching_rules:
+            if rule.identifier in APK_RULES:
+                yield rule, "AndroidManifest.xml"
+
     def scan(self, data: bytes, *, _scanner=None) -> dict:
         started = time.perf_counter()
         evidence = []
@@ -35,12 +60,13 @@ class YaraEngine:
             # Ordinary/concurrent calls each retain their own instance.
             scanner = _scanner if _scanner is not None else yara_x.Scanner(self.rules)
             scanner.set_timeout(self.timeout_seconds)
-            for rule in scanner.scan(data).matching_rules:
+            # The explicit APK walker already scans each member separately.
+            for rule, member in self._matches(scanner, data, walk_manifest=_scanner is None):
                 meta = self.metadata[rule.identifier]
                 positions = ({"pattern": p.identifier, "offset": m.offset, "length": m.length}
                              for p in rule.patterns for m in p.matches)
                 # Repeated script tokens must not exhaust the worker's JSON budget.
-                limit = 32 if meta.get("rule_kind") == "static_feature" else None
+                limit = 32 if meta.get("rule_kind") in ("static_feature", "analysis_helper") else None
                 matches = list(islice(positions, limit + 1 if limit else None))
                 evidence.append({
                     "rule_id": rule.identifier,
@@ -49,6 +75,7 @@ class YaraEngine:
                     "rule_origin": self.metadata[rule.identifier].get("rule_origin", "public"),
                     "rule_kind": self.metadata[rule.identifier].get("rule_kind", "upstream_feature"),
                     "matches": matches[:limit],
+                    **({"scope": "apk_manifest", "member": member} if member else {}),
                     **({"matches_truncated": True} if limit and len(matches) > limit else {}),
                     **({'informational': True} if self.metadata[rule.identifier].get('rule_kind')
                        in INFORMATIONAL_KINDS else {}),
@@ -56,7 +83,7 @@ class YaraEngine:
             status = "matched" if evidence else "no_match"
         except yara_x.TimeoutError:
             status = "timeout"
-        except yara_x.ScanError:
+        except (yara_x.ScanError, InvalidManifest):
             status = "error"
         informational_only = bool(evidence) and all(item.get('informational') is True for item in evidence)
         return {
@@ -68,10 +95,42 @@ class YaraEngine:
         }
 
 
+class InvalidManifest(ValueError):
+    pass
+
+
+def _read_apk_manifest(data):
+    """Read one bounded member in memory. Never walk the APK recursively."""
+    import zipfile
+    import zlib
+
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            entries = [e for e in archive.infolist() if e.filename == "AndroidManifest.xml"]
+            if len(entries) != 1:
+                raise InvalidManifest
+            entry = entries[0]
+            if (entry.flag_bits & 1 or entry.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
+                    or not 0 < entry.file_size <= 1024**2 or entry.compress_size > 2 * 1024**2):
+                raise InvalidManifest
+            with archive.open(entry) as stream:
+                manifest = stream.read(entry.file_size + 1)
+            if len(manifest) != entry.file_size:
+                raise InvalidManifest
+            return manifest
+    except (zipfile.BadZipFile, EOFError, OSError, RuntimeError, UnicodeError, zlib.error) as exc:
+        raise InvalidManifest from exc
+
+
 def load_yara_engine(rule_dir: Path, metadata_file: Path, timeout_seconds: int = 2,
-                     *, compiled_file: Path | None = None, compiled_sha256: str | None = None, extra_dirs=()) -> YaraEngine:
+                     *, compiled_file: Path | None = None, compiled_sha256: str | None = None, extra_dirs=(),
+                     include_scan_helpers: bool = False) -> YaraEngine:
     if (compiled_file is None) != (compiled_sha256 is None):
         raise ValueError("Compiled file and trusted digest must be provided together")
+    # Keep standalone profile audits independent of the application's informational rules.
+    helpers = rule_dir / "malware2025_2_candidates"
+    if include_scan_helpers and helpers.is_dir() and helpers not in extra_dirs:
+        extra_dirs = (*extra_dirs, helpers)
     files = sorted(rule_dir.glob("*.yar"))
     metadata = json.loads(metadata_file.read_text(encoding="utf-8"))
     if not files or not isinstance(metadata, list):
@@ -81,6 +140,10 @@ def load_yara_engine(rule_dir: Path, metadata_file: Path, timeout_seconds: int =
         extra = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
         if not isinstance(extra, list):
             raise ValueError("Extra rule metadata must be a list")
+        if include_scan_helpers and directory == helpers and any(
+            not isinstance(item, dict) or item.get("rule_kind") != "analysis_helper" for item in extra
+        ):
+            raise ValueError("Scan helpers must be informational")
         metadata.extend(extra)
     by_id = {}
     for item in metadata:
